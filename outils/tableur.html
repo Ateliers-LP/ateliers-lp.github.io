@@ -173,7 +173,7 @@ let S=initS(),undoS=[],redoS=[],val={},sel={a:{c:0,r:1},f:{c:0,r:1}},selObj=null
 function blankS(){return{raw:{},sty:{},fmt:{},merges:[],colW:[130,112,112,112,112,112,96,96,96,96,96,96,96,96,96],rowH:{},rules:[],objs:[],links:{},grid:1,zoom:1,nid:1}}
 function initS2(){return blankS()}
 let SHEETS=[S,initS2(),blankS()],ai=0;
-function updTabs(){$("sheets").innerHTML=SHEETS.map((x,i)=>"<span data-i='"+i+"'"+(i===ai?" class='on'":"")+">Feuil"+(i+1)+"</span>").join("")+(SHEETS.length<12?"<span class='add' data-add='1' title='Insérer une feuille de calcul'>+</span>":"")}
+function updTabs(){$("sheets").innerHTML=SHEETS.map((x,i)=>"<span data-i='"+i+"'"+(i===ai?" class='on'":"")+">Feuil"+(i+1)+"</span>").join("")+(SHEETS.length<6?"<span class='add' data-add='1' title='Insérer une feuille de calcul'>+</span>":"")}
 function addSheet(){finishEdit();SHEETS[ai]=S;SHEETS.push(blankS());goSheet(SHEETS.length-1)}
 function goSheet(i){if(i===ai)return;finishEdit();SHEETS[ai]=S;ai=i;S=SHEETS[ai];undoS=[];redoS=[];selObj=null;sel={a:{c:0,r:1},f:{c:0,r:1}};updTabs();render();persist()}
 function normS(x){const b=blankS();for(const k in b)if(x[k]===undefined)x[k]=b[k];while(x.colW.length<NC)x.colW.push(96);return x}
@@ -812,7 +812,7 @@ if(self.claude?.hot?.ready)self.claude.hot.ready(start);else start(null);
 .limites li{margin-bottom:6px}
 </style>
 <footer class="limites">
-<p><b>Limites : 15 colonnes (A à O) et 60 lignes par feuille, 12 feuilles au maximum.</b> Le travail peut être téléchargé en fichier Excel (.xlsx), et un fichier Excel peut être ouvert ici.</p>
+<p><b>Attention, version bêta. Limites : 15 colonnes (A à O) et 60 lignes par feuille, 6 feuilles au maximum.</b> Le travail peut être téléchargé en fichier Excel (.xlsx), et un fichier Excel peut être ouvert ici.</p>
 <details><summary>En savoir plus</summary>
 <ul>
 <li><b>Enregistrement :</b> le travail est gardé tout seul, seulement sur cet ordinateur et dans ce navigateur. Pour le garder ailleurs ou le rendre : « Télécharger en Excel ».</li>

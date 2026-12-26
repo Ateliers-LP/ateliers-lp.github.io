@@ -17,7 +17,7 @@
   };
   const FRANCAIS = { 'STDEV.S': 'ECARTYPE', 'STDEV.P': 'ECARTYPEP', 'FORECAST.LINEAR': 'PREVISION' };
   for (const [fr, [en]] of Object.entries(FONCTIONS)) FRANCAIS[en] = fr;
-  const NMAX = 12; // nombre de feuilles que le tableur accepte
+  const NMAX = 6; // nombre de feuilles que le tableur accepte
   const INVISIBLE = '\u200b'; // devant un texte à ne pas prendre pour un nombre ou une formule
 
   // ───────── Formules
