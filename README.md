@@ -5,6 +5,7 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `index.html` : accueil et liste des activités par classe
 - `seances/` : une page par séance (rappel, activité, cours, exemple)
 - `outils/` : calculatrice, tableur, test des ions
+- `js/calculatrice.js` : onglet Calculatrice à droite de l’écran
 - `css/style.css` : couleurs et mise en page
 - `polices/` : Andika et Barlow Semi Condensed, avec leur licence libre (OFL)
 

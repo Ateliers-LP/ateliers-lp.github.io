@@ -10,7 +10,13 @@
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:#eef2f5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Adresse + #seule : la calculatrice sans l'énoncé, pour le volet du site */
+.seule body{background:#fff;overflow-x:hidden}
+.seule .top,.seule article,.seule #tg{display:none}
+.seule .layout{display:block;padding:8px 0}
+.seule #side{position:static;width:auto;display:block}
 </style>
+<script>if(location.hash==="#seule")document.documentElement.classList.add("seule")</script>
 </head>
 <body>
 <!-- MODÈLE « TP + calculatrice » : le volet <aside id="side"> contient la calculatrice (div#calc). Pour un nouveau TP, ne changer que le contenu de <article>. La calculatrice n'a que le menu 1 (RUN-MAT) ; les autres icônes du menu sont grisées. -->
@@ -244,6 +250,8 @@ $("calc").addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)retur
  const b=document.querySelector("[data-k='"+id+"']");if(b){b.classList.add("dn");setTimeout(()=>b.classList.remove("dn"),90)}});
 $("tg").addEventListener("click",()=>{const s=$("side"),o=s.hidden;s.hidden=!o;$("tg").setAttribute("aria-expanded",String(o));$("tg").textContent=(o?"▸":"◂")+" Calculatrice"});
 render();
+if(location.hash==="#seule"){const c=$("calc"),h=c.offsetHeight+24,ajuster=()=>{c.style.zoom=innerHeight?Math.min(1,Math.max(.75,innerHeight/h)):1};
+ addEventListener("resize",ajuster);ajuster();c.focus({preventScroll:true})}
 </script>
 </body>
 </html>

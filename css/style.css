@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Accueil */
 .accueil h1{font-size:48px;padding:10px 40px 22px}
 .classes{display:flex;flex-wrap:wrap}
-.classes button{flex:1 1 200px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:26px 20px 12px 24px;border:0;text-align:left;background-color:var(--classe);color:var(--classe-texte)}
+.classes button{flex:1 1 180px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:26px 20px 12px 24px;border:0;text-align:left;background-color:var(--classe);color:var(--classe-texte)}
 .classes button:first-child{padding-left:40px}
 .classes button[aria-pressed=true]{flex-grow:1.6}
 .classes .titre{display:block;font-size:52px;margin-bottom:8px}
@@ -82,3 +82,16 @@ svg text{fill:var(--encre)}
 .tubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px}
 .tubes div{display:flex;align-items:center;gap:16px}.tubes svg{flex:none;width:54px;height:120px}
 @media(max-width:600px){.haut,.bas{padding-left:16px;padding-right:16px}.accueil h1{padding-left:16px}.classes button{padding-left:16px;min-height:0}main.seance{padding:20px 16px}.exemple{margin-left:16px}.schema{padding:12px}}
+
+/* Calculatrice à droite de l'écran */
+.calc-onglet{position:fixed;z-index:11;right:0;top:50%;transform:translateY(-50%);width:40px;padding:18px 0;border:3px solid var(--encre);border-right:0;border-radius:8px 0 0 8px;background:var(--encre);color:#fff;font-size:17px;font-weight:700;line-height:34px;writing-mode:vertical-rl}
+.calc-volet{position:fixed;z-index:10;right:0;top:0;width:360px;height:100%;border:0;border-left:3px solid var(--encre);background:#fff}
+.calc-volet[hidden]{display:none}
+.calc-ouverte .calc-onglet{right:360px}
+@media(min-width:900px){.calc-ouverte{padding-right:400px}}
+@media(max-width:600px){
+  .calc-onglet,.calc-ouverte .calc-onglet{right:12px;top:auto;bottom:12px;transform:none;width:auto;padding:8px 18px;border:3px solid #fff;border-radius:8px;writing-mode:horizontal-tb}
+  .calc-volet{width:100%;height:calc(100% - 70px)}
+  .calc-ouverte .calc-onglet{bottom:8px}
+}
+@media print{.calc-onglet,.calc-volet{display:none}}
