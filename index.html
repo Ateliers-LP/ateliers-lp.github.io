@@ -10,7 +10,7 @@
 <body class="accueil c-1mcva">
 <header class="haut">
 <a class="marque" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--classe)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
-<nav aria-label="Navigation principale"><a href="#activite">Dernière activité</a><a href="#chapitres">Mes chapitres</a></nav>
+<nav aria-label="Navigation principale"><a href="#activite">Dernières activités</a><a href="#chapitres">Mes chapitres</a></nav>
 </header>
 <main>
 <h1>Choisis ta classe</h1>
@@ -28,20 +28,16 @@
 </div>
 <div class="bas">
 <section id="activite">
-<h2 class="titre">Dernière activité de <span id="nom-classe">1MCVA</span></h2>
+<h2 class="titre">Dernières activités de <span id="nom-classe">1MCVA</span></h2>
 <!-- Rempli tout seul à partir des chapitres : voir js/accueil.js -->
-<div class="derniere">
-<p id="derniere-chapitre"></p>
-<b id="derniere-titre"></b>
-<a class="bouton" id="derniere-lien" href="#chapitres">Ouvrir</a>
-</div>
+<div id="dernieres"></div>
 </section>
 <section id="chapitres">
 <h2 class="titre">Mes chapitres</h2>
 <!-- Pour ajouter un chapitre : copier un bloc <details> dans la bonne classe.
      Pour ajouter une activité : copier une ligne <a> dans son chapitre.
-     La dernière ligne de la classe devient la « Dernière activité ».
-     Pour en choisir une autre, écrire data-derniere dans sa balise <a>. -->
+     Les trois dernières lignes de la classe s'affichent dans « Dernières activités », la plus récente en haut.
+     Pour en faire passer une autre en premier, écrire data-derniere dans sa balise <a>. -->
 <div data-liste="2mtne" hidden>
 <details>
 <summary>Les ions en solution</summary>
