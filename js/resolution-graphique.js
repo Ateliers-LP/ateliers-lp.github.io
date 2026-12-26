@@ -291,10 +291,10 @@
       ['Placer un + à chaque intersection et nommer les points.', 'Les points communs ont la même ordonnée sur les deux courbes.', 'Toucher chaque intersection.'],
       ['Tracer les pointillés verticaux jusqu’à l’axe des abscisses.', 'Chaque pointillé donne une borne sur l’axe horizontal.', 'Toucher l’axe à la verticale de chaque point.'],
       ['Colorier sur cet axe les portions où la courbe bleue est au-dessus de la courbe orange.', 'Le trait vert couvre toutes les abscisses qui conviennent.', 'Toucher chaque portion à colorier. La toucher à nouveau pour l’effacer.'],
-      ['Placer les crochets et écrire les intervalles solutions.', 'Aux intersections, tourner les crochets vers la zone coloriée avec ≥ et vers l’extérieur avec >.', 'Choisir un crochet puis toucher sa borne sur l’axe.'],
+      ['Placer les crochets et écrire les intervalles solutions.', 'Aux intersections, tourner les crochets vers la zone coloriée avec ≥ et vers l’extérieur avec >. Avec >, tous les crochets sont ouverts, même au bord du graphique.', 'Choisir un crochet puis toucher sa borne sur l’axe.'],
     ];
     const plan = $('#in-plan'), choix = $('#in-choix');
-    let cours = true, n = 0, etape = 0, noms, projetes, colories, crochets, reponses, fini;
+    let cours = true, n = 0, etape = 0, noms, projetes, colories, crochets, reponses, fini, ferme;
     const donnees = () => graphiques[Math.floor(n / 2)], strict = () => n % 2 === 1;
     const avis = (t) => { $('#in-avis').textContent = t; };
 
@@ -306,8 +306,8 @@
       const solutions = bornes.slice(1).map((b, i) => [bornes[i], b]).filter(([a, b]) => ecart((a + b) / 2) > 0);
       return { debut, fin, centre, racines, bornes, g, f, solutions, X: (x) => (centre ? 320 + 54 * x : 46 + 545 * x / fin), Y: (y) => (centre ? 310 - 54 * y : 270 - 54 * y) };
     }
-    // Une extrémité du domaine est comprise ; une intersection l'est seulement avec ≥.
-    // Avec >, le professeur accepte aussi un crochet ouvert à une extrémité du domaine : ]5 ; 6] ou ]5 ; 6[.
+    // Règle du professeur : avec >, tous les crochets sont ouverts, même au bord du graphique ; avec ≥, tous fermés.
+    // Au bord, avec >, un crochet fermé est quand même accepté : ]5 ; 6[ est affiché, ]5 ; 6] est admis.
     const libre = (x) => strict() && !donnees()[1].includes(x);
     const accepte = (c, x, gauche) => (libre(x) ? c === '[' || c === ']' : c === crochet(x, gauche));
     // Lit les intervalles écrits, dans n'importe quel ordre, une case par intervalle ou tous dans la même.
@@ -316,19 +316,10 @@
       const reste = net.replace(/([[\]])(-?\d+)[;,](-?\d+)([[\]])/g, (_, c, a, b, d) => { trouves.push([c, Number(a), Number(b), d]); return ''; });
       return /^(et|ou|∪|U|;|,)*$/i.test(reste) ? trouves : null;
     }
-    function remarque() {
-      const bouts = figure().solutions.flat().filter(libre).map(moins);
-      if (!bouts.length) return '';
-      return bouts.length === 1 ? `<p>${bouts[0]} est une extrémité du domaine, pas une intersection : avec >, le crochet ouvert et le crochet fermé sont acceptés.</p>`
-        : `<p>${bouts.join(' et ')} sont les extrémités du domaine, pas des intersections : avec >, le crochet ouvert et le crochet fermé sont acceptés.</p>`;
-    }
-    function crochet(x, gauche) {
-      const compris = !strict() || !donnees()[1].includes(x);
-      return gauche === compris ? '[' : ']';
-    }
+    const crochet = (x, gauche) => (gauche !== strict() ? '[' : ']');
     const intervalle = (a, b) => `${crochet(a, true)}${moins(a)} ; ${moins(b)}${crochet(b, false)}`;
     function recommencer() {
-      etape = 0; noms = new Map(); projetes = new Set(); colories = new Set(); crochets = new Map(); reponses = ['']; fini = false;
+      etape = 0; noms = new Map(); projetes = new Set(); colories = new Set(); crochets = new Map(); reponses = ['']; fini = false; ferme = false;
       afficher();
     }
     function dessiner() {
@@ -382,10 +373,10 @@
       let h = '';
       if (cours) {
         h = `<p>${etapes[etape][1]}</p>`;
-        if (etape === 4) h += `<p><b>Les solutions sont dans les intervalles ${solutions.map((v) => intervalle(...v)).join(' et ')}.</b></p>${remarque()}`;
+        if (etape === 4) h += `<p><b>Les solutions sont dans les intervalles ${solutions.map((v) => intervalle(...v)).join(' et ')}.</b></p>`;
         h += `<div class="rang"><button type="button" id="in-comparer">Comparer avec ${strict() ? '≥' : '>'}</button></div><div class="rang"><button type="button" id="in-avant" ${etape ? '' : 'disabled'}>Précédent</button><button type="button" class="principal" id="in-apres">${etape === 4 ? 'Commencer les exercices' : 'Étape suivante'}</button></div>`;
       } else if (fini) {
-        h = `<p class="formule">Exercice réussi.</p><p>Solutions : ${solutions.map((v) => intervalle(...v)).join(' et ')}</p>${remarque()}<button type="button" class="principal" id="in-suivant">${n === 9 ? 'Recommencer la série' : 'Exercice suivant'}</button>`;
+        h = `<p class="formule">Exercice réussi.</p><p>Solutions : ${solutions.map((v) => intervalle(...v)).join(' et ')}</p>${ferme ? '<p>Au bord du graphique, avec >, mettre aussi un crochet ouvert.</p>' : ''}<button type="button" class="principal" id="in-suivant">${n === 9 ? 'Recommencer la série' : 'Exercice suivant'}</button>`;
       } else if (etape === 0) {
         h = '<div class="rang"><button type="button" data-signe="0">Supérieur ou égal à</button><button type="button" data-signe="1">Strictement supérieur à</button></div>';
       } else if (etape === 4) {
@@ -443,6 +434,10 @@
         if (!lus) return avis('Écrire chaque intervalle avec deux crochets et un point-virgule, par exemple [1 ; 3].');
         const juste = lus.length === solutions.length && solutions.every(([a, b]) => lus.some(([c, u, v, d]) => u === a && v === b && accepte(c, a, true) && accepte(d, b, false)));
         if (!juste) return avis('Relire les bornes et les crochets dans la réponse.');
+        // Un crochet fermé au bord est admis, puis remplacé sur l'axe par le crochet ouvert de la réponse affichée.
+        ferme = solutions.some(([a, b]) => crochets.get(a) !== crochet(a, true) || crochets.get(b) !== crochet(b, false)
+          || lus.some(([c, u, v, d]) => u === a && v === b && (c !== crochet(a, true) || d !== crochet(b, false))));
+        solutions.forEach(([a, b]) => { crochets.set(a, crochet(a, true)); crochets.set(b, crochet(b, false)); });
         fini = true;
       } else etape++;
       afficher();
