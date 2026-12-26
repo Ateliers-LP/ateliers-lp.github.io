@@ -44,6 +44,11 @@ select.bad{border-color:#d33;background:#fdeaea}
 </style>
 </head>
 <body>
+<style>
+.retour{background:#16202e;padding:8px 20px;font:700 16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+.retour a{display:inline-block;padding:4px 0;color:#fff}
+</style>
+<nav class="retour"><a href="../seances/ions.html">← Retour à la séance</a></nav>
 <div class="top">Chimie – TP en autonomie</div>
 <main>
 <section>
@@ -268,5 +273,7 @@ const showNotes=()=>{$("notes").style.display=location.hash==="#prof"?"block":"n
 addEventListener("hashchange",showNotes);showNotes();
 buildCards();refresh();
 </script>
+<script>window.travail=()=>[...document.querySelectorAll("[data-sf]")].map(c=>c.checked).join()+[...document.querySelectorAll("#cards select")].map(c=>c.value).join()+(tube?tube.f+":"+tube.drops:"")</script>
+<script src="../js/retour.js"></script>
 </body>
 </html>

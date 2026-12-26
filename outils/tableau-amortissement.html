@@ -16,6 +16,11 @@ body{margin:0;font:13px Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:var(--
 </style>
 </head>
 <body>
+<style>
+.retour{background:#16202e;padding:8px 20px;font:700 16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+.retour a{display:inline-block;padding:4px 0;color:#fff}
+</style>
+<nav class="retour"><a href="../index.html">← Retour à l’accueil du site</a></nav>
 <!-- MODÈLE DE BASE Excel 2007 : pour créer un nouvel atelier, ne changer que l'énoncé (div.enonce), initS()/initS2() et les objets graphiques. Voir le bloc #notes (adresse + #prof). -->
 
 <style>
@@ -843,5 +848,7 @@ $("sheets").addEventListener("click",e=>{if(e.target.closest("[data-add]"))retur
 function start(d){if(d&&d.SH&&d.SH.length>=3){SHEETS=d.SH.map(normS);ai=d.ai||0;S=SHEETS[ai]}else if(d&&d.S&&d.S.raw){S=normS(d.S);SHEETS[0]=S;ai=0}updTabs();render()}
 if(self.claude?.hot?.ready)self.claude.hot.ready(start);else start(null);
 </script>
+<script>window.travail=()=>{SHEETS[ai]=S;return JSON.stringify(SHEETS.map(s=>[s.raw,s.sty,s.fmt,s.merges,s.objs,s.links,s.rules]))+(editing?$("ed").value:"")}</script>
+<script src="../js/retour.js"></script>
 </body>
 </html>

@@ -37,6 +37,7 @@ function choisir(classe) {
   afficherDernieres(document.querySelector(`[data-liste="${classe}"]`));
   document.getElementById('nom-classe').textContent = classe.toUpperCase();
   document.body.className = 'accueil c-' + classe;
+  try { sessionStorage.setItem('classe', classe); } catch (e) {} // pour le lien de retour des outils
 }
 boutons.forEach((b) => b.addEventListener('click', () => {
   choisir(b.dataset.classe);
