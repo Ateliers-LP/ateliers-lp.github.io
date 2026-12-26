@@ -1,25 +1,46 @@
-// Onglet « Calculatrice » à droite de l'écran : un clic l'ouvre, un autre la ferme.
+// Bouton « Calculatrice » au bord de l'écran : un clic l'ouvre par-dessus la page, un autre la ferme.
+// Un second bouton la fait passer à gauche ou à droite de l'écran.
 // Pour l'avoir sur une page : <script src="../js/calculatrice.js"></script>
 {
   const adresse = new URL('../outils/calculatrice.html#seule', document.currentScript.src).href;
-  const bouton = document.createElement('button');
+  const creer = (balise, classe) => Object.assign(document.createElement(balise), { className: classe });
+
+  const boite = creer('div', 'calc-flottante');
+  const boutons = creer('div', 'calc-boutons');
+  const bouton = creer('button', 'calc-onglet');
   bouton.type = 'button';
-  bouton.className = 'calc-onglet';
   bouton.textContent = 'Calculatrice';
   bouton.setAttribute('aria-expanded', 'false');
   bouton.setAttribute('aria-controls', 'calc-volet');
-  const volet = document.createElement('iframe');
+  const cote = creer('button', 'calc-cote');
+  cote.type = 'button';
+  cote.hidden = true;
+  const volet = creer('iframe', 'calc-volet');
   volet.id = 'calc-volet';
-  volet.className = 'calc-volet';
   volet.title = 'Calculatrice';
   volet.hidden = true;
-  document.body.append(bouton, volet);
+  boutons.append(bouton, cote);
+  boite.append(boutons, volet);
+  document.body.append(boite);
+
+  // Le côté choisi est retenu sur l'ordinateur de l'élève.
+  let gauche = false;
+  try { gauche = localStorage.getItem('calc-cote') === 'gauche'; } catch (e) {}
+  const placer = () => {
+    boite.classList.toggle('a-gauche', gauche);
+    cote.textContent = gauche ? 'Vers la droite' : 'Vers la gauche';
+  };
+  placer();
 
   bouton.addEventListener('click', () => {
     const ouvrir = volet.hidden;
     if (!volet.src) volet.src = adresse; // chargée au premier clic, puis gardée : les calculs ne sont pas perdus
-    volet.hidden = !ouvrir;
-    document.body.classList.toggle('calc-ouverte', ouvrir);
+    volet.hidden = cote.hidden = !ouvrir;
     bouton.setAttribute('aria-expanded', ouvrir);
+  });
+  cote.addEventListener('click', () => {
+    gauche = !gauche;
+    try { localStorage.setItem('calc-cote', gauche ? 'gauche' : 'droite'); } catch (e) {}
+    placer();
   });
 }

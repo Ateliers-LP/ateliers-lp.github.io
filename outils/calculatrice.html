@@ -13,10 +13,11 @@ body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--in
 .top{background:#16202e;padding:10px 20px;font-weight:600}
 .top a{color:#fff}
 #side{padding:12px 0}
-/* Adresse + #seule : sans le bandeau, pour le volet du site */
-.seule body{background:#fff;overflow-x:hidden}
+/* Adresse + #seule : sans le bandeau, fond transparent, pour flotter sur les pages du site */
+html.seule,.seule body{background:transparent;overflow-x:hidden}
 .seule .top{display:none}
-.seule #side{padding:8px 0}
+.seule #side{padding:10px 0}
+.seule .calc{box-shadow:0 2px 8px rgba(0,0,0,.45)!important}
 </style>
 <script>if(location.hash==="#seule")document.documentElement.classList.add("seule")</script>
 </head>
@@ -241,7 +242,7 @@ $("calc").addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)retur
  const id=/^[0-9]$/.test(e.key)?e.key:KM[e.key];if(!id)return;e.preventDefault();press(id);
  const b=document.querySelector("[data-k='"+id+"']");if(b){b.classList.add("dn");setTimeout(()=>b.classList.remove("dn"),90)}});
 appliquer();render();
-if(location.hash==="#seule"){const c=$("calc"),h=c.offsetHeight+24,ajuster=()=>{c.style.zoom=innerHeight?Math.min(1,Math.max(.75,innerHeight/h)):1};
+if(location.hash==="#seule"){const c=$("calc"),h=c.offsetHeight+2,ajuster=()=>{c.style.zoom=innerHeight?Math.min(1,Math.max(.6,(innerHeight-20)/h)):1};
  addEventListener("resize",ajuster);ajuster();c.focus({preventScroll:true})}
 </script>
 </body>

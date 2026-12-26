@@ -84,14 +84,19 @@ svg text{fill:var(--encre)}
 @media(max-width:600px){.haut,.bas{padding-left:16px;padding-right:16px}.accueil h1{padding-left:16px}.classes button{padding-left:16px;min-height:0}main.seance{padding:20px 16px}.exemple{margin-left:16px}.schema{padding:12px}}
 
 /* Calculatrice à droite de l'écran */
-.calc-onglet{position:fixed;z-index:11;right:0;top:50%;transform:translateY(-50%);width:40px;padding:18px 0;border:3px solid var(--encre);border-right:0;border-radius:8px 0 0 8px;background:var(--encre);color:#fff;font-size:17px;font-weight:700;line-height:34px;writing-mode:vertical-rl}
-.calc-volet{position:fixed;z-index:10;right:0;top:0;width:360px;height:100%;border:0;border-left:3px solid var(--encre);background:#fff}
-.calc-volet[hidden]{display:none}
-.calc-ouverte .calc-onglet{right:360px}
-@media(min-width:900px){.calc-ouverte{padding-right:400px}}
+.calc-flottante{position:fixed;z-index:10;right:0;top:0;height:100%;display:flex;align-items:center;pointer-events:none}
+.calc-flottante.a-gauche{right:auto;left:0;flex-direction:row-reverse}
+.calc-boutons{position:relative;pointer-events:auto}
+.calc-boutons button{display:block;width:40px;padding:18px 0;border:3px solid var(--encre);border-right:0;border-radius:8px 0 0 8px;background:var(--encre);color:#fff;font-size:17px;font-weight:700;line-height:34px;writing-mode:vertical-rl}
+.calc-boutons .calc-cote{position:absolute;top:calc(100% + 6px);padding:12px 0;background:#fff;color:var(--encre);white-space:nowrap}
+.a-gauche .calc-boutons button{border:3px solid var(--encre);border-left:0;border-radius:0 8px 8px 0}
+.calc-volet{pointer-events:auto;height:min(100%,726px);aspect-ratio:352/726;min-width:212px;border:0;background:transparent}
+.calc-volet[hidden],.calc-cote[hidden]{display:none!important}
 @media(max-width:600px){
-  .calc-onglet,.calc-ouverte .calc-onglet{right:12px;top:auto;bottom:12px;transform:none;width:auto;padding:8px 18px;border:3px solid #fff;border-radius:8px;writing-mode:horizontal-tb}
-  .calc-volet{width:100%;height:calc(100% - 70px)}
-  .calc-ouverte .calc-onglet{bottom:8px}
+  .calc-flottante,.calc-flottante.a-gauche{left:0;right:0;flex-direction:column-reverse;justify-content:flex-start;align-items:center;gap:6px;padding-bottom:8px}
+  .calc-boutons{align-self:flex-end;margin-right:12px}
+  .calc-boutons button,.a-gauche .calc-boutons button{width:auto;padding:8px 18px;border:3px solid #fff;border-radius:8px;writing-mode:horizontal-tb}
+  .calc-boutons .calc-cote{display:none}
+  .calc-volet{height:min(100% - 70px,726px)}
 }
-@media print{.calc-onglet,.calc-volet{display:none}}
+@media print{.calc-flottante{display:none}}
