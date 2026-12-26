@@ -17,8 +17,9 @@ body{margin:0;font:13px Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:var(--
 </head>
 <body>
 <style>
-.retour{background:#16202e;padding:8px 20px;font:700 16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+.retour{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between;background:#16202e;padding:8px 20px;font:700 16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
 .retour a{display:inline-block;padding:4px 0;color:#fff}
+.retour span{color:#fff;font-size:14px;font-weight:400}
 </style>
 <nav class="retour"><a href="../index.html">← Retour à l’accueil du site</a></nav>
 <!-- MODÈLE DE BASE Excel 2007 : pour créer un nouvel atelier, ne changer que l'énoncé (div.enonce), initS()/initS2() et les objets graphiques. Voir le bloc #notes (adresse + #prof). -->
@@ -786,7 +787,7 @@ let lastFill="#ffff00";
 const ZOOMS=[100,125,150,175,200];
 function setZoom(z){finishEdit();closeMenu();S.zoom=z/100;render();persist()}
 const ACT={
- save(){},undo,redo,reset(){SHEETS=[initS(),initS2(),blankS()];ai=Math.min(ai,2);S=SHEETS[ai];updTabs();undoS=[];redoS=[];selObj=null;clip=null;render();persist()},
+ save(){},undo,redo,reset(){if(!confirm("Revenir à l’exercice de départ ? Le travail sera effacé."))return;SHEETS=[initS(),initS2(),blankS()];ai=Math.min(ai,2);S=SHEETS[ai];updTabs();undoS=[];redoS=[];selObj=null;clip=null;render();persist()},
  paste:doPaste,cut(){doCopy(true)},copy(){doCopy(false)},painter(){painter=painter?null:{sty:S.sty[ak()]&&{...S.sty[ak()]},fmt:S.fmt[ak()]&&{...S.fmt[ak()]}};decorate()},
  bold(){toggle("b")},ital(){toggle("i")},under(){toggle("u")},
  fsup(){const s=(S.sty[ak()]||{}).fs||11,i=FSS.findIndex(x=>x>s);applySty({fs:i<0?s:FSS[i]})},
@@ -848,7 +849,13 @@ $("sheets").addEventListener("click",e=>{if(e.target.closest("[data-add]"))retur
 function start(d){if(d&&d.SH&&d.SH.length>=3){SHEETS=d.SH.map(normS);ai=d.ai||0;S=SHEETS[ai]}else if(d&&d.S&&d.S.raw){S=normS(d.S);SHEETS[0]=S;ai=0}updTabs();render()}
 if(self.claude?.hot?.ready)self.claude.hot.ready(start);else start(null);
 </script>
-<script>window.travail=()=>{SHEETS[ai]=S;return JSON.stringify(SHEETS.map(s=>[s.raw,s.sty,s.fmt,s.merges,s.objs,s.links,s.rules]))+(editing?$("ed").value:"")}</script>
+<script>
+window.travail=()=>{SHEETS[ai]=S;return JSON.stringify(SHEETS.map(s=>[s.raw,s.sty,s.fmt,s.merges,s.objs,s.links,s.rules,s.colW,s.rowH]))+(editing?$("ed").value:"")};
+window.donnees=()=>({SH:SHEETS,ai});
+window.reprendre=start;
+window.contenuDepart=()=>JSON.stringify(SHEETS.map(s=>s.raw));
+window.valider=()=>finishEdit();
+</script>
 <script src="../js/retour.js"></script>
 </body>
 </html>
