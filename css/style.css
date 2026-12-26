@@ -120,6 +120,8 @@ svg text{fill:var(--encre)}
 .avec-image img{flex:0 1 auto;max-width:min(100%,240px);height:auto}
 .avec-image img.moyenne{max-width:min(100%,340px)}
 .avec-image img.large{max-width:min(100%,460px)}
+figure{flex:0 1 auto;max-width:min(100%,340px);margin:0}
+figcaption{font-size:15px}
 .defile{overflow-x:auto;margin:0 0 18px}
 table{border-collapse:collapse}
 th,td{min-width:92px;height:44px;padding:6px 16px;border:2px solid var(--encre);text-align:center}
