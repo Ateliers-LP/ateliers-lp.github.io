@@ -804,6 +804,26 @@ $("sheets").addEventListener("click",e=>{if(e.target.closest("[data-add]"))retur
 function start(d){if(d&&d.SH&&d.SH.length>=3){SHEETS=d.SH.map(normS);ai=d.ai||0;S=SHEETS[ai]}else if(d&&d.S&&d.S.raw){S=normS(d.S);SHEETS[0]=S;ai=0}updTabs();render()}
 if(self.claude?.hot?.ready)self.claude.hot.ready(start);else start(null);
 </script>
+<style>
+.limites{max-width:1366px;margin:10px auto 16px;padding:0 16px;color:#16202e;font:14px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+.limites p{margin:0}
+.limites summary{display:inline-block;padding:4px 0;text-decoration:underline;cursor:pointer}
+.limites ul{margin:4px 0 0;padding-left:20px;max-width:75em}
+.limites li{margin-bottom:6px}
+</style>
+<footer class="limites">
+<p><b>Limites : 15 colonnes (A à O) et 60 lignes par feuille, 12 feuilles au maximum.</b> Le travail peut être téléchargé en fichier Excel (.xlsx), et un fichier Excel peut être ouvert ici.</p>
+<details><summary>En savoir plus</summary>
+<ul>
+<li><b>Enregistrement :</b> le travail est gardé tout seul, seulement sur cet ordinateur et dans ce navigateur. Pour le garder ailleurs ou le rendre : « Télécharger en Excel ».</li>
+<li><b>Fonctions disponibles :</b> SOMME, MOYENNE, MIN, MAX, NB, NBVAL, NB.VIDE, NB.SI, SOMME.SI, MOYENNE.SI, SI, ET, OU, NON, ARRONDI, ARRONDI.SUP, ARRONDI.INF, ENT, TRONQUE, ABS, MOD, PRODUIT, PUISSANCE, RACINE, EXP, LN, LOG, LOG10, PI, MEDIANE, ECARTYPE, ECARTYPEP, PENTE, ORDONNEE, PREVISION, ALEA, ALEA.ENTRE.BORNES, CONCATENER, VPM, VC, VA, NPM, INTPER, PRINCPER.</li>
+<li><b>Formules :</b> elles utilisent les cellules de la même feuille, pas celles d’une autre feuille. Pas d’opérateur &amp;.</li>
+<li><b>Fichier Excel téléchargé :</b> valeurs, formules, mise en forme, graphiques, images et formes. Les formules se recalculent dans Excel.</li>
+<li><b>Fichier Excel ouvert ici :</b> une formule non disponible est remplacée par son résultat, une date devient du texte. Non repris : ce qui dépasse la grille, filtres, listes déroulantes, commentaires, tableaux croisés, macros et certains graphiques. La liste de ce qui n’est pas repris s’affiche avant l’ouverture.</li>
+<li><b>Formats acceptés :</b> .xlsx et .xlsm. Pas .xls, .ods ni .csv.</li>
+<li><b>Confidentialité :</b> aucun fichier n’est envoyé sur Internet.</li>
+</ul></details>
+</footer>
 <script>
 window.travail=()=>{SHEETS[ai]=S;return JSON.stringify(SHEETS.map(s=>[s.raw,s.sty,s.fmt,s.merges,s.objs,s.links,s.rules,s.colW,s.rowH]))+(editing?$("ed").value:"")};
 window.donnees=()=>({SH:SHEETS,ai});
@@ -811,6 +831,7 @@ window.reprendre=start;
 window.contenuDepart=()=>JSON.stringify(SHEETS.map(s=>s.raw));
 window.valider=()=>finishEdit();
 </script>
+<script src="../js/excel.js"></script>
 <script src="../js/retour.js"></script>
 </body>
 </html>
