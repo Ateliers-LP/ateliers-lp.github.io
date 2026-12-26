@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tableur – Modèle de base (exemple : tableau d'amortissement)</title>
-<meta name="claude:search" content="Page d'exercice en français qui imite un tableur à ruban, de style années 2007 : ruban bleu argenté avec les onglets Accueil et Insertion, grille A à J, barre de formule, graphiques, mise en forme et formules. L'élève construit le tableau d'amortissement d'un emprunt à annuité constante (20 000 € à 2 % sur 3 ans).">
+<title>Tableur – Mathématiques Physique-Chimie</title>
 <style>
 :root{--ink:#1f1f1f;--grid:#d0d7e5;color-scheme:light}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
@@ -16,23 +15,12 @@ body{margin:0;font:13px Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:var(--
 </style>
 </head>
 <body>
-<!-- MODÈLE DE BASE Excel 2007 : pour créer un nouvel atelier, ne changer que l'énoncé (div.enonce), initS()/initS2() et les objets graphiques. Voir le bloc #notes (adresse + #prof). -->
 
 <style>
 .enonce{max-width:1366px;margin:10px auto 8px;background:#fff;border:1px solid #b9c7dc;border-radius:4px;padding:10px 16px;font-size:14px}
 .enonce b{color:#1f497d}
 .enonce ol{margin:4px 0 0 18px;padding:0}
 </style>
-<div class="enonce">
-<b>Énoncé :</b> un emprunt de 20 000 € au taux annuel de 2 % est remboursé en 3 annuités constantes.
-<ol>
-<li>Calculer l'annuité en <b>B4</b> (formule fournie, modifiable).</li>
-<li>Compléter chaque ligne : intérêts = capital début × taux ; amortissement = annuité − intérêts ; capital fin = capital début − amortissement.</li>
-<li>Mettre en forme le tableau (onglet <b>Accueil</b>) : montants en euros, titres en gras, bordures, couleurs.</li>
-<li>Sélectionner <b>C6:D9</b> puis insérer un histogramme (onglet <b>Insertion</b>).</li>
-<li>Vérifier que le capital restant dû est de 0 € à la fin. Modifier B1, B2 ou B3 pour voir le tableau changer.</li>
-</ol>
-</div>
 
 <style>
 .win{max-width:1366px;margin:0 auto 10px;border:1px solid #6d8bb3;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);position:relative}
@@ -105,7 +93,7 @@ body{margin:0;font:13px Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:var(--
 .df button{font:inherit;min-width:80px;padding:3px 10px;border:1px solid #6d8bb3;background:linear-gradient(#fff,#d7e4f5);border-radius:3px;cursor:pointer}
 </style>
 <div class="win" id="win">
- <div class="title"><div class="orb" title="Menu"><i><s></s><s></s><s></s><s></s></i></div><div class="qat"><button type="button" data-a="save" title="Enregistrer">▣</button><button type="button" data-a="undo" title="Annuler (Ctrl+Z)">↶</button><button type="button" data-a="redo" title="Rétablir (Ctrl+Y)">↷</button></div><div class="ttext">Classeur1 – Tableur</div><button class="rst" type="button" data-a="reset" title="Rétablir l'exercice de départ">↺ Réinitialiser l'exercice</button></div>
+ <div class="title"><div class="orb" title="Menu"><i><s></s><s></s><s></s><s></s></i></div><div class="qat"><button type="button" data-a="save" title="Enregistrer">▣</button><button type="button" data-a="undo" title="Annuler (Ctrl+Z)">↶</button><button type="button" data-a="redo" title="Rétablir (Ctrl+Y)">↷</button></div><div class="ttext">Classeur1 – Tableur</div><button class="rst" type="button" data-a="reset" title="Vider toutes les feuilles">↺ Tout effacer</button></div>
  <div class="tabs" id="tabs"><button class="on" data-t="home">Accueil</button><button data-t="ins">Insertion</button><button data-t="na">Mise en page</button><button data-t="form">Formules</button><button data-t="na">Données</button><button data-t="na">Révision</button><button data-t="view">Affichage</button></div>
  <div id="ribs"></div>
  <div class="fbar"><div id="name">B4</div><div class="fx">fx</div><input id="fbox" aria-label="Barre de formule" autocomplete="off"></div>
@@ -153,14 +141,15 @@ td.cp{outline:2px dashed #333;outline-offset:-2px}
 .sheets span.on{background:#fff;font-weight:700}
 .sheets span.add{padding:2px 9px;font-weight:700;background:#e9f0fa}
 .sheets span.add:hover{background:#ffe9b0}
+.zm{display:flex;align-items:center;gap:2px}.zm button{font:inherit;font-size:12px;color:#1e395b;background:none;border:1px solid transparent;border-radius:3px;cursor:pointer;padding:0 5px;line-height:16px}.zm button:hover{border-color:#e8b95c;background:#ffe9b0}
 .status{display:flex;justify-content:space-between;gap:10px;background:linear-gradient(#d9e5f5,#c3d6ee);border-top:1px solid #8ea9cf;padding:2px 10px;color:#1e395b;font-size:12px}
 </style>
- <div class="status"><span id="st">Prêt</span><span id="stz">Zoom 100 %</span></div>
+ <div class="status"><span id="st">Prêt</span><span class="zm"><button type="button" data-a="zout" title="Zoom arrière">−</button><button type="button" data-a="zoom" id="stz" title="Choisir le zoom">Zoom 100 %</button><button type="button" data-a="zin" title="Zoom avant">+</button></span></div>
 </div>
 <style>
 .keys{max-width:1366px;margin:0 auto;padding:2px 4px 24px;color:#445;font-size:12.5px;line-height:1.5}
 </style>
-<div class="keys">Cliquer sur une cellule pour la sélectionner, taper pour écrire, double-clic ou F2 pour modifier. Glisser pour sélectionner une plage ; la petite poignée en bas à droite recopie vers le bas ou la droite. Formules : + − × ÷ ^, SOMME, MOYENNE, MIN, MAX, ARRONDI, SI, ABS, ENT, RACINE, PUISSANCE, PRODUIT, NB ; séparateur « ; ». Raccourcis : Ctrl+C, X, V, Z, Y, B, I, U, D, R ; Suppr.</div>
+<div class="keys">Cliquer sur une cellule pour la sélectionner, taper pour écrire, double-clic ou F2 pour modifier. Glisser pour sélectionner une plage ; la petite poignée en bas à droite recopie vers le bas ou la droite. Formules : + − × ÷ ^, SOMME, MOYENNE, MIN, MAX, ARRONDI, SI, ET, OU, NB, NB.SI, SOMME.SI, MEDIANE, ECARTYPEP, VPM, INTPER, PRINCPER… (liste complète dans Formules &gt; Insérer une fonction) ; F4 pour les $ ; séparateur « ; ». Raccourcis : Ctrl+C, X, V, Z, Y, B, I, U, D, R ; Suppr.</div>
 
 <style>
 #notes{max-width:1366px;margin:0 auto 30px;background:#fffbe8;border:1px solid #d9c46a;border-radius:4px;padding:10px 18px;font-size:13.5px;line-height:1.55}
@@ -168,71 +157,66 @@ td.cp{outline:2px dashed #333;outline-offset:-2px}
 #notes code{background:#f3ecc4;padding:0 4px;border-radius:2px}
 #notes li{margin:2px 0}
 </style>
-<div id="notes" hidden>
-<h2>Notes pour l'enseignant – comment modifier ce modèle (visibles seulement avec l'adresse terminée par #prof)</h2>
-<ol>
-<li><b>Énoncé</b> : modifier le bloc <code>&lt;div class="enonce"&gt;</code> en haut de la page.</li>
-<li><b>Données de la Feuil1</b> : fonction <code>initS()</code> (texte et formules dans <code>DEF</code>, gras dans <code>sty</code>, formats € et % dans <code>fmt</code>). Feuil2 : fonction <code>initS2()</code>. Feuil3 : vide (<code>blankS()</code>).</li>
-<li><b>Graphique de départ</b> : tableau <code>objs</code> de la feuille (type <code>chart</code>, <code>ct</code> = col, bar, line, pie, area ou scatter, plage <code>range</code>, courbe de tendance <code>trend</code> = lin, exp ou poly).</li>
-<li><b>Formules disponibles</b> : objet <code>F</code> (SOMME, MOYENNE, MIN, MAX, ARRONDI, SI, ABS, ENT, RACINE, PUISSANCE, PRODUIT, NB, PENTE, ORDONNEE, PREVISION). Pour en ajouter une, la déclarer dans <code>F</code>.</li>
-<li><b>Taille de la grille</b> : constantes <code>NC</code> (colonnes) et <code>NR</code> (lignes) ; largeurs de colonnes dans <code>colW</code>.</li>
-<li><b>Bouton « Réinitialiser l'exercice »</b> : remet les feuilles dans l'état défini par <code>initS()</code> / <code>initS2()</code>.</li>
-</ol>
-<b>À prévoir pour plus tard (idées) :</b> fenêtre complète « Format de courbe de tendance » (prolonger, couleur), vérification automatique des cellules avec indices et bouton « voir la solution », outils « Traçage des bordures » (crayon, couleur et style de trait).
-<p><b>Pour demander un nouvel atelier à Claude :</b> joindre ce fichier (ou le lien) et dire : « Reprends ce modèle, change seulement l'énoncé, les données et le graphique : … ».</p>
-</div>
-<script>
-(function(){const f=()=>{document.getElementById("notes").hidden=location.hash!=="#prof"};f();addEventListener("hashchange",f)})();
-</script>
 <script>
 "use strict";
-const NC=10,NR=30,CN=i=>String.fromCharCode(65+i),K=(c,r)=>CN(c)+r,P=k=>({c:k.charCodeAt(0)-65,r:+k.slice(1)});
+const NC=15,NR=60,CN=i=>String.fromCharCode(65+i),K=(c,r)=>CN(c)+r,P=k=>({c:k.charCodeAt(0)-65,r:+k.slice(1)});
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const DEF={A1:"Capital emprunté",B1:"20000",A2:"Taux annuel",B2:"0.02",A3:"Durée (années)",B3:"3",A4:"Annuité",B4:"=ARRONDI(B1*B2/(1-(1+B2)^-B3);2)",
-A6:"Année",B6:"Capital début",C6:"Intérêts",D6:"Amortissement",E6:"Annuité",F6:"Capital fin",
-A7:"1",B7:"=B1",C7:"=ARRONDI(B7*$B$2;2)",D7:"=E7-C7",E7:"=$B$4",F7:"=B7-D7",
-A8:"=A7+1",B8:"=F7",C8:"=ARRONDI(B8*$B$2;2)",D8:"=E8-C8",E8:"=$B$4",F8:"=B8-D8",
-A9:"=A8+1",B9:"=F8",C9:"=ARRONDI(B9*$B$2;2)",D9:"=E9-C9",E9:"=$B$4",F9:"=B9-D9",
-A10:"Total",C10:"=SOMME(C7:C9)",D10:"=SOMME(D7:D9)",E10:"=SOMME(E7:E9)"};
-function initS(){
- const sty={},fmt={B1:{t:"eur"},B2:{t:"pct"},B4:{t:"eur"}};
- ["A1","A2","A3","A4","A10","B10","C10","D10","E10","F10"].forEach(k=>sty[k]={b:1});
- for(let c=0;c<6;c++)sty[K(c,6)]={b:1};
- for(let r=7;r<=10;r++)for(const c of "BCDEF")fmt[c+r]={t:"eur"};
- return{raw:{...DEF},sty,fmt,merges:[],colW:[130,112,112,112,112,112,96,96,96,96],rowH:{},rules:[],objs:[],links:{},grid:1,zoom:1,nid:1};
-}
-let S=initS(),undoS=[],redoS=[],val={},sel={a:{c:1,r:4},f:{c:1,r:4}},selObj=null,clip=null,painter=null,showF=false,editing=false,editMode="",tab="home",dlgOpen=false,drag=null;
+function initS(){return blankS()}
+let S=initS(),undoS=[],redoS=[],val={},sel={a:{c:0,r:1},f:{c:0,r:1}},selObj=null,clip=null,painter=null,showF=false,editing=false,editMode="",tab="home",dlgOpen=false,drag=null;
 
-function blankS(){return{raw:{},sty:{},fmt:{},merges:[],colW:[130,112,112,112,112,112,96,96,96,96],rowH:{},rules:[],objs:[],links:{},grid:1,zoom:1,nid:1}}
-function initS2(){const s=blankS(),ys=[120,131,138,154,160,177,183,198];
- s.raw={A1:"Évolution du chiffre d'affaires (en k€)",A2:"Exemple de courbe de tendance : cliquer sur le graphique, puis Insertion > Courbe de tendance.",A3:"Année",B3:"Rang x",C3:"CA (k€)",E3:"Pente a",E4:"Ordonnée b",E5:"Prévision 2026"};
- ys.forEach((y,i)=>{const r=4+i;s.raw["A"+r]=String(2018+i);s.raw["B"+r]="="+(i?"B"+(r-1)+"+1":"1");s.raw["C"+r]=String(y)});
- s.raw.F3="=ARRONDI(PENTE(C4:C11;B4:B11);2)";s.raw.F4="=ARRONDI(ORDONNEE(C4:C11;B4:B11);2)";s.raw.F5="=ARRONDI(PREVISION(9;C4:C11;B4:B11);1)";
- s.sty={A1:{b:1,fs:14,fc:"#1f497d"},A2:{i:1,fc:"#595959"},A3:{b:1},B3:{b:1},C3:{b:1},E3:{b:1},E4:{b:1},E5:{b:1}};
- s.objs=[{type:"chart",ct:"scatter",range:"B3:C11",trend:{t:"lin",eq:1},x:10,y:270,w:560,h:300,id:1}];s.nid=2;return s}
+function blankS(){return{raw:{},sty:{},fmt:{},merges:[],colW:[130,112,112,112,112,112,96,96,96,96,96,96,96,96,96],rowH:{},rules:[],objs:[],links:{},grid:1,zoom:1,nid:1}}
+function initS2(){return blankS()}
 let SHEETS=[S,initS2(),blankS()],ai=0;
 function updTabs(){$("sheets").innerHTML=SHEETS.map((x,i)=>"<span data-i='"+i+"'"+(i===ai?" class='on'":"")+">Feuil"+(i+1)+"</span>").join("")+(SHEETS.length<12?"<span class='add' data-add='1' title='Insérer une feuille de calcul'>+</span>":"")}
 function addSheet(){finishEdit();SHEETS[ai]=S;SHEETS.push(blankS());goSheet(SHEETS.length-1)}
 function goSheet(i){if(i===ai)return;finishEdit();SHEETS[ai]=S;ai=i;S=SHEETS[ai];undoS=[];redoS=[];selObj=null;sel={a:{c:0,r:1},f:{c:0,r:1}};updTabs();render();persist()}
-function normS(x){const b=blankS();for(const k in b)if(x[k]===undefined)x[k]=b[k];return x}
+function normS(x){const b=blankS();for(const k in b)if(x[k]===undefined)x[k]=b[k];while(x.colW.length<NC)x.colW.push(96);return x}
 /* ---------- formules ---------- */
-const REF=/(\$?)([A-J])(\$?)(\d+)/g;
+const REF=/(\$?)([A-O])(\$?)(\d+)/g;
 function translate(f,dc,dr){return f.replace(REF,(m,a,c,b,r)=>{let ci=c.charCodeAt(0)-65,ri=+r;if(!a)ci+=dc;if(!b)ri+=dr;return(ci<0||ci>=NC||ri<1||ri>NR)?"#REF":a+CN(ci)+b+ri})}
 function shiftF(f,ax,at,n){return f.replace(REF,(m,a,c,b,r)=>{let ci=c.charCodeAt(0)-65,ri=+r,i=ax==="r"?ri:ci;
  if(n>0){if(i>=at)i++}else{if(i===at)return"#REF";if(i>at)i--}
  if(ax==="r")ri=i;else ci=i;return(ci>=NC||ri>NR)?"#REF":a+CN(ci)+b+ri})}
 const flat=a=>a.flat().filter(x=>typeof x==="number");
+const pairs=(y,x)=>{const Y=[],X=[];y.forEach((v,i)=>{if(typeof v==="number"&&typeof x[i]==="number"){Y.push(v);X.push(x[i])}});return[Y,X]};
+const arr=a=>Array.isArray(a)?a:[a];
+// critère de NB.SI / SOMME.SI : 5, "5", ">10", "<>0", "oui"…
+function crit(c){if(typeof c==="number")return v=>v===c;const m=/^(<=|>=|<>|<|>|=)?(.*)$/.exec(String(c)),op=m[1]||"=",t=m[2].trim(),n=t!==""&&!isNaN(+t.replace(",","."))?+t.replace(",","."):null;
+ return v=>{if(v===null||v===undefined)return op==="<>"?t!=="":t===""&&op==="=";if(n!==null&&typeof v==="number")return{"=":v===n,"<>":v!==n,"<":v<n,">":v>n,"<=":v<=n,">=":v>=n}[op];
+  if(n===null&&typeof v==="string"){const a=v.toLowerCase(),b=t.toLowerCase();return op==="="?a===b:op==="<>"?a!==b:false}return op==="<>"}}
+const med=a=>{const f=flat(a).sort((x,y)=>x-y),n=f.length;if(!n)throw new Error("val");return n%2?f[(n-1)/2]:(f[n/2-1]+f[n/2])/2};
+const sd=(a,pop)=>{const f=flat(a),n=f.length;if(n<(pop?1:2))throw new Error("val");const m=f.reduce((s,x)=>s+x,0)/n;return Math.sqrt(f.reduce((s,x)=>s+(x-m)**2,0)/(pop?n:n-1))};
+// calculs financiers (même convention de signe que le tableur : argent versé négatif)
+const fvpm=(t,n,va,vc=0,ty=0)=>t===0?-(va+vc)/n:-(t*(vc+va*(1+t)**n))/((1+t*ty)*((1+t)**n-1));
+const fvc=(t,n,p,va=0,ty=0)=>t===0?-(va+p*n):-(va*(1+t)**n+p*(1+t*ty)*((1+t)**n-1)/t);
+const fint=(t,per,n,va,vc=0,ty=0)=>{if(per<1||per>n)throw new Error("val");const p=fvpm(t,n,va,vc,ty);if(!ty)return fvc(t,per-1,p,va,0)*t;if(per===1)return 0;return(fvc(t,per-2,p,va,1)-p)*t};
 const F={SOMME:(...a)=>flat(a).reduce((s,x)=>s+x,0),MOYENNE:(...a)=>{const f=flat(a);return f.reduce((s,x)=>s+x,0)/f.length},
  ARRONDI:(x,n=0)=>{const k=10**n;return Math.round((x+Number.EPSILON)*k)/k},MIN:(...a)=>Math.min(...flat(a)),MAX:(...a)=>Math.max(...flat(a)),
  SI:(c,a,b=0)=>c?a:b,ABS:Math.abs,ENT:Math.floor,RACINE:Math.sqrt,PUISSANCE:(a,b)=>a**b,PRODUIT:(...a)=>flat(a).reduce((s,x)=>s*x,1),NB:(...a)=>flat(a).length,
- PENTE:(y,x)=>{const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let a=0,b=0;x.forEach((v,i)=>{a+=(v-mx)*(y[i]-my);b+=(v-mx)**2});return a/b},
- ORDONNEE:(y,x)=>{const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;return my-F.PENTE(y,x)*mx},
- PREVISION:(v,y,x)=>F.ORDONNEE(y,x)+F.PENTE(y,x)*v};
+ PENTE:(y,x)=>{[y,x]=pairs(y,x);const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let a=0,b=0;x.forEach((v,i)=>{a+=(v-mx)*(y[i]-my);b+=(v-mx)**2});return a/b},
+ ORDONNEE:(y,x)=>{[y,x]=pairs(y,x);const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;return my-F.PENTE(y,x)*mx},
+ PREVISION:(v,y,x)=>F.ORDONNEE(y,x)+F.PENTE(y,x)*v,
+ // nouvelles fonctions
+ NB_SI:(r,c)=>arr(r).filter(crit(c)).length,
+ SOMME_SI:(r,c,s)=>{const R=arr(r),T=s===undefined?R:arr(s),f=crit(c);let t=0;R.forEach((v,i)=>{if(f(v)&&typeof T[i]==="number")t+=T[i]});return t},
+ MOYENNE_SI:(r,c,s)=>{const R=arr(r),T=s===undefined?R:arr(s),f=crit(c);let t=0,n=0;R.forEach((v,i)=>{if(f(v)&&typeof T[i]==="number"){t+=T[i];n++}});if(!n)throw new Error("val");return t/n},
+ NBVAL:(...a)=>a.flat().filter(x=>x!==null&&x!=="").length,NB_VIDE:(...a)=>a.flat().filter(x=>x===null||x==="").length,
+ ET:(...a)=>a.flat().filter(x=>x!==null).every(x=>!!x),OU:(...a)=>a.flat().filter(x=>x!==null).some(x=>!!x),NON:x=>!x,
+ MEDIANE:(...a)=>med(a),ECARTYPE:(...a)=>sd(a,0),ECARTYPEP:(...a)=>sd(a,1),
+ ARRONDI_SUP:(x,n=0)=>{const k=10**n;return Math.sign(x)*Math.ceil(Math.abs(x)*k-1e-9)/k},ARRONDI_INF:(x,n=0)=>{const k=10**n;return Math.sign(x)*Math.floor(Math.abs(x)*k+1e-9)/k},
+ TRONQUE:(x,n=0)=>{const k=10**n;return Math.trunc(x*k)/k},MOD:(a,b)=>{if(!b)throw new Error("val");return a-b*Math.floor(a/b)},
+ PI:()=>Math.PI,ALEA:()=>Math.random(),ALEA_ENTRE_BORNES:(a,b)=>Math.floor(Math.random()*(Math.floor(b)-Math.ceil(a)+1))+Math.ceil(a),
+ LN:x=>{if(x<=0)throw new Error("val");return Math.log(x)},LOG10:x=>{if(x<=0)throw new Error("val");return Math.log10(x)},LOG:(x,b=10)=>{if(x<=0)throw new Error("val");return Math.log(x)/Math.log(b)},EXP:Math.exp,
+ CONCATENER:(...a)=>a.flat().map(x=>x===null?"":typeof x==="number"?String(Math.round(x*1e9)/1e9).replace(".",","):String(x)).join(""),
+ VPM:(t,n,va,vc=0,ty=0)=>fvpm(t,n,va,vc,ty),VC:(t,n,p,va=0,ty=0)=>fvc(t,n,p,va,ty),
+ VA:(t,n,p,vc=0,ty=0)=>t===0?-(vc+p*n):-(vc+p*(1+t*ty)*((1+t)**n-1)/t)/(1+t)**n,
+ NPM:(t,p,va,vc=0,ty=0)=>t===0?-(va+vc)/p:Math.log((p*(1+t*ty)-vc*t)/(p*(1+t*ty)+va*t))/Math.log(1+t),
+ INTPER:(t,per,n,va,vc=0,ty=0)=>fint(t,per,n,va,vc,ty),PRINCPER:(t,per,n,va,vc=0,ty=0)=>fvpm(t,n,va,vc,ty)-fint(t,per,n,va,vc,ty)};
 // noms anglais acceptés aussi (SUM = SOMME, etc.)
-Object.entries({SUM:"SOMME",AVERAGE:"MOYENNE",ROUND:"ARRONDI",IF:"SI",INT:"ENT",SQRT:"RACINE",POWER:"PUISSANCE",PRODUCT:"PRODUIT",COUNT:"NB",SLOPE:"PENTE",INTERCEPT:"ORDONNEE",FORECAST:"PREVISION"}).forEach(([en,fr])=>F[en]=F[fr]);
+Object.entries({PMT:"VPM",FV:"VC",PV:"VA",NPER:"NPM",IPMT:"INTPER",PPMT:"PRINCPER",COUNTIF:"NB_SI",SUMIF:"SOMME_SI",AVERAGEIF:"MOYENNE_SI",COUNTA:"NBVAL",COUNTBLANK:"NB_VIDE",AND:"ET",OR:"OU",NOT:"NON",MEDIAN:"MEDIANE",STDEV:"ECARTYPE",STDEVP:"ECARTYPEP",ROUNDUP:"ARRONDI_SUP",ROUNDDOWN:"ARRONDI_INF",TRUNC:"TRONQUE",RAND:"ALEA",RANDBETWEEN:"ALEA_ENTRE_BORNES",CONCATENATE:"CONCATENER",SUM:"SOMME",AVERAGE:"MOYENNE",ROUND:"ARRONDI",IF:"SI",INT:"ENT",SQRT:"RACINE",POWER:"PUISSANCE",PRODUCT:"PRODUIT",COUNT:"NB",SLOPE:"PENTE",INTERCEPT:"ORDONNEE",FORECAST:"PREVISION"}).forEach(([en,fr])=>F[en]=F[fr]);
 const FN=Object.keys(F).sort((a,b)=>b.length-a.length);
-function rng(a,b){const m1=/([A-J])(\d+)/.exec(a),m2=/([A-J])(\d+)/.exec(b),o=[];
- for(let r=+m1[2];r<=+m2[2];r++)for(let c=m1[1].charCodeAt(0)-65;c<=m2[1].charCodeAt(0)-65;c++)o.push(get(K(c,r)));return o}
+function rng(a,b){const m1=/([A-O])(\d+)/.exec(a),m2=/([A-O])(\d+)/.exec(b),o=[];
+ for(let r=+m1[2];r<=+m2[2];r++)for(let c=m1[1].charCodeAt(0)-65;c<=m2[1].charCodeAt(0)-65;c++){const k=K(c,r);o.push((S.raw[k]??"")===""?null:get(k))}return o}
 const busy=new Set();
 function get(k){
  const s=S.raw[k];if(s===undefined||s==="")return 0;
@@ -242,15 +226,16 @@ function get(k){
  try{
   if(s[0]==="="){
    const lit=[];const up=s.slice(1).replace(/"([^"]*)"/g,(m,x)=>{lit.push(x);return"\u0001"+(lit.length-1)+"\u0001"}).toUpperCase().replace(/\$/g,"").replace(/(\d+(?:[.,]\d+)?)%/g,"($1/100)");
-   if(/[A-Z]/.test(up.replace(/[A-J]\d+/g,"").replace(new RegExp("\\b("+FN.join("|")+")\\b","g",""),"")))throw new Error("nom");
-   let e=up.replace(/(\d),(\d)/g,"$1.$2").replace(/;/g,",").replace(/([A-J]\d+):([A-J]\d+)/g,'R("$1","$2")')
-     .replace(/(?<![A-Z"])([A-J]\d+)(?![\d"(])/g,'G("$1")').replace(/\^/g,"**")
+   const up2=up.replace(/\b([A-Z]+)\.([A-Z]+(?:\.[A-Z]+)?)\s*\(/g,(m,a,b)=>a+"_"+b.replace(/\./g,"_")+"(");
+   if(/[A-Z]/.test(up2.replace(new RegExp("\\b("+FN.join("|")+")\\s*\\(","g"),"(").replace(/[A-O]\d+/g,"")))throw new Error("nom");
+   let e=up2.replace(/(\d),(\d)/g,"$1.$2").replace(/;/g,",").replace(/([A-O]\d+):([A-O]\d+)/g,'R("$1","$2")')
+     .replace(/(?<![A-Z"])([A-O]\d+)(?![\d"(])/g,'G("$1")').replace(/\^/g,"**")
      .replace(/<>/g,"!=").replace(/(?<![<>!=])=(?!=)/g,"==");
-   e=e.replace(new RegExp("\\b("+FN.join("|")+")\\(","g"),"F.$1(").replace(/\u0001(\d+)\u0001/g,(m,i)=>JSON.stringify(lit[+i]));
+   e=e.replace(new RegExp("\\b("+FN.join("|")+")\\s*\\(","g"),"F.$1(").replace(/\u0001(\d+)\u0001/g,(m,i)=>JSON.stringify(lit[+i]));
    v=Function("G","R","F",'"use strict";return ('+e+')')(get,rng,F);
    if(typeof v==="boolean")v=v?1:0;
    if(Array.isArray(v)&&v.length===1)v=v[0];
-   if(!(typeof v==="string"&&(lit.length||/^G\("[A-J]\d+"\)$/.test(e)))&&(typeof v!=="number"||!isFinite(v)))throw new Error("val");
+   if(!(typeof v==="string"&&(lit.length||/^G\("[A-O]\d+"\)$/.test(e)))&&(typeof v!=="number"||!isFinite(v)))throw new Error("val");
   }else{const t=s.trim().replace(/[\s\u00a0\u202f]/g,"").replace(/€$/,"").replace(",",".");
    if(/^-?\d+(\.\d+)?%$/.test(t))v=parseFloat(t)/100;else v=t!==""&&!isNaN(+t)?+t:s}
  }catch(e){if(!e.cell)e.cell=k;throw e}finally{busy.delete(k)}
@@ -311,7 +296,7 @@ function render(){
   h+="</tr>"}
  $("grid").innerHTML=h;
  $("grid").classList.toggle("nogrid",!S.grid);$("grid").style.width=(40+S.colW.reduce((x,y)=>x+y,0))+"px";
- $("inner").style.zoom=S.zoom;$("stz").textContent="Zoom "+Math.round(S.zoom*100)+" %";
+ {const z=S.zoom||1,w=$("wrap");w.style.zoom=z===1?"":z;w.style.height=z===1?"":(440/z)+"px"}$("stz").textContent="Zoom "+Math.round(S.zoom*100)+" %";
  renderObjs();decorate();
 }
 function decorate(){
@@ -476,7 +461,7 @@ function insDel(axis,del){const R=rect(),at=axis==="r"?R.r1:R.c1,n=axis==="r"?R.
 
 /* ---------- objets flottants ---------- */
 const PAL=["#4f81bd","#c0504d","#9bbb59","#8064a2","#4bacc6","#f79646"];
-function parseRange(s){const m=/^([A-J])(\d+):([A-J])(\d+)$/.exec(s);return m?{c1:m[1].charCodeAt(0)-65,r1:+m[2],c2:m[3].charCodeAt(0)-65,r2:+m[4]}:null}
+function parseRange(s){const m=/^([A-O])(\d+):([A-O])(\d+)$/.exec(s);return m?{c1:m[1].charCodeAt(0)-65,r1:+m[2],c2:m[3].charCodeAt(0)-65,r2:+m[4]}:null}
 function chartData(o){const R=parseRange(o.range);if(!R)return null;const{c1,c2,r1,r2}=R;
  const isTxt=(c,r)=>{const k=K(c,r);return(S.raw[k]||"")!==""&&num(k)===null};
  let hdr=r2>r1;if(hdr){let any=false;for(let c=c1;c<=c2;c++){const k=K(c,r1);if(num(k)!==null&&(S.raw[k]||"")!=="")hdr=false;if(isTxt(c,r1))any=true}hdr=hdr&&any}
@@ -584,9 +569,9 @@ function finishEdit(commit=true){if(!editing)return;editing=false;ed.style.displ
 function moveSel(dc,dr,ext){const b=ext?sel.f:sel.a,c=Math.min(NC-1,Math.max(0,b.c+dc)),r=Math.min(NR,Math.max(1,b.r+dr));
  if(ext)sel.f={c,r};else sel.a=sel.f={c,r};selObj=null;decorate();const t=td(K(c,r));t&&t.scrollIntoView({block:"nearest",inline:"nearest"})}
 // F4 : fait tourner les $ de la référence sous le curseur (A1 → $A$1 → A$1 → $A1 → A1)
-function cycleRef(inp){const v=inp.value;if(v[0]!=="=")return false;const pos=inp.selectionStart,re=/\$?[A-Ja-j]\$?\d+/g;let m,hit=null;
+function cycleRef(inp){const v=inp.value;if(v[0]!=="=")return false;const pos=inp.selectionStart,re=/\$?[A-Oa-o]\$?\d+/g;let m,hit=null;
  while((m=re.exec(v))){if(pos>=m.index&&pos<=m.index+m[0].length){hit=m;break}}if(!hit)return false;
- const x=/(\$?)([A-Ja-j])(\$?)(\d+)/.exec(hit[0]),st=(x[1]?2:0)+(x[3]?1:0),nx={0:3,3:1,1:2,2:0}[st];
+ const x=/(\$?)([A-Oa-o])(\$?)(\d+)/.exec(hit[0]),st=(x[1]?2:0)+(x[3]?1:0),nx={0:3,3:1,1:2,2:0}[st];
  const ref=(nx&2?"$":"")+x[2]+(nx&1?"$":"")+x[4];inp.value=v.slice(0,hit.index)+ref+v.slice(hit.index+hit[0].length);
  const end=hit.index+ref.length;inp.setSelectionRange(end,end);if(ptr&&ptr.inp===inp)ptr=null;if(inp===ed){$("fbox").value=ed.value;fitEd()}refMarks();return true}
 ed.addEventListener("keydown",e=>{
@@ -607,7 +592,7 @@ function fitEd(){const t=td(ak());if(!t)return;const cs=getComputedStyle(ed);mct
 const RCOL=["#2f6fdf","#e05a00","#8a2be2","#00994d","#c71585","#b8860b"];
 function refMarks(){$("grid").querySelectorAll("td.fr").forEach(x=>{x.classList.remove("fr");x.style.outline="";x.style.outlineOffset=""});
  const inp=editing?ed:document.activeElement===$("fbox")?$("fbox"):null;if(!inp||inp.value[0]!=="=")return;
- let i=0;inp.value.toUpperCase().replace(/"[^"]*"/g,"").replace(/\$?([A-J])\$?(\d+)(?::\$?([A-J])\$?(\d+))?/g,(m,c1,r1,c2,r2)=>{const col=RCOL[i++%RCOL.length];
+ let i=0;inp.value.toUpperCase().replace(/"[^"]*"/g,"").replace(/\$?([A-O])\$?(\d+)(?::\$?([A-O])\$?(\d+))?/g,(m,c1,r1,c2,r2)=>{const col=RCOL[i++%RCOL.length];
   const a=P(c1+r1),b=c2?P(c2+r2):a;for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++){const x=td(K(c,r));if(x&&!x.classList.contains("fr")){x.classList.add("fr");x.style.outline="2px solid "+col;x.style.outlineOffset="-2px"}}})}
 ed.addEventListener("input",()=>{ptr=null;$("fbox").value=ed.value;fitEd();refMarks()});
 $("fbox").addEventListener("input",()=>{ptr=null;refMarks()});$("fbox").addEventListener("blur",()=>setTimeout(refMarks,0));
@@ -741,15 +726,17 @@ const INS=
  grp("Objet",bg("delobj","Supprimer l'objet","✖"),1);
 const FORM=grp("Bibliothèque de fonctions",bg("fnm","Insérer une fonction","ƒx▾")+bg("sum","Somme automatique","Σ▾"))+grp("Vérification des formules",bg("showf","Afficher les formules","ƒx","","b-showf"),1);
 const VIEW=grp("Afficher",bg("gridt","Quadrillage","▦","","b-grid"))+grp("Zoom",bg("zoom","Zoom","🔍▾"),1);
-$("ribs").innerHTML="<div class='ribbon' id='rib-home'>"+HOME+"</div><div class='ribbon' id='rib-ins' hidden>"+INS+"</div><div class='ribbon' id='rib-form' hidden>"+FORM+"</div><div class='ribbon' id='rib-view' hidden>"+VIEW+"</div><div class='ribbon' id='rib-na' hidden><div class='na'>Ces fonctions ne sont pas disponibles dans cet exercice.</div></div>";
+$("ribs").innerHTML="<div class='ribbon' id='rib-home'>"+HOME+"</div><div class='ribbon' id='rib-ins' hidden>"+INS+"</div><div class='ribbon' id='rib-form' hidden>"+FORM+"</div><div class='ribbon' id='rib-view' hidden>"+VIEW+"</div><div class='ribbon' id='rib-na' hidden><div class='na'>Ces fonctions ne sont pas disponibles dans ce tableur.</div></div>";
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
  ["home","ins","form","view","na"].forEach(t=>$("rib-"+t).hidden=t!==b.dataset.t);decorate()});
 $("win").addEventListener("mousedown",e=>{if(e.target.closest(".ribbon,.title,.tabs")&&!e.target.closest("select"))e.preventDefault()});
 const COLORS=(cb)=>cb;
 let lastFill="#ffff00";
+const ZOOMS=[100,125,150,175,200];
+function setZoom(z){finishEdit();closeMenu();S.zoom=z/100;render();persist()}
 const ACT={
- save(){},undo,redo,reset(){SHEETS=[initS(),initS2(),blankS()];ai=Math.min(ai,2);S=SHEETS[ai];updTabs();undoS=[];redoS=[];selObj=null;clip=null;render();persist()},
+ save(){},undo,redo,reset(){if(!confirm("Effacer toutes les feuilles ?"))return;SHEETS=[initS(),initS2(),blankS()];ai=Math.min(ai,2);S=SHEETS[ai];updTabs();undoS=[];redoS=[];selObj=null;clip=null;render();persist()},
  paste:doPaste,cut(){doCopy(true)},copy(){doCopy(false)},painter(){painter=painter?null:{sty:S.sty[ak()]&&{...S.sty[ak()]},fmt:S.fmt[ak()]&&{...S.fmt[ak()]}};decorate()},
  bold(){toggle("b")},ital(){toggle("i")},under(){toggle("u")},
  fsup(){const s=(S.sty[ak()]||{}).fs||11,i=FSS.findIndex(x=>x>s);applySty({fs:i<0?s:FSS[i]})},
@@ -794,9 +781,11 @@ const ACT={
   const set=t=>mutate(()=>{o.trend=t?{t,eq:(o.trend||{}).eq||0}:null});
   menu(b,[{t:"Linéaire",f:()=>set("lin")},{t:"Exponentielle",f:()=>set("exp")},{t:"Polynomiale (ordre 2)",f:()=>set("poly")},{sep:1},{t:(o.trend&&o.trend.eq?"Masquer":"Afficher")+" l'équation et R²",f:()=>{if(o.trend)mutate(()=>{o.trend.eq=o.trend.eq?0:1})}},{t:"Aucune",f:()=>set(null)}])},
  delobj(){if(selObj)mutate(()=>{S.objs=S.objs.filter(o=>o.id!==selObj);selObj=null})},
- fnm(b){menu(b,[["SOMME","somme"],["MOYENNE","moyenne"],["MIN","minimum"],["MAX","maximum"],["ARRONDI","arrondi"],["SI","condition"],["ABS","valeur absolue"],["ENT","partie entière"],["RACINE","racine carrée"],["PUISSANCE","puissance"],["PRODUIT","produit"],["NB","nombre de valeurs"]].map(([n,l])=>({t:n+"  <small style='color:#789'>"+l+"</small>",f:()=>{startEdit("="+n+"(","enter")}})))},
+ fnm(b){menu(b,[["SOMME","somme"],["MOYENNE","moyenne"],["MIN","minimum"],["MAX","maximum"],["ARRONDI","arrondi"],["SI","condition"],["ABS","valeur absolue"],["ENT","partie entière"],["RACINE","racine carrée"],["PUISSANCE","puissance"],["PRODUIT","produit"],["NB","nombre de valeurs"],["NB.SI","compter selon un critère"],["SOMME.SI","somme selon un critère"],["MEDIANE","médiane"],["ECARTYPEP","écart type"],["ET","toutes les conditions"],["OU","au moins une condition"],["VPM","annuité d'un emprunt"],["INTPER","intérêts d'une période"],["PRINCPER","amortissement d'une période"]].map(([n,l])=>({t:n+"  <small style='color:#789'>"+l+"</small>",f:()=>{startEdit("="+n+"(","enter")}})))},
  showf(){showF=!showF;render()},gridt(){mutate(()=>{S.grid=S.grid?0:1})},
- zoom(b){menu(b,[75,100,125,150].map(z=>({t:z+" %",f:()=>mutate(()=>{S.zoom=z/100})})))}
+ zoom(b){menu(b,ZOOMS.map(z=>({t:z+" %"+(Math.round((S.zoom||1)*100)===z?"  ✓":""),f:()=>setZoom(z)})))},
+ zin(){const c=Math.round((S.zoom||1)*100);setZoom(ZOOMS.find(z=>z>c)||ZOOMS[ZOOMS.length-1])},
+ zout(){const c=Math.round((S.zoom||1)*100);setZoom([...ZOOMS].reverse().find(z=>z<c)||ZOOMS[0])}
 };
 $("win").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;finishEdit();const f=ACT[b.dataset.a];f&&f(b,b.dataset.p)});
 $("win").addEventListener("change",e=>{const s=e.target.closest("select[data-s]");if(!s)return;const v=s.value,id=s.dataset.s;
