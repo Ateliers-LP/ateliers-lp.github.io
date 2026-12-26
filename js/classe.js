@@ -5,6 +5,7 @@ function afficherClasse() {
   document.body.className = 'c-' + classe;
   document.getElementById('nom-classe').textContent = classe.toUpperCase();
   document.querySelector('.marque').href = '../index.html#' + classe;
+  document.querySelectorAll('.seances a').forEach((a) => { a.hash = classe; }); // les autres séances gardent la même classe
 }
 addEventListener('hashchange', afficherClasse);
 afficherClasse();

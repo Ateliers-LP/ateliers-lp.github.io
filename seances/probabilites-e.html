@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilités, séance E – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="c-1mcva" data-classes="1mcva 1mcvb">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#1mcva"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre" id="nom-classe">1MCV</span>
+</header>
+<main class="seance">
+<h1>Chapitre 1 : Probabilités</h1>
+<p><b>Séance E : probabilités conditionnelles.</b></p>
+<nav class="seances" aria-label="Séances du chapitre"><a href="probabilites-a.html#1mcva">Séance A</a><a href="probabilites-b.html#1mcva">Séance B</a><a href="probabilites-c.html#1mcva">Séance C</a><a href="probabilites-d.html#1mcva">Séance D</a><a href="probabilites-e.html#1mcva" aria-current="page">Séance E</a></nav>
+
+<section class="bloc activite"><div class="cadre"><h2>I – Activité : déterminer une probabilité conditionnelle</h2><div class="corps">
+<p>Dans une entreprise, on dispose des données suivantes concernant 119 employés.</p>
+<div class="defile"><table>
+<tr><td></td><th scope="col">Administratifs</th><th scope="col">Techniciens</th><th scope="col">Total</th></tr>
+<tr><th scope="row">Hommes</th><td>20</td><td>49</td><td>69</td></tr>
+<tr><th scope="row">Femmes</th><td>29</td><td>21</td><td>50</td></tr>
+<tr><th scope="row">Total</th><td>49</td><td>70</td><td>119</td></tr>
+</table></div>
+<p>On choisit au hasard un employé de l’entreprise. On considère les événements :</p>
+<ul>
+<li>H : « l’employé est un homme » ;</li>
+<li>T : « l’employé est un technicien » ;</li>
+<li>A : « l’employé est un administratif ».</li>
+</ul>
+<ol>
+<li><b>Réaliser.</b> Calculer p(A) et p(T).</li>
+<li><b>S’approprier.</b> Définir l’événement H ∩ A par une phrase.</li>
+<li><b>Réaliser.</b> Calculer p(H ∩ A).</li>
+<li><b>Analyser / Raisonner.</b> Parmi les employés administratifs, indiquer le nombre d’hommes et le nombre total d’administratifs.</li>
+<li><b>Réaliser.</b> Calculer la probabilité de choisir un homme sachant que l’employé est administratif.</li>
+<li><b>Communiquer.</b> Comparer cette probabilité à p(H) et expliquer en une phrase pourquoi les deux probabilités sont différentes.</li>
+</ol>
+</div></div></section>
+
+<section class="bloc cours"><h2>II – Cours et vocabulaire</h2><div class="corps">
+<p><b>Définition.</b> Une probabilité conditionnelle est la probabilité qu’un événement se réalise sachant qu’un autre événement est déjà réalisé.</p>
+<p>p<sub>A</sub>(B) se lit « probabilité de B sachant A ».</p>
+<p><b>p<sub>A</sub>(B) = p(A ∩ B) ÷ p(A)</b>, avec p(A) ≠ 0.</p>
+<p><b>À retenir :</b> pour calculer p<sub>A</sub>(B), on raisonne uniquement parmi les éléments qui réalisent l’événement A.</p>
+</div></section>
+
+<section class="bloc rappel"><h2>III – Exercices</h2><div class="corps">
+<section class="exercice"><h3>Exercice 1 : clients d’un magasin</h3>
+<p>Un magasin étudie 100 clients. Les résultats sont regroupés dans le tableau suivant.</p>
+<div class="defile"><table>
+<tr><td></td><th scope="col">Achat ≥ 50 €</th><th scope="col">Achat &lt; 50 €</th><th scope="col">Total</th></tr>
+<tr><th scope="row">Carte de fidélité</th><td>32</td><td>28</td><td>60</td></tr>
+<tr><th scope="row">Sans carte</th><td>12</td><td>28</td><td>40</td></tr>
+<tr><th scope="row">Total</th><td>44</td><td>56</td><td>100</td></tr>
+</table></div>
+<p>A : « le client possède une carte de fidélité » ; B : « le client effectue un achat d’au moins 50 € ».</p>
+<ol>
+<li><b>Réaliser.</b> Calculer p(A), p(B) et p(A ∩ B).</li>
+<li><b>Réaliser.</b> Calculer p<sub>A</sub>(B).</li>
+<li><b>Communiquer.</b> Lire p<sub>A</sub>(B) par une phrase adaptée à la situation.</li>
+</ol>
+</section>
+<section class="exercice"><h3>Exercice 2 : commandes en ligne</h3>
+<p>Une enseigne étudie 200 commandes.</p>
+<div class="defile"><table>
+<tr><td></td><th scope="col">Livraison à domicile</th><th scope="col">Retrait en magasin</th><th scope="col">Total</th></tr>
+<tr><th scope="row">Client fidélisé</th><td>72</td><td>48</td><td>120</td></tr>
+<tr><th scope="row">Client non fidélisé</th><td>30</td><td>50</td><td>80</td></tr>
+<tr><th scope="row">Total</th><td>102</td><td>98</td><td>200</td></tr>
+</table></div>
+<p>F : « la commande provient d’un client fidélisé » ; D : « la commande est livrée à domicile ».</p>
+<ol>
+<li><b>Réaliser.</b> Calculer p<sub>F</sub>(D).</li>
+<li><b>Réaliser.</b> Calculer p<sub>D</sub>(F).</li>
+<li><b>Analyser / Raisonner.</b> Comparer p<sub>F</sub>(D) et p<sub>D</sub>(F). Ces deux probabilités sont-elles égales ?</li>
+<li><b>Communiquer.</b> Interpréter chacune des deux probabilités par une phrase.</li>
+</ol>
+</section>
+</div></section>
+</main>
+<script src="../js/classe.js"></script>
+<script src="../js/calculatrice.js"></script>
+</body>
+</html>

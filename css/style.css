@@ -92,6 +92,37 @@ svg text{fill:var(--encre)}
 .tubes div{display:flex;align-items:center;gap:16px}.tubes svg{flex:none;width:54px;height:120px}
 @media(max-width:600px){.haut,.bas{padding-left:16px;padding-right:16px}.accueil h1{padding-left:16px}.classes button{padding-left:16px;min-height:0}main.seance{padding:20px 16px}.exemple{margin-left:16px}.schema{padding:12px}}
 
+/* Exercices, tableaux et formules (chapitre Probabilités) */
+.seances{display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 28px}
+.seances a{padding:8px 16px;border:3px solid var(--encre);border-radius:4px;font-size:18px;font-weight:700;text-decoration:none}
+.seances a[aria-current]{background:var(--encre);color:#fff}
+.capacites{margin-bottom:28px;border-bottom:2px solid var(--encre);font-size:18px}
+.corps ol,.corps ul,.capacites ul{max-width:46em;margin:0 0 14px;padding-left:1.6em}
+.corps li{margin-bottom:6px}
+.exercice{margin-bottom:34px}
+.exercice h3{margin:0 0 8px;font-size:21px}
+.avec-image{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 40px}
+.avec-image>div{flex:1 1 440px}
+.avec-image img{flex:0 1 auto;max-width:min(100%,240px);height:auto}
+.avec-image img.large{max-width:min(100%,460px)}
+.defile{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse}
+th,td{min-width:92px;height:44px;padding:6px 16px;border:2px solid var(--encre);text-align:center}
+th{background:#eef0f3}
+td.gris{background:#d5d9df}
+td.union{background:#dbe5f4}
+td.inter{background:#3d5f99;color:#fff;font-weight:700}
+.cases{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 18px;padding:0;border:0}
+.cases legend{padding:0 0 6px}
+.cases label{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px;border:2px solid var(--encre);border-radius:4px;cursor:pointer}
+.cases input{width:20px;height:20px;margin:0;accent-color:var(--encre)}
+.barre{border-top:2px solid currentColor;line-height:1;display:inline-block}
+sub{font-size:.7em;line-height:0}
+.fraction{display:inline-block;vertical-align:middle;text-align:center;line-height:1.2}
+.fraction>span{display:block}
+.fraction>span:last-child{border-top:2px solid currentColor}
+.fraction .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* Calculatrice à droite de l'écran */
 .calc-flottante{position:fixed;z-index:10;right:0;top:0;height:100%;display:flex;align-items:center;pointer-events:none}
 .calc-flottante.a-gauche{right:auto;left:0;flex-direction:row-reverse}

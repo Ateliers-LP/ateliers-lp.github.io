@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilités, séance D – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="c-1mcva" data-classes="1mcva 1mcvb">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#1mcva"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre" id="nom-classe">1MCV</span>
+</header>
+<main class="seance">
+<h1>Chapitre 1 : Probabilités</h1>
+<p><b>Séance D : unions et intersections (suite).</b></p>
+<nav class="seances" aria-label="Séances du chapitre"><a href="probabilites-a.html#1mcva">Séance A</a><a href="probabilites-b.html#1mcva">Séance B</a><a href="probabilites-c.html#1mcva">Séance C</a><a href="probabilites-d.html#1mcva" aria-current="page">Séance D</a><a href="probabilites-e.html#1mcva">Séance E</a></nav>
+
+<section class="bloc rappel"><h2>I – Vocabulaire : réunions et intersections d’événements</h2><div class="corps">
+<p>Un <b>tableau croisé</b> ou un <b>diagramme</b> rassemble les données sur deux caractères d’une population.</p>
+<div class="defile"><table>
+<tr><td></td><th scope="col">A</th><th scope="col"><span class="barre">A</span></th><th scope="col">Total</th></tr>
+<tr><th scope="row">B</th><td class="inter">13</td><td class="union">15</td><td>28</td></tr>
+<tr><th scope="row"><span class="barre">B</span></th><td class="union">17</td><td>14</td><td>31</td></tr>
+<tr><th scope="row">Total</th><td>30</td><td>29</td><td>59</td></tr>
+</table></div>
+<ul>
+<li><b>Intersection</b> : A ∩ B, qui se lit « A inter B ». Ce sont les issues qui réalisent A <b>et</b> B à la fois : la case foncée.</li>
+<li><b>Réunion</b> : A ∪ B, qui se lit « A union B ». Ce sont les issues qui réalisent A <b>ou</b> B, au moins un des deux : toutes les cases colorées.</li>
+<li><b>Probabilité de la réunion</b> : P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</li>
+<li>Deux événements <b>incompatibles</b> n’ont aucune issue en commun : A ∩ B = ∅ (ensemble vide). Dans ce cas, P(A ∪ B) = P(A) + P(B).</li>
+</ul>
+</div></section>
+
+<section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<p>Avec les données du tableau : P(A) = <span class="fraction"><span>30</span><span class="sr"> sur </span><span>59</span></span> ; P(B) = <span class="fraction"><span>28</span><span class="sr"> sur </span><span>59</span></span> ; P(A ∩ B) = <span class="fraction"><span>13</span><span class="sr"> sur </span><span>59</span></span></p>
+<p>donc P(A ∪ B) = <span class="fraction"><span>30</span><span class="sr"> sur </span><span>59</span></span> + <span class="fraction"><span>28</span><span class="sr"> sur </span><span>59</span></span> − <span class="fraction"><span>13</span><span class="sr"> sur </span><span>59</span></span> = <span class="fraction"><span>45</span><span class="sr"> sur </span><span>59</span></span>.</p>
+</div></section>
+
+<section class="bloc rappel"><h2>Exercices</h2><div class="corps">
+<section class="exercice"><h3>Exercice 1 : QCM</h3>
+<p>On s’intéresse à un client pris au hasard dans un magasin qui vend des tables et des chaises. A est l’événement « le client achète une table » et C l’événement « le client achète des chaises ».</p>
+<fieldset class="cases"><legend>1. <span class="barre">A</span> est l’événement « ne pas acheter de table ».</legend><label><input type="radio" name="q6"> Vrai</label><label><input type="radio" name="q6"> Faux</label></fieldset>
+<fieldset class="cases"><legend>2. p(<span class="barre">A</span>) est égal à 1 + p(A).</legend><label><input type="radio" name="q7"> Vrai</label><label><input type="radio" name="q7"> Faux</label></fieldset>
+<fieldset class="cases"><legend>3. L’événement « le client achète une chaise ou une table » se note C ∩ A.</legend><label><input type="radio" name="q8"> Vrai</label><label><input type="radio" name="q8"> Faux</label></fieldset>
+<fieldset class="cases"><legend>4. La probabilité d’acheter des chaises alors qu’on a acheté une table se note p<sub>A</sub>(C).</legend><label><input type="radio" name="q9"> Vrai</label><label><input type="radio" name="q9"> Faux</label></fieldset>
+<fieldset class="cases"><legend>5. Cette relation est exacte : p(C ∪ A) = p(C) + p(A) − p(C ∩ A).</legend><label><input type="radio" name="q10"> Vrai</label><label><input type="radio" name="q10"> Faux</label></fieldset>
+</section>
+<section class="exercice"><h3>Exercice 2 : calculer les probabilités</h3>
+<div class="defile"><table>
+<tr><td></td><th scope="col">A</th><th scope="col"><span class="barre">A</span></th><th scope="col">Total</th></tr>
+<tr><th scope="row">B</th><td>60</td><td>90</td><td>150</td></tr>
+<tr><th scope="row"><span class="barre">B</span></th><td>20</td><td>30</td><td>50</td></tr>
+<tr><th scope="row">Total</th><td>80</td><td>120</td><td>200</td></tr>
+</table></div>
+<ul>
+<li>p(A ∩ B)</li>
+<li>p(<span class="barre">B</span>)</li>
+<li>p(A ∩ <span class="barre">B</span>)</li>
+<li>p(A ∪ B), de 2 manières différentes</li>
+</ul>
+</section>
+<section class="exercice"><h3>Le jeu de 32 cartes</h3>
+<div class="avec-image"><div>
+<p>Sandy estime que la probabilité de tirer une dame ou une carte rouge est d’au moins <b>56 %</b>. Elle procède au tirage d’une carte avec remise.</p>
+<p>Soit les événements A et B définis par :</p>
+<ul>
+<li>l’événement A : « tirer une dame » ;</li>
+<li>l’événement B : « tirer une carte rouge ».</li>
+</ul>
+<ol>
+<li>Calculer les probabilités P(A) et P(<span class="barre">A</span>).</li>
+<li>Calculer les probabilités P(B) et P(<span class="barre">B</span>).</li>
+<li>En déduire la probabilité P(A ∩ B).</li>
+<li>Calculer la probabilité P(A ∪ B).</li>
+<li>Répondre à la problématique posée.</li>
+</ol>
+</div><img class="large" src="../images/probabilites/cartes.webp" width="859" height="570" alt="Les 32 cartes : as, 7, 8, 9, 10, valet, dame et roi de cœur, de carreau, de trèfle et de pique"></div>
+</section>
+<section class="exercice"><h3>Exercice 4</h3>
+<p>Une banque réalise une enquête sur la fréquence d’arrivée des clients au guichet sur une période donnée. La banque considère que l’arrivée des clients se fait de façon aléatoire. Les résultats de l’enquête sont rassemblés dans le tableau ci-dessous.</p>
+<div class="defile"><table>
+<tr><th scope="col">Nombre de clients</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4 ou plus</th></tr>
+<tr><th scope="row">Probabilité</th><td>0,1</td><td>0,25</td><td>0,3</td><td>0,25</td><td>0,1</td></tr>
+</table></div>
+<p>Quelle est la probabilité de l’événement : « deux clients ou plus se présentent au guichet » ?</p>
+</section>
+<section class="exercice"><h3>Exercice 8</h3>
+<p>Deux événements A et B sont incompatibles. Leurs probabilités sont p(A) = 0,5 et p(B) = 0,4.</p>
+<ol>
+<li>Déterminer p(A ∩ B).</li>
+<li>Déterminer p(A ∪ B).</li>
+</ol>
+</section>
+<section class="exercice"><h3>Exercice 9</h3>
+<p>Deux événements sont notés A et B. On donne : p(A) = 0,5 ; p(B) = 0,4 ; p(A ∩ B) = 0,2.</p>
+<ol>
+<li>Les deux événements sont-ils incompatibles ?</li>
+<li>Calculer p(A ∪ B).</li>
+</ol>
+</section>
+</div></section>
+</main>
+<script src="../js/classe.js"></script>
+<script src="../js/calculatrice.js"></script>
+</body>
+</html>
