@@ -1,0 +1,46 @@
+/* Atelier de résolution graphique (chapitre 3, séance D) : js/resolution-graphique.js */
+.etapes{position:relative;margin-bottom:22px;scroll-margin-top:12px}
+.etapes [role=status]{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 26px;min-height:30px}
+.atelier [hidden],.etapes [hidden]{display:none!important}
+#compte{font-weight:700;font-variant-numeric:tabular-nums}
+.pastille{display:inline-block;min-width:1.7em;margin-right:4px;border:2px solid var(--encre);border-radius:4px;text-align:center;line-height:1.4}
+.pastille.fait{background:var(--encre);color:#fff}
+.atelier .corps{padding-bottom:18px}
+.atelier h3{margin:0 0 8px;font-size:22px}
+.atelier .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 36px;align-items:start}
+.atelier .rang{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.atelier .corps button,.atelier select{min-height:44px;padding:6px 16px;border:2px solid var(--encre);border-radius:4px;background:#fff;color:inherit;font:inherit;font-size:18px}
+.atelier .corps button{font-weight:700}
+.atelier .corps button.principal,.atelier .corps button[aria-pressed=true]{background:var(--encre);color:#fff}
+.atelier .corps button:disabled{opacity:.45;cursor:default}
+.atelier input{width:4.2em;height:44px;padding:0 8px;border:2px solid var(--encre);border-radius:4px;background:#fff;color:inherit;font:inherit}
+.atelier input.long{width:8em}
+.atelier input.nom{width:11em}
+.atelier table{margin:0 0 14px}
+.atelier caption{padding-bottom:4px;text-align:left;font-weight:700}
+.atelier th,.atelier td{min-width:46px;height:38px;padding:3px 9px}
+.atelier td.fait{background:#d5d9df;font-weight:700}
+.atelier .plan svg{display:block;width:100%;height:auto;margin:0 auto;border:2px solid var(--encre);border-radius:4px;background:#fff;touch-action:manipulation}
+.atelier .plan .carre{max-width:min(100%,600px)}
+.atelier .cliquable svg{cursor:crosshair}
+.atelier .legende{margin:8px 0 0;font-size:17px}
+.atelier .formule{font-size:21px;font-weight:700}
+.atelier .avis{min-height:30px;font-weight:700}
+.cf{color:#205cad}.cg{color:#b44909}
+.copie article{margin-top:22px;padding-top:16px;border-top:2px solid var(--encre)}
+.copie .plan svg{max-width:420px;margin:0}
+.copie th{text-align:left}
+@media(max-width:820px){.atelier .grille{grid-template-columns:1fr}}
+@media print{
+  .haut,.etapes,.atelier button,.atelier select,.sans-impression{display:none!important}
+  main.seance{padding:0;font-size:15px}
+  main.seance h1{font-size:26px}
+  .seance>p{margin-bottom:10px}
+  .bloc h2{color:var(--encre);background:none}
+  .atelier .rang:has(#eq-choix){display:none}
+  .atelier .plan .carre{max-width:130mm;margin:0}
+  .copie article{break-inside:avoid}
+  .copie article+article{break-before:page}
+  .copie .grille{grid-template-columns:1fr 1fr}
+  .copie .plan .carre{max-width:82mm}
+}

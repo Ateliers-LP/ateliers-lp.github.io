@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résolution graphique, séance D – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/atelier.css">
+</head>
+<body class="c-1mcva" data-classes="1mcva">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#1mcva"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre" id="nom-classe">1MCVA</span>
+</header>
+<main class="seance">
+<h1>Chapitre 3 : Résolution graphique d’équations et d’inéquations</h1>
+<p><b>Séance D – Entraînement numérique</b><br>Objectif : résoudre graphiquement f(x) = g(x), f(x) ≥ g(x) et f(x) &gt; g(x).</p>
+<nav class="etapes choix" aria-label="Parties de l’atelier">
+<button type="button" data-vue="cours">Cours : équations</button>
+<button type="button" data-vue="equations">Entraînement : équations</button>
+<button type="button" data-vue="inequations">Inéquations</button>
+<button type="button" data-vue="evaluation">Évaluation</button>
+<div role="status"><span id="compte"></span><span id="objectif" hidden></span></div>
+</nav>
+
+<section class="bloc cours atelier" id="cours"><h2>Cours – Résoudre graphiquement f(x) = g(x)</h2><div class="corps"></div></section>
+
+<section class="bloc activite atelier" id="equations" hidden><div class="cadre"><h2>Entraînement – Résoudre f(x) = g(x) sur [−4 ; 4]</h2><div class="corps">
+<p id="fin-temps" hidden><b>Les 20 minutes sont écoulées.</b> Terminer l’exercice en cours ou passer à l’évaluation.</p>
+<div class="grille"><div>
+<p class="rang"><label>Exercice <select id="eq-choix"></select></label></p>
+<p id="eq-formule" class="formule"></p>
+<p id="eq-etape"></p>
+<h3 id="eq-titre"></h3>
+<p id="eq-consigne"></p>
+<div id="eq-action"></div>
+<p id="eq-avis" class="avis" role="status"></p>
+<p id="eq-bilan" class="formule"></p>
+</div><div class="plan">
+<div class="cliquable"><svg id="eq-plan" class="carre" viewBox="0 0 520 520" aria-label="Repère orthonormé, gradué de moins cinq à cinq sur les deux axes"></svg></div>
+<p class="legende">Quadrillage fin : 0,5 unité. <b class="cf">C<sub>f</sub></b> en trait plein, <b class="cg">C<sub>g</sub></b> en tirets.</p>
+</div></div>
+<div class="rang"><button type="button" id="eq-reset">Recommencer</button><button type="button" data-imprimer>Imprimer ou enregistrer en PDF</button></div>
+</div></div></section>
+
+<section class="bloc atelier" id="inequations" hidden><div class="cadre"><h2 id="in-bandeau"></h2><div class="corps">
+<div class="rang"><button type="button" id="in-cours">Cours pas à pas</button><button type="button" id="in-exos">Exercices guidés</button><select id="in-choix" aria-label="Choisir un exercice" hidden></select></div>
+<div class="grille"><div>
+<p id="in-etape"></p>
+<h3 id="in-question"></h3>
+<p id="in-consigne"></p>
+<div id="in-action"></div>
+<p id="in-avis" class="avis" role="status"></p>
+</div><div class="plan"><div id="in-cadre"><svg id="in-plan" viewBox="0 0 640 330" aria-label="Courbes et axe des abscisses"></svg></div>
+<p class="legende"><b class="cf">C<sub>f</sub></b> en trait plein, <b class="cg">C<sub>g</sub></b> en tirets.</p></div></div>
+</div></div></section>
+
+<section class="bloc activite atelier" id="evaluation" hidden><div class="cadre"><h2>Évaluation – Résolution graphique</h2><div class="corps"></div></div></section>
+</main>
+<script src="../js/classe.js"></script>
+<script src="../js/resolution-graphique.js"></script>
+<script src="../js/calculatrice.js"></script>
+<script src="../js/adresse.js"></script>
+</body>
+</html>
