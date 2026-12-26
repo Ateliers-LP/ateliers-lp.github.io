@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableaux d’amortissement, séance TP tableur – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23f58a2c' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/atelier-amortissement.css">
+</head>
+<body class="c-tmcva" data-classes="tmcva tmcvb">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#tmcva"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre" id="nom-classe">TMCVA</span>
+</header>
+<main class="seance">
+<h1>Les tableaux d’amortissement</h1>
+<p><b>Séance TP tableur</b><br>Objectif : compléter un tableau d’amortissement, à la main puis avec des formules de tableur.</p>
+<div class="counters" id="counters" aria-live="polite"></div>
+<div class="tabs" role="tablist" aria-label="Séries d’exercices">
+<button class="tab" role="tab" id="tab-hand" data-series="hand" type="button">Calculs à la main</button>
+<button class="tab" role="tab" id="tab-excel" data-series="excel" type="button">Formules Excel</button>
+</div>
+<nav class="chips" id="chips" aria-label="Exercices"></nav>
+<section class="exo" id="exo" role="tabpanel"></section>
+<div class="fin">
+<button class="linkbtn" type="button" id="btnReset">Recommencer l’atelier</button>
+<span id="resetBox" hidden>Effacer toute la progression sur cet ordinateur ?
+<button class="linkbtn" type="button" id="resetYes">Oui, effacer</button>
+<button class="linkbtn" type="button" id="resetNo">Annuler</button></span>
+</div>
+</main>
+<script src="../js/classe.js"></script>
+<script src="../js/atelier-amortissement.js"></script>
+<script src="../js/calculatrice.js"></script>
+<script src="../js/adresse.js"></script>
+</body>
+</html>
