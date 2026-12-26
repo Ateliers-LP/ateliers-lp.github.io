@@ -41,11 +41,11 @@
 <section class="bloc rappel"><h2>Exercices</h2><div class="corps">
 <section class="exercice"><h3>Exercice 1 : QCM</h3>
 <p>On s’intéresse à un client pris au hasard dans un magasin qui vend des tables et des chaises. A est l’événement « le client achète une table » et C l’événement « le client achète des chaises ».</p>
-<fieldset class="cases"><legend>1. <span class="barre">A</span> est l’événement « ne pas acheter de table ».</legend><label><input type="radio" name="q6"> Vrai</label><label><input type="radio" name="q6"> Faux</label></fieldset>
-<fieldset class="cases"><legend>2. p(<span class="barre">A</span>) est égal à 1 + p(A).</legend><label><input type="radio" name="q7"> Vrai</label><label><input type="radio" name="q7"> Faux</label></fieldset>
-<fieldset class="cases"><legend>3. L’événement « le client achète une chaise ou une table » se note C ∩ A.</legend><label><input type="radio" name="q8"> Vrai</label><label><input type="radio" name="q8"> Faux</label></fieldset>
-<fieldset class="cases"><legend>4. La probabilité d’acheter des chaises alors qu’on a acheté une table se note p<sub>A</sub>(C).</legend><label><input type="radio" name="q9"> Vrai</label><label><input type="radio" name="q9"> Faux</label></fieldset>
-<fieldset class="cases"><legend>5. Cette relation est exacte : p(C ∪ A) = p(C) + p(A) − p(C ∩ A).</legend><label><input type="radio" name="q10"> Vrai</label><label><input type="radio" name="q10"> Faux</label></fieldset>
+<fieldset class="cases"><legend>1. <span class="barre">A</span> est l’événement « ne pas acheter de table ».</legend><label><input type="radio" name="q6" data-juste> Vrai</label><label><input type="radio" name="q6"> Faux</label><b role="status"></b></fieldset>
+<fieldset class="cases"><legend>2. p(<span class="barre">A</span>) est égal à 1 + p(A).</legend><label><input type="radio" name="q7"> Vrai</label><label><input type="radio" name="q7" data-juste> Faux</label><b role="status"></b></fieldset>
+<fieldset class="cases"><legend>3. L’événement « le client achète une chaise ou une table » se note C ∩ A.</legend><label><input type="radio" name="q8"> Vrai</label><label><input type="radio" name="q8" data-juste> Faux</label><b role="status"></b></fieldset>
+<fieldset class="cases"><legend>4. La probabilité d’acheter des chaises alors qu’on a acheté une table se note p<sub>A</sub>(C).</legend><label><input type="radio" name="q9" data-juste> Vrai</label><label><input type="radio" name="q9"> Faux</label><b role="status"></b></fieldset>
+<fieldset class="cases"><legend>5. Cette relation est exacte : p(C ∪ A) = p(C) + p(A) − p(C ∩ A).</legend><label><input type="radio" name="q10" data-juste> Vrai</label><label><input type="radio" name="q10"> Faux</label><b role="status"></b></fieldset>
 </section>
 <section class="exercice"><h3>Exercice 2 : calculer les probabilités</h3>
 <div class="defile"><table>
@@ -103,6 +103,7 @@
 </div></section>
 </main>
 <script src="../js/classe.js"></script>
+<script src="../js/qcm.js"></script>
 <script src="../js/calculatrice.js"></script>
 </body>
 </html>

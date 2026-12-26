@@ -6,3 +6,7 @@ document.querySelectorAll('.qcm').forEach((qcm) => {
     qcm.querySelector('[role=status]').textContent = b.dataset.retour;
   }));
 });
+// Cases à cocher des exercices : la bonne réponse porte data-juste.
+document.querySelectorAll('.cases').forEach((q) => q.addEventListener('change', (e) => {
+  q.querySelector('[role=status]').textContent = 'juste' in e.target.dataset ? '✓ Juste' : '✗ À revoir';
+}));
