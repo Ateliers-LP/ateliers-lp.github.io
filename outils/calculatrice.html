@@ -26,7 +26,7 @@ body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--in
 
 <style>
 .calc{width:332px;margin:0 auto;border:7px solid var(--teal);border-radius:20px 20px 34px 34px;background:linear-gradient(#eceeef,#dcdfe0);padding:8px 10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.3);outline:0;user-select:none;-webkit-user-select:none;font-family:Arial,Helvetica,sans-serif}
-.calc .brand{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 5px;color:#222}
+.calc .brand{display:flex;justify-content:space-between;align-items:center;padding:0 4px 4px;color:#222}
 .calc .brand b{font-size:15px;letter-spacing:1px;font-family:"Arial Black",Arial,sans-serif}
 .calc .brand i{font-size:13px;font-weight:700}
 .lcdwrap{border:6px solid #cfd3d4;border-radius:8px;background:#8b948a;padding:2px;box-shadow:inset 0 0 0 2px #444}
@@ -36,6 +36,15 @@ body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--in
 .lcd .st .on{background:#1b2118;color:#c5cfbf;padding:0 3px}
 .lcd .scr{flex:1;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;padding:0 3px 2px;min-height:0}
 .lcd .ex{word-break:break-all}
+/* Écran de calcul : taille réglable (A− / A+), chaque calcul reste sur une ligne */
+.lcd .cal{font-size:var(--t,17.5px);line-height:1.2}
+.lcd .cal>div{flex:none}
+.lcd .cal .ex{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd .cal .in{white-space:nowrap;overflow:hidden;position:relative;min-height:1.2em}
+.calc .tz{display:flex;gap:5px}
+.calc .tz button{width:38px;height:22px;padding:0;border:1px solid #6b6e70;border-radius:5px;background:#fff;color:#16202e;font:700 14px/1 Arial,sans-serif;cursor:pointer}
+.calc .tz button:disabled{opacity:.4;cursor:default}
+.calc .tz button:focus-visible{outline:2px solid #2b8a97;outline-offset:1px}
 .lcd .rs{text-align:right;word-break:break-all}
 .lcd .in{word-break:break-all;min-height:21px}
 .lcd .cur{background:#1b2118;color:#c5cfbf;animation:bl 1s steps(1) infinite}
@@ -77,7 +86,7 @@ body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--in
 .pad button:active{color:#c0262b}
 </style>
 <div class="calc" id="calc" tabindex="0" aria-label="Calculatrice type lycée (menu calcul)">
- <div class="brand"><b>CALCULATRICE</b><i>type lycée</i></div>
+ <div class="brand"><b>CALCULATRICE</b><span class="tz" role="group" aria-label="Taille des calculs"><button type="button" id="moins" aria-label="Écrire plus petit" title="Plus petit">A−</button><button type="button" id="plus" aria-label="Écrire plus gros" title="Plus gros">A+</button></span><i>type lycée</i></div>
  <div class="lcdwrap"><div class="lcd" id="lcd"></div></div>
  <div class="kb" id="kb"></div>
 </div>
@@ -170,8 +179,17 @@ function render(){
   h+="<div class='menu'>"+N.map((n,i)=>"<div class='"+(i===0?"ok ":"")+(i===menuSel?"hl":"")+"'>"+(i+1)+"<br>"+n+"</div>").join("")+"</div>"+(msg?"<div class='msg'>"+msg+"</div>":"")}
  else if(scr==="setup"){h+="<div class='scr' style='justify-content:flex-start;padding-top:4px'><div>Mode      :Comp</div><div>Angle     :"+angle+"</div><div>Display   :Norm1</div><div>Frac Result:d/c</div></div><div class='fm'>"+["Deg","Rad","Gra"].map(a=>"<span class='"+(a===angle?"":"dim")+"'>"+a+"</span>").join("")+"<span class='dim'></span><span class='dim'></span><span class='dim'></span></div>"}
  else if(err){h+="<div class='scr'><div class='er'>"+err+"</div><div class='ex'>Appuyez :  ◀ : Retour</div><div class='ex'>[EXIT] : Quitter</div></div>"}
- else{h+="<div class='scr'>"+hist.map(e=>"<div class='ex'>"+esc(txt(e.tok))+"</div><div class='rs'>"+esc(e.frac&&e.showFrac?e.frac:e.dec)+"</div>").join("")+"<div class='in'>"+inLine()+"</div></div>"}
- L.innerHTML=h;const sc=L.querySelector('.scr');if(sc)sc.scrollTop=sc.scrollHeight}
+ else{h+="<div class='scr cal'>"+hist.map(e=>"<div class='ex'>"+esc(txt(e.tok))+"</div><div class='rs'>"+esc(e.frac&&e.showFrac?e.frac:e.dec)+"</div>").join("")+"<div class='in'>"+inLine()+"</div></div>"}
+ L.innerHTML=h;const sc=L.querySelector('.scr');if(sc)sc.scrollTop=sc.scrollHeight;suivre()}
+/* le calcul défile : on garde toujours le curseur visible */
+let dec=0;
+function suivre(){const l=document.querySelector(".cal .in");if(!l)return;const c=l.querySelector(".cur"),g=c.offsetLeft,d=g+c.offsetWidth+1;
+ if(d>dec+l.clientWidth)dec=d-l.clientWidth;if(g<dec)dec=g;if(!inp.length)dec=0;l.scrollLeft=dec}
+/* taille des calculs, retenue sur l'ordinateur de l'élève */
+const TAILLES=[14.5,17.5,22,27];let taille=1;
+try{const t=localStorage.getItem("calc-taille");if(t!==null&&TAILLES[+t])taille=+t}catch(e){}
+function changer(n){taille=Math.min(TAILLES.length-1,Math.max(0,taille+n));try{localStorage.setItem("calc-taille",taille)}catch(e){}appliquer();render()}
+function appliquer(){$("lcd").style.setProperty("--t",TAILLES[taille]+"px");$("moins").disabled=taille===0;$("plus").disabled=taille===TAILLES.length-1}
 function inLine(){const a=esc(txt(inp.slice(0,cur))),c=inp[cur]?esc(DISP[inp[cur].v]||inp[cur].v):"&nbsp;",b=esc(txt(inp.slice(cur+1)));return a+"<span class='cur'>"+c+"</span>"+b}
 /* ---------- touches ---------- */
 function insert(code){
@@ -215,12 +233,14 @@ function menuKey(id){
  else if(id==="exit"){scr="run";render()}}
 function setupKey(id){const m={F1:"Deg",F2:"Rad",F3:"Gra"};if(m[id]){angle=m[id];render()}else if(id==="exit"||id==="menu"){scr="run";render()}}
 /* ---------- événements ---------- */
+for(const [id,n] of [["moins",-1],["plus",1]]){$(id).addEventListener("click",()=>{changer(n);$("calc").focus({preventScroll:true})});
+ $(id).addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")e.stopPropagation()})}
 $("kb").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){press(b.dataset.k);$("calc").focus({preventScroll:true})}});
 const KM={Enter:"exe","=":"exe",Backspace:"del",Delete:"del",Escape:"ac",ArrowLeft:"lt",ArrowRight:"rt",ArrowUp:"up",ArrowDown:"down","+":"add","-":"sub","*":"mul","/":"div","(":"lp",")":"rp","^":"pow",".":"dot",",":"dot"};
 $("calc").addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
  const id=/^[0-9]$/.test(e.key)?e.key:KM[e.key];if(!id)return;e.preventDefault();press(id);
  const b=document.querySelector("[data-k='"+id+"']");if(b){b.classList.add("dn");setTimeout(()=>b.classList.remove("dn"),90)}});
-render();
+appliquer();render();
 if(location.hash==="#seule"){const c=$("calc"),h=c.offsetHeight+24,ajuster=()=>{c.style.zoom=innerHeight?Math.min(1,Math.max(.75,innerHeight/h)):1};
  addEventListener("resize",ajuster);ajuster();c.focus({preventScroll:true})}
 </script>
