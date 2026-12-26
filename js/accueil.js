@@ -1,9 +1,9 @@
 // Affiche les trois dernières activités et les chapitres de la classe choisie. L'adresse index.html#2mtne ouvre directement une classe.
 const boutons = [...document.querySelectorAll('[data-classe]')];
 function afficherDernieres(liste) {
-  const recentes = [...liste.querySelectorAll('a')].reverse();
+  const recentes = [...liste.querySelectorAll('details a')].reverse(); // les annexes n'en font pas partie
   recentes.sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || ''));
-  const enCours = recentes[0].closest('details');
+  const enCours = recentes[0]?.closest('details');
   liste.querySelectorAll('details').forEach((d) => { d.open = d === enCours; }); // chapitre en cours déjà déplié
   document.getElementById('dernieres').replaceChildren(...recentes.slice(0, 3).map((lien) => {
     const carte = document.createElement('div');

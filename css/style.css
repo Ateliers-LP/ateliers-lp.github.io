@@ -51,10 +51,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .derniere time{display:block;font-size:16px}
 .derniere b{display:block;font-size:22px;line-height:1.3}
 details{border-top:2px solid var(--encre)}
-[data-liste] details:last-child{border-bottom:2px solid var(--encre)}
+[data-liste] details:last-of-type{border-bottom:2px solid var(--encre)}
 summary{padding:12px 4px;font-size:20px;font-weight:700;cursor:pointer}
 details a{display:block;margin:0 0 10px 24px;padding:10px 14px;border-left:6px solid var(--classe);font-size:19px}
 details a:hover{background:#f1f2f4}
+.annexes{margin-top:22px}
+.annexes h3{margin:0 0 4px;font-size:18px}
+.annexes a{display:block;width:fit-content;padding:8px 4px;font-size:18px}
 .outils{flex:1 1 100%;margin:0;padding-top:4px}
 .outils a{display:inline-block;padding:8px 10px;font-weight:700}
 @media(max-height:760px) and (min-width:601px){.classes button{min-height:290px;padding-top:20px}.classes svg{max-height:130px}}
