@@ -1,6 +1,6 @@
 # Repère
 
-Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCV, TMCV). Pages HTML simples, sans installation : ouvrir `index.html`.
+Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA, TMCVB ; A = commerce, B = vente). Pages HTML simples, sans installation : ouvrir `index.html`.
 
 - `index.html` : accueil et liste des activités par classe
 - `seances/` : une page par séance (rappel, activité, cours, exemple)

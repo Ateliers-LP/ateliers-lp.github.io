@@ -6,8 +6,11 @@
   --classe:#ffc533; --classe-texte:var(--encre); --point:#fff; /* couleur de la classe, changée ci-dessous */
 }
 .c-2mtne{--classe:#5b2a91;--classe-texte:#fff;--point:#5b2a91;--l1:rgba(255,255,255,.12);--l2:rgba(255,255,255,.09)}
-.c-1mcv{--classe:#ffc533;--classe-texte:var(--encre);--point:#fff}
-.c-tmcv{--classe:#f58a2c;--classe-texte:var(--encre);--point:#fff}
+/* 1re en jaune, terminale en orange ; option B (vente) dans une teinte plus claire */
+.c-1mcva{--classe:#ffc533}
+.c-1mcvb{--classe:#ffe38f}
+.c-tmcva{--classe:#f58a2c}
+.c-tmcvb{--classe:#ffb98a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--encre);font:18px/1.5 Andika,"Trebuchet MS",Verdana,sans-serif}
 h1,.titre{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
@@ -33,10 +36,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Accueil */
 .accueil h1{font-size:48px;padding:10px 40px 22px}
 .classes{display:flex;flex-wrap:wrap}
-.classes button{flex:1 1 300px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:26px 32px 0 40px;border:0;text-align:left;background-color:var(--classe);color:var(--classe-texte)}
-.classes button[aria-pressed=true]{flex-grow:1.5}
-.classes .titre{display:block;font-size:60px;margin-bottom:8px}
-.classes svg{width:100%;height:210px}
+.classes button{flex:1 1 200px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:26px 20px 12px 24px;border:0;text-align:left;background-color:var(--classe);color:var(--classe-texte)}
+.classes button:first-child{padding-left:40px}
+.classes button[aria-pressed=true]{flex-grow:1.6}
+.classes .titre{display:block;font-size:52px;margin-bottom:8px}
+.classes svg{width:100%;max-height:210px}
 .bas{display:flex;flex-wrap:wrap;gap:36px 64px;padding:34px 40px 44px}
 .bas section:first-child{flex:2 1 480px}.bas section{flex:1 1 300px}
 .bas h2{font-size:32px;margin-bottom:10px}
