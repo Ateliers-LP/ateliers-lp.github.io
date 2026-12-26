@@ -27,7 +27,12 @@
 <tr><th scope="row">A</th><td class="actif">A ∪ B</td><td class="actif">A ∪ B</td></tr>
 <tr><th scope="row"><span class="barre">A</span></th><td class="actif">A ∪ B</td><td class="gris"></td></tr>
 </table></div></div></div>
-<p><em>Cette partie se complète en classe, sur la feuille.</em></p>
+<ul>
+<li>L’<b>intersection</b> de A et B se note <b>A ∩ B</b> et se lit « A inter B ». Elle se réalise quand A <b>et</b> B se réalisent tous les deux.</li>
+<li>La <b>réunion</b> de A et B se note <b>A ∪ B</b> et se lit « A union B ». Elle se réalise quand A <b>ou</b> B se réalise, c’est-à-dire au moins l’un des deux.</li>
+</ul>
+<p><b>p(A ∪ B) = p(A) + p(B) − p(A ∩ B)</b></p>
+<p>On enlève p(A ∩ B) parce que les issues communes à A et B ont été comptées deux fois.</p>
 </div></section>
 
 <section class="bloc exemple"><h2>Exemple</h2><div class="corps">
@@ -44,6 +49,13 @@
 <tr><th scope="row">Roses</th><td>9</td><td>21</td><td>30</td></tr>
 <tr><th scope="row">Total</th><td>15</td><td>35</td><td>50</td></tr>
 </table></div>
+<p>On choisit un client au hasard parmi les 50.</p>
+<ul>
+<li>p(A) = <span class="fraction"><span>35</span><span class="sr"> sur </span><span>50</span></span> = 0,7 et p(B) = <span class="fraction"><span>20</span><span class="sr"> sur </span><span>50</span></span> = 0,4</li>
+<li>A ∩ B : « le client préfère les guirlandes <b>et</b> le bleu ». Le tableau donne 14 clients, donc p(A ∩ B) = <span class="fraction"><span>14</span><span class="sr"> sur </span><span>50</span></span> = 0,28.</li>
+<li>A ∪ B : « le client préfère les guirlandes <b>ou</b> le bleu ». p(A ∪ B) = 0,7 + 0,4 − 0,28 = 0,82</li>
+</ul>
+<p>Vérification dans le tableau : 14 + 21 + 6 = 41 clients, et <span class="fraction"><span>41</span><span class="sr"> sur </span><span>50</span></span> = 0,82.</p>
 </div></section>
 
 <section class="bloc rappel"><h2>II – Exercices</h2><div class="corps">
