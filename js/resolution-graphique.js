@@ -1,6 +1,5 @@
-// Atelier « Résolution graphique » : cours, entraînement (équations, inéquations) et évaluation notée sur 10.
-// Tout reste dans l'onglet (sessionStorage) : rien n'est envoyé, et la copie s'efface à la fermeture de l'onglet,
-// pour que l'élève suivant sur le même ordinateur ne la retrouve pas.
+// Atelier « Résolution graphique » : cours et entraînement (équations, inéquations).
+// Le minuteur et les exercices réussis restent dans l'onglet (sessionStorage) : rien n'est envoyé.
 {
   const $ = (s) => document.querySelector(s);
   const moins = (n) => String(n).replace('-', '−').replace('.', ',');
@@ -15,23 +14,10 @@
 
   /* ---------- Travail de l'élève ---------- */
   const CLE = 'resolution-graphique';
-  const sujets = [
-    { f: [[-3, -1], [2, 4]], g: [[-3, 4], [2, -1]], racines: [[-0.5, 1.5]], bornes: '[−3 ; 2]', bareme: [1, 0.5, 0.5, 1] },
-    { f: [[-4, 3], [0, -1], [4, 3]], g: [[-4, 1], [4, 1]], racines: [[-2, 1], [2, 1]], bornes: '[−4 ; 4]', bareme: [1, 0.5, 0.5, 1] },
-    { f: [[-4, -1], [-2, 3], [0, -1], [2, 3], [4, 2]], g: [[-4, 1], [4, 1]], racines: [[-3, 1], [-1, 1], [1, 1]], bornes: '[−4 ; 4]', bareme: [1, 1, 1, 1] },
-  ];
-  const vide = () => ({ f: [], g: [], traceF: false, traceG: false, marques: [], pointilles: [], cercles: [], reponses: ['', '', ''] });
-  const neuf = () => ({ copies: sujets.map(vide), fin: 0, prenom: '', classe: '', reussis: [], rendue: null });
+  const neuf = () => ({ fin: 0, reussis: [] });
   let travail = neuf();
   try { travail = JSON.parse(sessionStorage.getItem(CLE)) || travail; } catch (e) {}
   const enregistrer = () => { try { sessionStorage.setItem(CLE, JSON.stringify(travail)); } catch (e) {} };
-  let imprimee = false;
-  addEventListener('afterprint', () => { imprimee = !!travail.rendue; });
-  addEventListener('beforeunload', (e) => {
-    const commence = JSON.stringify(travail.copies) !== JSON.stringify(sujets.map(vide));
-    if (commence && !imprimee) e.preventDefault();
-  });
-
   /* ---------- Navigation, minuteur, objectif ---------- */
   let vue = 'cours';
   function aller(v, defiler = true) {
@@ -40,7 +26,6 @@
     document.querySelectorAll('.atelier').forEach((s) => { s.hidden = s.id !== v; });
     document.querySelectorAll('.etapes [data-vue]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vue === v));
     if (v === 'cours') lecon();
-    if (v === 'evaluation') evaluer();
     objectif();
     minuteur();
     if (defiler) $('.etapes').scrollIntoView();
@@ -49,7 +34,7 @@
     const n = travail.reussis.length;
     const zone = $('#objectif');
     zone.hidden = vue !== 'equations';
-    zone.innerHTML = `<b>Objectif : ${Math.min(n, 5)} / 5</b> ` + [1, 2, 3, 4, 5].map((i) => `<span class="pastille${i <= n ? ' fait' : ''}">${i <= n ? '✓' : i}</span>`).join('') + (n >= 5 ? ' <b>Objectif atteint : passer à l’évaluation.</b>' : '');
+    zone.innerHTML = `<b>Objectif : ${Math.min(n, 5)} / 5</b> ` + [1, 2, 3, 4, 5].map((i) => `<span class="pastille${i <= n ? ' fait' : ''}">${i <= n ? '✓' : i}</span>`).join('') + (n >= 5 ? ' <b>Objectif atteint.</b>' : '');
   }
   function minuteur() {
     const reste = Math.max(0, Math.ceil((travail.fin - Date.now()) / 1000));
@@ -64,7 +49,7 @@
     if (b && 'imprimer' in b.dataset) print();
   });
 
-  /* ---------- Construction dans un repère (cours et évaluation) ---------- */
+  /* ---------- Construction dans un repère (cours) ---------- */
   function construction(r) {
     const X = (x) => 240 + 42 * x, Y = (y) => 240 - 42 * y;
     let s = '';
@@ -97,12 +82,12 @@
     for (const { p: [x, y], n } of r.marques) s += croix(X(x), Y(y), ENCRE) + texte(X(x + 0.36), Y(y + 0.3), n, 26, ENCRE, HALO);
     return `<svg class="carre" viewBox="0 0 480 480" role="img" aria-label="Construction dans un repère orthonormé">${s}</svg>`;
   }
-  const attendue = (t) => ({ ...vide(), f: t.f, g: t.g, traceF: true, traceG: true, marques: t.racines.map((p, j) => ({ p, n: 'ABC'[j] })), pointilles: t.racines, cercles: t.racines.map((p) => p[0]) });
 
   /* ---------- Cours : équations ---------- */
   let pas = 0;
   function lecon() {
-    const r = attendue(sujets[1]);
+    const racines = [[-2, 1], [2, 1]];
+    const r = { f: [[-4, 3], [0, -1], [4, 3]], g: [[-4, 1], [4, 1]], traceF: true, traceG: true, marques: racines.map((p, j) => ({ p, n: 'AB'[j] })), pointilles: racines, cercles: [-2, 2] };
     if (pas < 4) r.cercles = [];
     if (pas < 3) r.pointilles = [];
     if (pas < 2) r.marques.forEach((m) => { m.n = ''; });
@@ -295,7 +280,6 @@
     choix.onchange = () => { n = Number(choix.value); recommencer(); };
     $('#eq-reset').onclick = () => { if (confirm('Effacer la construction et recommencer ?')) recommencer(); };
     recommencer();
-    window.viderEquations = () => { n = 0; choix.value = 0; recommencer(); };
   }
 
   /* ---------- Inéquations : cours et exercices ---------- */
@@ -484,126 +468,6 @@
     $('#in-exos').onclick = () => exercices(0);
     $('#in-cours').onclick = () => { cours = true; n = 0; recommencer(); };
     recommencer();
-    window.viderInequations = $('#in-cours').onclick;
-  }
-
-  /* ---------- Évaluation ---------- */
-  let exo = 0, outil = 'f';
-  const propre = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const nombre = (v) => moins(Number(v.toFixed(2)));
-  const outils = [['f', 'Points de C<sub>f</sub>'], ['g', 'Points de C<sub>g</sub>'], ['marques', 'Signe + et nom'], ['pointilles', 'Pointillé vertical'], ['cercles', 'Entourer une abscisse'], ['gomme', 'Gommer']];
-  const tableau = (pts, k) => `<table><caption class="c${k}">Courbe C<sub>${k}</sub></caption><tr><th scope="row">x</th>${pts.map((p) => `<td>${moins(p[0])}</td>`).join('')}</tr><tr><th scope="row">${k}(x)</th>${pts.map((p) => `<td>${moins(p[1])}</td>`).join('')}</tr></table>`;
-
-  function evaluer() {
-    const zone = $('#evaluation .corps');
-    if (travail.rendue) { zone.innerHTML = copie(travail.rendue); $('#ev-neuf').onclick = nouveau; return; }
-    const t = sujets[exo], r = travail.copies[exo];
-    zone.innerHTML = `<div class="rang">${sujets.map((_, j) => `<button type="button" data-exo="${j}" aria-pressed="${exo === j}">Exercice ${j + 1}</button>`).join('')}</div>
-      <div class="grille"><div><h3>Résoudre f(x) = g(x) sur ${t.bornes}.</h3><p>Tracer les courbes C<sub>f</sub> et C<sub>g</sub> à partir des points des tableaux.</p>${tableau(t.f, 'f')}${tableau(t.g, 'g')}
-      <p>Choisir un outil, puis cliquer sur le repère. Pour un pointillé, cliquer sur son origine. La gomme enlève un élément au clic.</p>
-      <div class="rang">${outils.map(([k, nom]) => `<button type="button" data-outil="${k}" aria-pressed="${outil === k}">${nom}</button>`).join('')}</div>
-      <div class="rang"><button type="button" id="ev-F">Tracer C<sub>f</sub></button><button type="button" id="ev-G">Tracer C<sub>g</sub></button></div>
-      <p>Les solutions de l’équation sont</p><div class="rang">${r.reponses.map((v, j) => `<label>x<sub>${j + 1}</sub> = <input maxlength="20" autocomplete="off" value="${propre(v)}" data-x="${j}"></label>`).join('')}</div></div>
-      <div class="plan cliquable" id="ev-plan">${construction(r)}</div></div>
-      <div class="rang"><button type="button" id="ev-rendre" class="principal">Rendre ma copie</button></div><div id="ev-fin"></div>`;
-    const maj = () => { enregistrer(); $('#ev-plan').innerHTML = construction(r); };
-    for (const k of ['F', 'G']) $('#ev-' + k).onclick = () => {
-      if (r[k.toLowerCase()].length < 2) return alert('Placer au moins deux points pour cette courbe.');
-      r['trace' + k] = true;
-      maj();
-    };
-    zone.querySelectorAll('[data-exo]').forEach((b) => { b.onclick = () => { exo = Number(b.dataset.exo); evaluer(); }; });
-    zone.querySelectorAll('[data-outil]').forEach((b) => {
-      b.onclick = () => {
-        outil = b.dataset.outil;
-        zone.querySelectorAll('[data-outil]').forEach((c) => c.setAttribute('aria-pressed', c === b));
-      };
-    });
-    zone.querySelectorAll('[data-x]').forEach((el) => { el.oninput = () => { r.reponses[Number(el.dataset.x)] = el.value; enregistrer(); }; });
-    $('#ev-plan').onclick = (e) => {
-      const p = position($('#ev-plan svg'), e);
-      const x = Math.round((p.x - 240) / 21) / 2 || 0, y = Math.round((240 - p.y) / 21) / 2 || 0; // « || 0 » évite −0
-      if (Math.abs(x) > 5 || Math.abs(y) > 5) return;
-      const ici = (a) => a[0] === x && a[1] === y;
-      const sauf = (liste, test) => liste.filter((v) => !test(v));
-      if (outil === 'f' || outil === 'g') { r[outil] = sauf(r[outil], (a) => a[0] === x); r[outil].push([x, y]); }
-      if (outil === 'marques') {
-        const saisie = prompt('Nommer le point par une lettre.', r.marques.find((m) => ici(m.p))?.n || '');
-        if (saisie === null) return;
-        const n = saisie.trim().toUpperCase();
-        if (n !== '' && !/^[A-Z]$/.test(n)) return alert('Saisir une seule lettre.');
-        r.marques = sauf(r.marques, (m) => ici(m.p));
-        r.marques.push({ p: [x, y], n });
-      }
-      if (outil === 'pointilles' && !r.pointilles.some(ici)) r.pointilles.push([x, y]);
-      if (outil === 'cercles' && Math.abs(y) <= 0.5 && !r.cercles.includes(x)) r.cercles.push(x);
-      if (outil === 'gomme') {
-        if (Math.abs(y) <= 0.5 && r.cercles.includes(x)) r.cercles = sauf(r.cercles, (a) => a === x);
-        else if (r.pointilles.some(ici)) r.pointilles = sauf(r.pointilles, ici);
-        else if (r.marques.some((m) => ici(m.p))) r.marques = sauf(r.marques, (m) => ici(m.p));
-        else if (r.g.some(ici)) r.g = sauf(r.g, ici);
-        else r.f = sauf(r.f, ici);
-      }
-      maj();
-    };
-    $('#ev-rendre').onclick = () => {
-      $('#ev-fin').innerHTML = `<form id="ev-envoi"><p>Vérifier les trois exercices avant la correction : la copie ne pourra plus être modifiée.</p><div class="rang"><label>Prénom <input class="nom" id="ev-prenom" maxlength="60" autocomplete="off" required></label><label>Classe <input class="nom" id="ev-classe" maxlength="40" autocomplete="off" required></label><button class="principal">Corriger ma copie</button></div></form>`;
-      $('#ev-prenom').value = travail.prenom;
-      $('#ev-classe').value = travail.classe;
-      $('#ev-prenom').focus();
-      $('#ev-envoi').onsubmit = rendre;
-    };
-  }
-  // Part des éléments attendus, moins les éléments en trop.
-  function part(donnes, attendus, egal) {
-    const pris = new Set();
-    for (const d of donnes) {
-      const j = attendus.findIndex((v, i) => !pris.has(i) && egal(d, v));
-      if (j >= 0) pris.add(j);
-    }
-    return Math.max(0, 2 * pris.size - donnes.length) / attendus.length;
-  }
-  function noter(r, t) {
-    const egal = (a, b) => a[0] === b[0] && a[1] === b[1];
-    const marque = (m, v) => egal(m.p, v), abscisse = (x, v) => x === v[0];
-    const bienNommes = r.marques.filter((m) => m.n && r.marques.filter((v) => v.n === m.n).length === 1);
-    const valeurs = r.reponses.map((v) => v.trim()).filter(Boolean).map((v) => Number(v.replace('−', '-').replace(',', '.')));
-    return [
-      ((r.traceF ? part(r.f, t.f, egal) : 0) + (r.traceG ? part(r.g, t.g, egal) : 0)) / 2,
-      (part(r.marques, t.racines, marque) + part(bienNommes, t.racines, marque)) / 2,
-      (part(r.pointilles, t.racines, egal) + part(r.cercles, t.racines, abscisse)) / 2,
-      part(valeurs, t.racines, abscisse),
-    ].map((v, j) => v * t.bareme[j]);
-  }
-  function rendre(e) {
-    e.preventDefault();
-    travail.rendue = { prenom: $('#ev-prenom').value.trim(), classe: $('#ev-classe').value.trim(), date: new Date().toISOString(), points: travail.copies.map((r, i) => noter(r, sujets[i])) };
-    enregistrer();
-    evaluer();
-    $('.etapes').scrollIntoView();
-  }
-  function copie(c) {
-    const total = c.points.flat().reduce((a, b) => a + b, 0);
-    const criteres = ['Courbes', 'Intersections', 'Projections et abscisses', 'Phrase de réponse'];
-    return `<div class="copie"><p><b>${propre(c.prenom)}, ${propre(c.classe)}</b>, le ${new Date(c.date).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}</p>
-      <h3>Note : ${nombre(total)} / 10</h3>
-      <div class="sans-impression"><p>Imprimer la copie ou l’enregistrer en PDF : elle reste sur cet ordinateur seulement et s’efface à la fermeture de l’onglet.</p><div class="rang"><button type="button" class="principal" data-imprimer>Imprimer ou enregistrer en PDF</button><button type="button" id="ev-neuf">Effacer et commencer un nouvel essai</button></div></div>
-      ${sujets.map((t, i) => {
-        const r = travail.copies[i];
-        return `<article><h3>Exercice ${i + 1}</h3><div class="grille"><div class="plan"><p><b>Construction rendue</b></p>${construction(r)}</div><div class="plan"><p><b>Construction attendue</b></p>${construction(attendue(t))}</div></div>
-          <p>Réponse rendue : ${r.reponses.map((v, j) => (v ? `x<sub>${j + 1}</sub> = ${propre(v)}` : '')).filter(Boolean).join(' ; ') || 'aucune valeur saisie'}<br>Solutions attendues : ${t.racines.map((p) => moins(p[0])).join(' ; ')}</p>
-          <table>${criteres.map((s, j) => `<tr><th scope="row">${s}</th><td>${nombre(c.points[i][j])} / ${nombre(t.bareme[j])}</td></tr>`).join('')}</table></article>`;
-      }).join('')}</div>`;
-  }
-  function nouveau() {
-    if (!confirm('Commencer un nouvel essai ? La copie et la note seront effacées.')) return;
-    travail = neuf();
-    enregistrer();
-    imprimee = false;
-    exo = 0; outil = 'f'; pas = 0;
-    window.viderEquations();
-    window.viderInequations();
-    aller('cours');
   }
 
   setInterval(minuteur, 1000);

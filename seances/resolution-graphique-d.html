@@ -21,14 +21,13 @@
 <button type="button" data-vue="cours">Cours : équations</button>
 <button type="button" data-vue="equations">Entraînement : équations</button>
 <button type="button" data-vue="inequations">Inéquations</button>
-<button type="button" data-vue="evaluation">Évaluation</button>
 <div role="status"><span id="compte"></span><span id="objectif" hidden></span></div>
 </nav>
 
 <section class="bloc cours atelier" id="cours"><h2>Cours – Résoudre graphiquement f(x) = g(x)</h2><div class="corps"></div></section>
 
 <section class="bloc activite atelier" id="equations" hidden><div class="cadre"><h2>Entraînement – Résoudre f(x) = g(x) sur [−4 ; 4]</h2><div class="corps">
-<p id="fin-temps" hidden><b>Les 20 minutes sont écoulées.</b> Terminer l’exercice en cours ou passer à l’évaluation.</p>
+<p id="fin-temps" hidden><b>Les 20 minutes sont écoulées.</b> Terminer l’exercice en cours.</p>
 <div class="grille"><div>
 <p class="rang"><label>Exercice <select id="eq-choix"></select></label></p>
 <p id="eq-formule" class="formule"></p>
@@ -56,8 +55,6 @@
 </div><div class="plan"><div id="in-cadre"><svg id="in-plan" viewBox="0 0 640 330" aria-label="Courbes et axe des abscisses"></svg></div>
 <p class="legende"><b class="cf">C<sub>f</sub></b> en trait plein, <b class="cg">C<sub>g</sub></b> en tirets.</p></div></div>
 </div></div></section>
-
-<section class="bloc activite atelier" id="evaluation" hidden><div class="cadre"><h2>Évaluation – Résolution graphique</h2><div class="corps"></div></div></section>
 </main>
 <script src="../js/classe.js"></script>
 <script src="../js/resolution-graphique.js"></script>
