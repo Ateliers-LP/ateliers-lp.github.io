@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoGebra – Mathématiques Physique-Chimie</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+.retour{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;background:#16202e;padding:8px 20px;color:#fff;font-size:16px}
+.retour a{padding:4px 0;color:#fff;font-weight:700}
+.retour span{margin-left:auto;font-size:14px}
+.vues{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vues button{min-height:40px;padding:4px 16px;border:2px solid #fff;border-radius:4px;background:transparent;color:#fff;font-weight:700}
+.vues button:disabled{opacity:.45;cursor:default}
+.retour :focus-visible{outline-color:#ffc533}
+.geogebra{flex:1;display:flex;flex-direction:column;min-height:420px;margin:0}
+.ggb-cadre{flex:1;border:0;border-radius:0}
+.ggb-mention{margin:0;padding:3px 20px}
+</style>
+</head>
+<body>
+<nav class="retour"><a href="../index.html">← Retour à l’accueil du site</a>
+<div class="vues" role="group" aria-label="Affichage de GeoGebra">
+<button type="button" data-vue="1" disabled>Graphique</button>
+<button type="button" data-vue="2" disabled>Géométrie</button>
+<button type="button" data-vue="5" disabled>3D</button>
+</div></nav>
+<div class="geogebra" data-app="classic" data-plein></div>
+<script>
+// Appelé par js/geogebra.js quand GeoGebra est prêt. js/retour.js garde ensuite le travail dans le navigateur.
+window.geogebraPret = (applet) => {
+  document.querySelectorAll('[data-vue]').forEach((b) => {
+    b.disabled = false;
+    b.addEventListener('click', () => applet.setPerspective(b.dataset.vue)); // la figure en cours est gardée
+  });
+  window.travail = () => applet.getXML();
+  window.donnees = () => applet.getBase64();
+  window.reprendre = (fichier) => applet.setBase64(fichier);
+  window.contenuDepart = () => 'geogebra';
+  const s = document.createElement('script');
+  s.src = '../js/retour.js';
+  document.body.append(s);
+};
+</script>
+<script src="../js/geogebra.js"></script>
+</body>
+</html>

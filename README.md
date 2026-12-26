@@ -6,6 +6,8 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `seances/` : une page par séance (rappel, activité, cours, exemple)
 - `images/` : illustrations, un dossier par chapitre
 - `outils/` : calculatrice, tableur vide (`tableur.html`), le même avec l’exercice (`tableau-amortissement.html`), test des ions
+- `outils/geogebra.html` : GeoGebra en pleine page (graphique, géométrie, 3D), travail gardé dans le navigateur
+- `js/geogebra.js` : pour mettre une figure GeoGebra dans une séance ; mode d’emploi en haut du fichier. GeoGebra est chargé depuis www.geogebra.org
 - `js/atelier-amortissement.js` : atelier « Les tableaux d’amortissement » ; un mauvais arrondi donne un avertissement, sans être compté faux
 - `js/retour.js` : bandeau de retour des outils, et enregistrement automatique du travail dans les tableurs
 - `js/adresse.js` : bouton « Adresse du site », affichée en plein écran pour la projeter
