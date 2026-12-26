@@ -9,6 +9,7 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `outils/geogebra.html` : GeoGebra en pleine page (graphique, géométrie, 3D), travail gardé dans le navigateur
 - `js/geogebra.js` : pour mettre une figure GeoGebra dans une séance ; mode d’emploi en haut du fichier. GeoGebra est chargé depuis www.geogebra.org
 - `js/atelier-amortissement.js` : atelier « Les tableaux d’amortissement » ; un mauvais arrondi donne un avertissement, sans être compté faux
+- `seances/lumiere-couleurs.html` : atelier « Lumière et couleurs » (2MTNE), avec une page par partie dans `seances/lumiere-couleurs/` ; onglets dans `js/lumiere-couleurs.js`
 - `js/retour.js` : bandeau de retour des outils, et enregistrement automatique du travail dans les tableurs
 - `js/adresse.js` : bouton « Adresse du site », affichée en plein écran pour la projeter
 - `js/calculatrice.js` : calculatrice qui flotte par-dessus la page, à droite ou à gauche
