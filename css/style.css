@@ -37,13 +37,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .adresse-bouton{min-height:44px;margin-left:auto;padding:6px 16px;border:2px solid currentColor;border-radius:4px;background:transparent;font-weight:700}
 .haut nav .adresse-bouton{margin-left:28px}
 /* Adresse projetée en plein écran */
-.adresse-ecran{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:3vw;border:0;background:#fff;color:var(--encre);text-align:center;cursor:pointer}
-.adresse-ecran[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh}
+.adresse-ecran{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:2vh 3vw 15vh;border:0;background:#fff;color:var(--encre);text-align:center;cursor:pointer}
+.adresse-ecran[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vh}
 .adresse-ecran::backdrop{background:#fff}
-.adresse-ecran p{margin:0;font-size:max(20px,2.6vw)}
-.adresse-ecran strong{font-size:9vw;line-height:1.2;white-space:nowrap}
+.adresse-ecran p{margin:0;font-size:clamp(20px,2.6vw,6vh);font-weight:700}
+.adresse-ecran .navigateur{flex:0 1 auto;width:min(94vw,120vh);height:auto}
+.adresse-ecran strong{font-size:min(9vw,19vh);line-height:1.15;white-space:nowrap}
 .adresse-ecran img{position:fixed;right:2vw;bottom:2vw;width:max(110px,20vh)}
-.adresse-ecran button{min-height:48px;padding:8px 28px;border:3px solid var(--encre);border-radius:4px;background:#fff;font-weight:700}
+.adresse-ecran button{margin-top:2.5vh;min-height:48px;padding:8px 28px;border:3px solid var(--encre);border-radius:4px;background:#fff;font-weight:700}
 
 /* Accueil */
 .accueil h1{font-size:48px;padding:10px 40px 22px}

@@ -18,7 +18,7 @@ $('remise').addEventListener('submit', (e) => {
   $('m2').textContent = avis($('r2'), juste2);
   if (juste1) $('part-remise').textContent = '36,00 €';
   if (juste1 && juste2) $('part-prix').textContent = '204,00 €';
-  $('message').textContent = !juste1 ? 'Pour prendre 15 % de 240, calcule 240 × 15 ÷ 100.'
-    : !juste2 ? 'La remise est juste. Enlève-la maintenant du prix de départ.'
+  $('message').textContent = !juste1 ? 'Pour prendre 15 % de 240, calculer 240 × 15 ÷ 100.'
+    : !juste2 ? 'La remise est juste. L’enlever maintenant du prix de départ.'
     : 'Bravo : 240 × 0,15 = 36,00 €, puis 240,00 − 36,00 = 204,00 €.';
 });

@@ -18,8 +18,8 @@ function afficher() {
   $('t1').textContent = soude ? 'précipité' : 'pas de soude';
   $('t2').textContent = soude ? f.nom : 'pour l’instant';
   $('tube').setAttribute('aria-label', 'Tube avec la solution ' + (numero + 1) + (soude ? ', précipité ' + f.nom : ', sans soude'));
-  $('message').textContent = !reponse ? '' : !soude ? 'Ajoute d’abord la soude et observe.'
-    : reponse === f.ion ? '✓ Juste' : '✗ À revoir : compare la couleur avec le cours.';
+  $('message').textContent = !reponse ? '' : !soude ? 'Ajouter d’abord la soude et observer.'
+    : reponse === f.ion ? '✓ Juste' : '✗ À revoir : comparer la couleur avec le cours.';
 }
 flacons.forEach((b, i) => b.addEventListener('click', () => { numero = i; soude = false; reponse = ''; afficher(); }));
 $('soude').addEventListener('click', () => { soude = true; afficher(); });

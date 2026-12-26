@@ -50,7 +50,7 @@ select.bad{border-color:#d33;background:#fdeaea}
 <h1>Reconnaître des ions en solution</h1>
 <p class="cap">Version 1 : ions cuivre II, fer II et fer III, avec la soude (hydroxyde de sodium).</p>
 <h2>1. Équipement de sécurité</h2>
-<p>Avant de manipuler, coche chaque élément que tu portes. Sans blouse ni chaussures fermées, on ne manipule pas.</p>
+<p>Avant de manipuler, cocher chaque équipement porté. Sans blouse ni chaussures fermées, on ne manipule pas.</p>
 <div id="safety"></div>
 <div class="row"><button class="btn" id="go" disabled>Commencer l'activité</button></div>
 </section>
@@ -58,10 +58,10 @@ select.bad{border-color:#d33;background:#fdeaea}
 <section id="act" hidden>
 <h2>2. Manipulation</h2>
 <ol class="steps">
-<li>Clique sur un flacon pour remplir un tube à essai avec cette solution.</li>
-<li>Clique sur le flacon de soude pour prendre la pipette.</li>
-<li>Clique sur le tube pour faire tomber les gouttes une à une. Observe.</li>
-<li>Vide le tube dans le bécher poubelle avant d'en prendre un autre.</li>
+<li>Cliquer sur un flacon pour remplir un tube à essai avec cette solution.</li>
+<li>Cliquer sur le flacon de soude pour prendre la pipette.</li>
+<li>Cliquer sur le tube pour faire tomber les gouttes une à une. Observer.</li>
+<li>Vider le tube dans le bécher poubelle avant d'en prendre un autre.</li>
 </ol>
 <svg id="st" viewBox="0 0 400 300" role="group" aria-label="Paillasse : flacons de solutions, tube à essai, pipette de soude, bécher poubelle"></svg>
 <div class="row">
@@ -75,7 +75,7 @@ select.bad{border-color:#d33;background:#fdeaea}
 
 <section id="tab" hidden>
 <h2>3. Tableau d'observations</h2>
-<p class="cap">Chaque flacon contient une des trois solutions. Remplis une fiche par flacon.</p>
+<p class="cap">Chaque flacon contient une des trois solutions. Remplir une fiche par flacon.</p>
 <div id="cards"></div>
 <div class="row">
 <button class="btn" id="chk">Vérifier mes réponses</button>
@@ -120,7 +120,7 @@ $("safety").addEventListener("change",e=>{
  const all=[...document.querySelectorAll("[data-sf]")];
  all.forEach(c=>c.parentNode.classList.toggle("ok",c.checked));
  $("go").disabled=!all.every(c=>c.checked)});
-$("go").addEventListener("click",()=>{$("act").hidden=false;$("tab").hidden=false;$("go").disabled=true;$("go").textContent="Activité commencée";say("Clique sur un flacon pour prendre un tube.")});
+$("go").addEventListener("click",()=>{$("act").hidden=false;$("tab").hidden=false;$("go").disabled=true;$("go").textContent="Activité commencée";say("Cliquer sur un flacon pour prendre un tube.")});
 function say(t){msg=t;$("msg").textContent=t}
 /* ---------- paillasse (SVG) ---------- */
 const svg=$("st");
@@ -190,7 +190,7 @@ function refresh(){
  g("#gp").innerHTML=pip?pipSVG():"";
  if(tube&&!busy)g("#gt").innerHTML=tubeSVG(0,0,1,false)+`<rect data-tube="1" role="button" tabindex="0" aria-label="Tube à essai : ajouter une goutte" x="124" y="100" width="52" height="160" fill="transparent"/>`;
  else if(!tube)g("#gt").innerHTML=`<path d="M132,118V236A18,18 0 0 0 168,236V118" fill="none" stroke="#e8eef2" stroke-opacity=".6" stroke-dasharray="5 5" stroke-width="2"/>`;
- g("#gi").innerHTML=tube?`<text x="200" y="294" text-anchor="middle" font-size="12" fill="#1d2730">Flacon ${tube.f+1} · gouttes : ${tube.drops}</text>`:`<text x="200" y="294" text-anchor="middle" font-size="11" fill="#1d2730">Tube vide : choisis un flacon</text>`;
+ g("#gi").innerHTML=tube?`<text x="200" y="294" text-anchor="middle" font-size="12" fill="#1d2730">Flacon ${tube.f+1} · gouttes : ${tube.drops}</text>`:`<text x="200" y="294" text-anchor="middle" font-size="11" fill="#1d2730">Tube vide : choisir un flacon</text>`;
  $("bNaoh").setAttribute("aria-pressed",String(pip));$("bNaoh").textContent=pip?"Reposer la pipette":"Prendre la soude"}
 svg.innerHTML=`<defs><filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><filter id="bl2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.9"/></filter><clipPath id="tclip"><path d="M132,118V236A18,18 0 0 0 168,236V118Z"/></clipPath><clipPath id="bclip"><path d="M20,170 L24,250 Q25,254 30,254 H70 Q75,254 76,250 L80,170Z"/></clipPath></defs>
 <rect width="400" height="300" fill="#aeb9c1"/><rect y="256" width="400" height="44" fill="#8d98a0"/>
@@ -200,10 +200,10 @@ ${[...Array(NF).keys()].map(flaconSVG).join("")}
 /* ---------- actions ---------- */
 function takeTube(i){
  if(busy)return;
- if(tube){say("Il y a déjà un tube sur le support. Vide-le d'abord dans le bécher poubelle.");return}
- tube={f:i,s:order[i],drops:0,sed:0,blobs:[]};say("Tube rempli avec la solution du flacon "+(i+1)+". Prends maintenant la soude.");refresh()}
+ if(tube){say("Il y a déjà un tube sur le support. Le vider d'abord dans le bécher poubelle.");return}
+ tube={f:i,s:order[i],drops:0,sed:0,blobs:[]};say("Tube rempli avec la solution du flacon "+(i+1)+". Prendre maintenant la soude.");refresh()}
 function togglePip(){
- if(busy)return;pip=!pip;say(pip?"Pipette de soude prête. Clique sur le tube pour faire tomber une goutte.":"Pipette reposée.");refresh()}
+ if(busy)return;pip=!pip;say(pip?"Pipette de soude prête. Cliquer sur le tube pour faire tomber une goutte.":"Pipette reposée.");refresh()}
 function dropAnim(){return new Promise(res=>{
  const top=254-liqH(),y0=108,c=document.createElementNS(NS,"circle");
  c.setAttribute("cx",150);c.setAttribute("r",3.3);c.setAttribute("fill","#fff");c.setAttribute("stroke","#7a8fa0");
@@ -212,13 +212,13 @@ function dropAnim(){return new Promise(res=>{
  ;requestAnimationFrame(function g(now){})})}
 async function addDrops(n){
  if(busy)return;
- if(!tube){say("Prends d'abord un tube : clique sur un flacon de solution.");return}
- if(!pip){say("Prends d'abord la pipette : clique sur le flacon de soude.");return}
+ if(!tube){say("Prendre d'abord un tube : cliquer sur un flacon de solution.");return}
+ if(!pip){say("Prendre d'abord la pipette : cliquer sur le flacon de soude.");return}
  busy=true;
  for(let k=0;k<n;k++){
-  if(tube.drops>=MAXD){say("Assez de gouttes : tu en as versé "+tube.drops+". Observe et note.");break}
+  if(tube.drops>=MAXD){say("Assez de gouttes : "+tube.drops+" gouttes versées. Observer et noter.");break}
   await dropAnim();tube.drops++;spawn();busy=false;refresh();busy=true;
-  say("Gouttes versées : "+tube.drops+". Observe le contenu du tube.")}
+  say("Gouttes versées : "+tube.drops+". Observer le contenu du tube.")}
  busy=false;refresh()}
 const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
 function anim(D,fn){return new Promise(res=>{const t0=performance.now();(function f(now){const u=Math.min(1,(now-t0)/D);fn(u);if(u<1)requestAnimationFrame(f);else res()})(t0)})}
@@ -231,7 +231,7 @@ async function pour(){
   let h=tubeSVG(-100*m,-110*m,lvl,true);
   if(u>.3&&u<.9&&lvl>.02)h+=`<path d="M${50},118 Q${46},150 ${50},${254-Math.min(1,waste)*62}" stroke="${SOLS[tube.s].col}" stroke-opacity=".8" stroke-width="4" fill="none"/>`;
   gt.innerHTML=h});
- waste=Math.min(1,waste+.14);tube=null;busy=false;pouring=false;say("Tube vidé dans le bécher poubelle. Le tube est mis à rincer. Tu peux prendre un autre tube.");refresh()}
+ waste=Math.min(1,waste+.14);tube=null;busy=false;pouring=false;say("Tube vidé dans le bécher poubelle. Le tube est mis à rincer. On peut prendre un autre tube.");refresh()}
 /* clics */
 svg.addEventListener("click",e=>{
  const f=e.target.closest("[data-f]"),t=e.target.closest("[data-tube]"),r=e.target.closest("[data-r]"),w=e.target.closest("[data-waste]");
@@ -256,7 +256,7 @@ $("chk").addEventListener("click",()=>{
   se.classList.remove("good","bad");
   if(!se.value){empty++;return}
   const ok=se.value===truth(+se.dataset.i,se.dataset.k);se.classList.add(ok?"good":"bad");if(!ok)bad++});
- $("sum").textContent=empty?`Il reste ${empty} case(s) à remplir.`+(bad?` ${bad} réponse(s) à revoir.`:""):bad?`${bad} réponse(s) à revoir (en rouge). Refais le test si besoin.`:"Tout est juste, bravo !"});
+ $("sum").textContent=empty?`Il reste ${empty} case(s) à remplir.`+(bad?` ${bad} réponse(s) à revoir.`:""):bad?`${bad} réponse(s) à revoir (en rouge). Refaire le test si besoin.`:"Tout est juste, bravo !"});
 $("rev").addEventListener("click",()=>{const c=$("cards");c.classList.toggle("show");$("rev").textContent=c.classList.contains("show")?"Cacher les solutions":"Voir les solutions"});
 $("again").addEventListener("click",()=>{order=shuffle([...Array(NF).keys()]);tube=null;pip=false;busy=false;waste=0;
  svg.querySelectorAll("[data-f]").forEach(n=>n.remove());
