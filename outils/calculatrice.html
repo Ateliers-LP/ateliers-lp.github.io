@@ -16,8 +16,10 @@ body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--in
 /* Adresse + #seule : sans le bandeau, fond transparent, pour flotter sur les pages du site */
 html.seule,.seule body{background:transparent;overflow-x:hidden}
 .seule .top{display:none}
-.seule #side{padding:10px 0}
-.seule .calc{box-shadow:0 2px 8px rgba(0,0,0,.45)!important}
+.seule #side{padding:4px 0}
+.seule .calc{box-shadow:0 1px 4px rgba(0,0,0,.5)!important;padding-bottom:8px!important}
+.seule .lcd .menu br{display:none}
+.seule .lcd .menu div{padding:5px 0!important}
 </style>
 <script>if(location.hash==="#seule")document.documentElement.classList.add("seule")</script>
 </head>
@@ -177,7 +179,7 @@ function render(){
  if(scr==="off"){L.innerHTML="";return}
  let h="<div class='st'><span>"+angle+"</span><span>Norm1</span><span class='"+(shiftOn?"on":"")+"'>S</span><span class='"+(alphaOn?"on":"")+"'>A"+(lock?"▪":"")+"</span></div>";
  if(scr==="menu"){const N=["RUN·MAT","STAT","GRAPH","TABLE","DYNA","RECUR","CONICS","EQUA","PRGM"];
-  h+="<div class='menu'>"+N.map((n,i)=>"<div class='"+(i===0?"ok ":"")+(i===menuSel?"hl":"")+"'>"+(i+1)+"<br>"+n+"</div>").join("")+"</div>"+(msg?"<div class='msg'>"+msg+"</div>":"")}
+  h+="<div class='menu'>"+N.map((n,i)=>"<div class='"+(i===0?"ok ":"")+(i===menuSel?"hl":"")+"'>"+(i+1)+"<br> "+n+"</div>").join("")+"</div>"+(msg?"<div class='msg'>"+msg+"</div>":"")}
  else if(scr==="setup"){h+="<div class='scr' style='justify-content:flex-start;padding-top:4px'><div>Mode      :Comp</div><div>Angle     :"+angle+"</div><div>Display   :Norm1</div><div>Frac Result:d/c</div></div><div class='fm'>"+["Deg","Rad","Gra"].map(a=>"<span class='"+(a===angle?"":"dim")+"'>"+a+"</span>").join("")+"<span class='dim'></span><span class='dim'></span><span class='dim'></span></div>"}
  else if(err){h+="<div class='scr'><div class='er'>"+err+"</div><div class='ex'>Appuyez :  ◀ : Retour</div><div class='ex'>[EXIT] : Quitter</div></div>"}
  else{h+="<div class='scr cal'>"+hist.map(e=>"<div class='ex'>"+esc(txt(e.tok))+"</div><div class='rs'>"+esc(e.frac&&e.showFrac?e.frac:e.dec)+"</div>").join("")+"<div class='in'>"+inLine()+"</div></div>"}
@@ -242,7 +244,13 @@ $("calc").addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)retur
  const id=/^[0-9]$/.test(e.key)?e.key:KM[e.key];if(!id)return;e.preventDefault();press(id);
  const b=document.querySelector("[data-k='"+id+"']");if(b){b.classList.add("dn");setTimeout(()=>b.classList.remove("dn"),90)}});
 appliquer();render();
-if(location.hash==="#seule"){const c=$("calc"),h=c.offsetHeight+2,ajuster=()=>{c.style.zoom=innerHeight?Math.min(1,Math.max(.6,(innerHeight-20)/h)):1};
+/* Dans le volet : 15 % plus grande qu'avant. Si l'écran de l'ordinateur est bas, c'est l'écran de la calculatrice
+   qui perd quelques lignes (de 210 à 140 px), pour que toutes les touches restent visibles. */
+if(location.hash==="#seule"){const c=$("calc"),l=$("lcd"),reste=c.offsetHeight-l.offsetHeight;
+ const ajuster=()=>{if(!innerHeight)return;const H=innerHeight-9;
+  let z=Math.min(1.15*Math.min(1,(innerHeight-20)/704),(innerWidth-8)/332);
+  l.style.height=Math.max(140,Math.min(210,Math.floor(H/z-reste)))+"px";
+  c.style.zoom=Math.max(.5,Math.min(z,H/(reste+l.offsetHeight)));render()};
  addEventListener("resize",ajuster);ajuster();c.focus({preventScroll:true})}
 </script>
 </body>

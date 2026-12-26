@@ -2,11 +2,11 @@
 
 Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA, TMCVB ; A = commerce, B = vente). Pages HTML simples, sans installation : ouvrir `index.html`.
 
-- `index.html` : accueil et liste des activités par classe
+- `index.html` : accueil : dernière activité et chapitres de chaque classe
 - `seances/` : une page par séance (rappel, activité, cours, exemple)
 - `outils/` : calculatrice, tableur, test des ions
 - `js/calculatrice.js` : calculatrice qui flotte par-dessus la page, à droite ou à gauche
 - `css/style.css` : couleurs et mise en page
 - `polices/` : Andika et Barlow Semi Condensed, avec leur licence libre (OFL)
 
-Pour créer une séance, copier une page de `seances/`, changer son contenu, puis ajouter une ligne dans `index.html`.
+Pour créer une séance, copier une page de `seances/`, changer son contenu, puis ajouter une ligne dans son chapitre, dans `index.html` (le mode d’emploi est écrit au-dessus des listes).

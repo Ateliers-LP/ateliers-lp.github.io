@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .marque{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
 .marque svg{width:42px;height:42px}
 .haut .titre{font-size:28px}
-.haut .bloc{white-space:nowrap}
+.haut .lie{white-space:nowrap}
 .haut nav a{display:inline-block;padding:10px 0;margin-left:28px;font-weight:700;text-decoration:none}
 
 /* Accueil */
@@ -43,13 +43,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .classes .titre{display:block;font-size:52px;margin-bottom:8px}
 .classes svg{width:100%;max-height:210px}
 .bas{display:flex;flex-wrap:wrap;gap:36px 64px;padding:34px 40px 44px}
-.bas section:first-child{flex:2 1 480px}.bas section{flex:1 1 300px}
-.bas h2{font-size:32px;margin-bottom:10px}
-.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;border-top:2px solid var(--encre);padding:8px 0}
-.ligne b{flex:1 1 240px;font-size:20px}.ligne span{width:100px}
-.outils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.outils a{display:flex;flex-direction:column;gap:14px;padding:18px;border:2px solid var(--encre);border-radius:4px;font-size:20px;font-weight:700;text-decoration:none}
-.outils svg{height:72px;align-self:flex-start}
+.bas section{flex:1 1 400px}
+.bas h2{font-size:32px;margin-bottom:14px}
+.derniere{padding:20px 24px 24px;border:3px solid var(--encre);border-left:16px solid var(--classe);border-radius:4px}
+.derniere p{margin:0 0 4px}
+.derniere b{display:block;margin-bottom:16px;font-size:28px;line-height:1.25}
+.derniere .bouton{min-height:58px;padding:8px 44px;font-size:22px}
+details{border-top:2px solid var(--encre)}
+[data-liste] details:last-child{border-bottom:2px solid var(--encre)}
+summary{padding:12px 4px;font-size:20px;font-weight:700;cursor:pointer}
+details a{display:block;margin:0 0 10px 24px;padding:10px 14px;border-left:6px solid var(--classe);font-size:19px}
+details a:hover{background:#f1f2f4}
+.outils{flex:1 1 100%;margin:0;padding-top:4px}
+.outils a{display:inline-block;padding:8px 10px;font-weight:700}
+@media(max-height:760px) and (min-width:601px){.classes button{min-height:290px;padding-top:20px}.classes svg{max-height:130px}}
 
 /* Séance */
 main.seance{max-width:1240px;margin:0 auto;padding:26px 40px 48px;font-size:20px}
@@ -91,13 +98,13 @@ svg text{fill:var(--encre)}
 .calc-boutons button{display:block;width:40px;padding:18px 0;border:3px solid var(--encre);border-right:0;border-radius:8px 0 0 8px;background:var(--encre);color:#fff;font-size:17px;font-weight:700;line-height:34px;writing-mode:vertical-rl}
 .calc-boutons .calc-cote{position:absolute;top:calc(100% + 6px);padding:12px 0;background:#fff;color:var(--encre);white-space:nowrap}
 .a-gauche .calc-boutons button{border:3px solid var(--encre);border-left:0;border-radius:0 8px 8px 0}
-.calc-volet{pointer-events:auto;height:min(100%,726px);aspect-ratio:352/726;min-width:212px;border:0;background:transparent}
+.calc-volet{pointer-events:auto;height:min(100%,806px);width:calc((min(100vh,724px) - 20px)*.5424 + 12px);border:0;background:transparent}
 .calc-volet[hidden],.calc-cote[hidden]{display:none!important}
 @media(max-width:600px){
   .calc-flottante,.calc-flottante.a-gauche{left:0;right:0;flex-direction:column-reverse;justify-content:flex-start;align-items:center;gap:6px;padding-bottom:8px}
   .calc-boutons{align-self:flex-end;margin-right:12px}
   .calc-boutons button,.a-gauche .calc-boutons button{width:auto;padding:8px 18px;border:3px solid #fff;border-radius:8px;writing-mode:horizontal-tb}
   .calc-boutons .calc-cote{display:none}
-  .calc-volet{height:min(100% - 70px,726px)}
+  .calc-volet{height:min(100% - 70px,806px);width:min(100%,394px)}
 }
 @media print{.calc-flottante{display:none}}
