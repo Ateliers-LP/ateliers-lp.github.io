@@ -28,14 +28,15 @@
 <tr><th scope="row"><span class="barre">A</span></th><td class="actif">A ∪ B</td><td class="gris"></td></tr>
 </table></div></div></div>
 <ul>
-<li>L’<b>intersection</b> de A et B se note <b>A ∩ B</b> et se lit « A inter B ». Elle se réalise quand A <b>et</b> B se réalisent tous les deux.</li>
-<li>La <b>réunion</b> de A et B se note <b>A ∪ B</b> et se lit « A union B ». Elle se réalise quand A <b>ou</b> B se réalise, c’est-à-dire au moins l’un des deux.</li>
+<li>L’<b>intersection</b> des <b>événements</b> A et B se note <b>A ∩ B</b> et se lit « A inter B ». Elle se réalise quand les deux <b>événements</b> A <b>ET</b> B se réalisent tous les deux.</li>
+<li>La <b>réunion</b> des <b>événements</b> A et B se note <b>A ∪ B</b> et se lit « A union B ». Elle se réalise quand l’<b>événement</b> A <b>OU</b> l’<b>événement</b> B se réalise, c’est-à-dire au moins un des deux <b>événements</b>.</li>
 </ul>
 <p><b>p(A ∪ B) = p(A) + p(B) − p(A ∩ B)</b></p>
-<p>On enlève p(A ∩ B) parce que les issues communes à A et B ont été comptées deux fois.</p>
+<p>Pour calculer la probabilité de la réunion, on additionne les probabilités des deux événements, puis on retire celle de leur intersection. On la retire parce que les issues communes à A et à B ont été comptées deux fois : une fois avec A et une fois avec B.</p>
 </div></section>
 
 <section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<div class="avec-image"><div>
 <p>Annie Martin est gérante d’un magasin de décoration. Elle doit refaire son stock de ballons et de guirlandes destinés à des anniversaires pour enfants. Les ballons et les guirlandes peuvent être soit bleus, soit roses. Annie souhaite doubler la commande de guirlandes bleues.</p>
 <p>Le tableau ci-dessous indique le nombre de clients interrogés avec leurs préférences.</p>
 <p>On définit les événements A et B :</p>
@@ -43,6 +44,7 @@
 <li>L’événement A « le client préfère les guirlandes »</li>
 <li>L’événement B « le client préfère le bleu »</li>
 </ul>
+</div><img src="../images/probabilites/magasin-decoration.svg" width="480" height="400" alt="Un magasin de décoration, avec des ballons et des guirlandes bleus et roses"></div>
 <div class="defile"><table>
 <tr><td></td><th scope="col">Ballons</th><th scope="col">Guirlandes</th><th scope="col">Total</th></tr>
 <tr><th scope="row">Bleus</th><td>6</td><td>14</td><td>20</td></tr>
@@ -52,8 +54,8 @@
 <p>On choisit un client au hasard parmi les 50.</p>
 <ul>
 <li>p(A) = <span class="fraction"><span>35</span><span class="sr"> sur </span><span>50</span></span> = 0,70 et p(B) = <span class="fraction"><span>20</span><span class="sr"> sur </span><span>50</span></span> = 0,40</li>
-<li>A ∩ B : « le client préfère les guirlandes <b>et</b> le bleu ». Le tableau donne 14 clients, donc p(A ∩ B) = <span class="fraction"><span>14</span><span class="sr"> sur </span><span>50</span></span> = 0,28.<br>La probabilité de l’événement « le client préfère les guirlandes et le bleu » est de 0,28.</li>
-<li>A ∪ B : « le client préfère les guirlandes <b>ou</b> le bleu ». p(A ∪ B) = 0,70 + 0,40 − 0,28 = 0,82<br>La probabilité de l’événement « le client préfère les guirlandes ou le bleu » est de 0,82.</li>
+<li>A ∩ B : « le client préfère les guirlandes <b>ET</b> le bleu ». Le tableau donne 14 clients, donc p(A ∩ B) = <span class="fraction"><span>14</span><span class="sr"> sur </span><span>50</span></span> = 0,28.<br>La probabilité de l’événement « le client préfère les guirlandes et le bleu » est de 0,28.</li>
+<li>A ∪ B : « le client préfère les guirlandes <b>OU</b> le bleu ». p(A ∪ B) = 0,70 + 0,40 − 0,28 = 0,82<br>La probabilité de l’événement « le client préfère les guirlandes ou le bleu » est de 0,82.</li>
 </ul>
 <p>Vérification dans le tableau : 14 + 21 + 6 = 41 clients, et <span class="fraction"><span>41</span><span class="sr"> sur </span><span>50</span></span> = 0,82.</p>
 </div></section>
@@ -102,19 +104,21 @@
 </div><img class="large" src="../images/probabilites/cartes.webp" width="859" height="570" alt="Les 32 cartes : as, 7, 8, 9, 10, valet, dame et roi de cœur, de carreau, de trèfle et de pique"></div>
 <details class="correction"><summary>Correction</summary>
 <ul>
-<li>Il y a 4 valets : p(B) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,13<br>La probabilité de l’événement « Rubens tire un valet » est de 0,13.</li>
-<li>Il y a 8 cœurs : p(C) = <span class="fraction"><span>8</span><span class="sr"> sur </span><span>32</span></span> = 0,25<br>La probabilité de l’événement « Rubens tire une carte de cœur » est de 0,25.</li>
-<li>Il y a un seul valet de cœur : p(B ∩ C) = <span class="fraction"><span>1</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,03<br>La probabilité de l’événement « Rubens tire le valet de cœur » est de 0,03.</li>
-<li>p(B ∪ C) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> + <span class="fraction"><span>8</span><span class="sr"> sur </span><span>32</span></span> − <span class="fraction"><span>1</span><span class="sr"> sur </span><span>32</span></span> = <span class="fraction"><span>11</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,34<br>La probabilité de l’événement « Rubens tire un valet ou un cœur » est de 0,34.</li>
+<li>Il y a 4 valets : p(B) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,13<br>La probabilité de l’événement « Rubens tire un valet » est de 0,13.<svg class="stabilo" viewBox="0 0 859 570" role="img" aria-label="Le jeu de 32 cartes, surligné : les 4 valets"><image href="../images/probabilites/cartes.webp" width="859" height="570"/><g><rect x="541" y="0" width="103" height="132" rx="9"/><rect x="541" y="137" width="103" height="137" rx="9"/><rect x="541" y="280" width="103" height="138" rx="9"/><rect x="541" y="423" width="103" height="141" rx="9"/></g></svg></li>
+<li>Il y a 8 cœurs : p(C) = <span class="fraction"><span>8</span><span class="sr"> sur </span><span>32</span></span> = 0,25<br>La probabilité de l’événement « Rubens tire une carte de cœur » est de 0,25.<svg class="stabilo" viewBox="0 0 859 570" role="img" aria-label="Le jeu de 32 cartes, surligné : les 8 cœurs"><image href="../images/probabilites/cartes.webp" width="859" height="570"/><g><rect x="1" y="0" width="100" height="132" rx="9"/><rect x="107" y="0" width="103" height="132" rx="9"/><rect x="216" y="0" width="103" height="132" rx="9"/><rect x="325" y="0" width="101" height="132" rx="9"/><rect x="433" y="0" width="102" height="132" rx="9"/><rect x="541" y="0" width="103" height="132" rx="9"/><rect x="650" y="0" width="102" height="132" rx="9"/><rect x="758" y="0" width="101" height="132" rx="9"/></g></svg></li>
+<li>Il y a un seul valet de cœur : p(B ∩ C) = <span class="fraction"><span>1</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,03<br>La probabilité de l’événement « Rubens tire le valet de cœur » est de 0,03.<svg class="stabilo" viewBox="0 0 859 570" role="img" aria-label="Le jeu de 32 cartes, surligné : le valet de cœur"><image href="../images/probabilites/cartes.webp" width="859" height="570"/><g><rect x="541" y="0" width="103" height="132" rx="9"/></g></svg></li>
+<li>Il y a 8 cœurs et 3 autres valets, soit 11 cartes :<br>p(B ∪ C) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> + <span class="fraction"><span>8</span><span class="sr"> sur </span><span>32</span></span> − <span class="fraction"><span>1</span><span class="sr"> sur </span><span>32</span></span> = <span class="fraction"><span>11</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,34<br>La probabilité de l’événement « Rubens tire un valet ou un cœur » est de 0,34.<svg class="stabilo" viewBox="0 0 859 570" role="img" aria-label="Le jeu de 32 cartes, surligné : les 8 cœurs et les 3 autres valets, soit 11 cartes"><image href="../images/probabilites/cartes.webp" width="859" height="570"/><g><rect x="1" y="0" width="100" height="132" rx="9"/><rect x="107" y="0" width="103" height="132" rx="9"/><rect x="216" y="0" width="103" height="132" rx="9"/><rect x="325" y="0" width="101" height="132" rx="9"/><rect x="433" y="0" width="102" height="132" rx="9"/><rect x="541" y="0" width="103" height="132" rx="9"/><rect x="541" y="137" width="103" height="137" rx="9"/><rect x="541" y="280" width="103" height="138" rx="9"/><rect x="541" y="423" width="103" height="141" rx="9"/><rect x="650" y="0" width="102" height="132" rx="9"/><rect x="758" y="0" width="101" height="132" rx="9"/></g></svg></li>
 </ul>
 </details>
 </section>
 <section class="exercice"><h3>Exercice 3</h3>
+<div class="avec-image"><div>
 <p>Un sac contient 20 jetons marqués de 1 à 20. On choisit au hasard un de ces jetons.</p>
 <ol>
 <li>Calculer la probabilité de l’événement A : « le jeton choisi est marqué par 4 ou par un multiple de 4 ».</li>
 <li>a. Définir par une phrase l’événement <span class="barre">A</span>.<br>b. Calculer p(<span class="barre">A</span>).</li>
 </ol>
+</div><img src="../images/probabilites/sac-jetons.svg" width="480" height="480" alt="Un sac qui contient 20 jetons numérotés de 1 à 20"></div>
 <details class="correction"><summary>Correction</summary>
 <ol>
 <li>Les jetons possibles sont 4, 8, 12, 16 et 20.<br>p(A) = <span class="fraction"><span>5</span><span class="sr"> sur </span><span>20</span></span> = 0,25<br>La probabilité de l’événement « le jeton choisi est marqué par un multiple de 4 » est de 0,25.</li>
