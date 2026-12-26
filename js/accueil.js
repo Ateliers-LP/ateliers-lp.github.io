@@ -2,7 +2,7 @@
 const boutons = [...document.querySelectorAll('[data-classe]')];
 function afficherDernieres(liste) {
   const recentes = [...liste.querySelectorAll('a')].reverse();
-  recentes.sort((a, b) => b.hasAttribute('data-derniere') - a.hasAttribute('data-derniere'));
+  recentes.sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || ''));
   const enCours = recentes[0].closest('details');
   liste.querySelectorAll('details').forEach((d) => { d.open = d === enCours; }); // chapitre en cours déjà déplié
   document.getElementById('dernieres').replaceChildren(...recentes.slice(0, 3).map((lien) => {
@@ -13,6 +13,12 @@ function afficherDernieres(liste) {
     carte.className = 'derniere';
     titre.textContent = lien.textContent;
     texte.append(titre, lien.dataset.matiere + ' – ' + lien.closest('details').querySelector('summary').textContent);
+    if (lien.dataset.date) {
+      const date = document.createElement('time');
+      date.dateTime = lien.dataset.date;
+      date.textContent = 'En ligne le ' + new Date(lien.dataset.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ');
+      texte.append(date);
+    }
     ouvrir.className = 'bouton';
     ouvrir.href = lien.getAttribute('href');
     ouvrir.textContent = 'Ouvrir';
