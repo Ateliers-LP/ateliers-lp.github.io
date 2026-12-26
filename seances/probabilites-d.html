@@ -28,20 +28,20 @@
 <ul>
 <li><b>Intersection</b> : A ∩ B, qui se lit « A inter B ». Ce sont les issues qui réalisent les deux <b>événements</b> A <b>ET</b> B à la fois : la case foncée.</li>
 <li><b>Réunion</b> : A ∪ B, qui se lit « A union B ». Ce sont les issues qui réalisent l’<b>événement</b> A <b>OU</b> l’<b>événement</b> B, au moins un des deux : toutes les cases colorées.</li>
-<li><b>Probabilité de la réunion</b> : P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</li>
-<li>Deux événements <b>incompatibles</b> n’ont aucune issue en commun : A ∩ B = ∅ (ensemble vide). Dans ce cas, P(A ∪ B) = P(A) + P(B).</li>
+<li><b>Probabilité de la réunion</b> : p(A ∪ B) = p(A) + p(B) − p(A ∩ B)</li>
+<li>Deux événements <b>incompatibles</b> n’ont aucune issue en commun : A ∩ B = ∅ (ensemble vide). Dans ce cas, p(A ∪ B) = p(A) + p(B).</li>
 </ul>
 </div></section>
 
 <section class="bloc exemple"><h2>Exemple</h2><div class="corps">
 <p>Avec les données du tableau :</p>
 <ul>
-<li>P(A) = <span class="fraction"><span>30</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,51</li>
-<li>P(B) = <span class="fraction"><span>28</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,47</li>
-<li>P(A ∩ B) = <span class="fraction"><span>13</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,22</li>
-<li>P(A ∪ B) = <span class="fraction"><span>30</span><span class="sr"> sur </span><span>59</span></span> + <span class="fraction"><span>28</span><span class="sr"> sur </span><span>59</span></span> − <span class="fraction"><span>13</span><span class="sr"> sur </span><span>59</span></span> = <span class="fraction"><span>45</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,76</li>
+<li>p(A) = <span class="fraction"><span>30</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,51</li>
+<li>p(B) = <span class="fraction"><span>28</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,47</li>
+<li>p(A ∩ B) = <span class="fraction"><span>13</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,22</li>
+<li>p(A ∪ B) = <span class="fraction"><span>30</span><span class="sr"> sur </span><span>59</span></span> + <span class="fraction"><span>28</span><span class="sr"> sur </span><span>59</span></span> − <span class="fraction"><span>13</span><span class="sr"> sur </span><span>59</span></span> = <span class="fraction"><span>45</span><span class="sr"> sur </span><span>59</span></span> ≈ 0,76</li>
 </ul>
-<p>La probabilité de l’événement A ∪ B est de 0,76.</p>
+<p>La probabilité de l’événement A ∪ B est d’environ 0,76.</p>
 </div></section>
 
 <section class="bloc activite"><div class="cadre"><h2>Exercices</h2><div class="corps">
@@ -94,20 +94,20 @@
 <li>l’événement B : « tirer une carte rouge ».</li>
 </ul>
 <ol>
-<li>Calculer les probabilités P(A) et P(<span class="barre">A</span>).</li>
-<li>Calculer les probabilités P(B) et P(<span class="barre">B</span>).</li>
-<li>En déduire la probabilité P(A ∩ B).</li>
-<li>Calculer la probabilité P(A ∪ B).</li>
+<li>Calculer les probabilités p(A) et p(<span class="barre">A</span>).</li>
+<li>Calculer les probabilités p(B) et p(<span class="barre">B</span>).</li>
+<li>Calculer la probabilité p(A ∩ B).</li>
+<li>Calculer la probabilité p(A ∪ B).</li>
 <li>Répondre à la problématique posée.</li>
 </ol>
 </div><img class="large" src="../images/probabilites/cartes.webp" width="859" height="570" alt="Les 32 cartes : as, 7, 8, 9, 10, valet, dame et roi de cœur, de carreau, de trèfle et de pique"></div>
 <details class="correction"><summary>Correction</summary>
 <ol>
-<li>P(A) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,13<br>La probabilité de l’événement « tirer une dame » est de 0,13.<br>P(<span class="barre">A</span>) = <span class="fraction"><span>28</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,88<br>La probabilité de l’événement « ne pas tirer une dame » est de 0,88.<br><b>Pourquoi le total fait 1 ?</b> Un événement et son contraire regroupent toutes les issues :<br><span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> + <span class="fraction"><span>28</span><span class="sr"> sur </span><span>32</span></span> = <span class="fraction"><span>32</span><span class="sr"> sur </span><span>32</span></span> = 1.<br>Avec les valeurs arrondies, 0,13 + 0,88 = 1,01 ≈ 1. Le petit écart vient seulement des arrondis.</li>
-<li>P(B) = <span class="fraction"><span>16</span><span class="sr"> sur </span><span>32</span></span> = 0,50<br>La probabilité de l’événement « tirer une carte rouge » est de 0,50.<br>P(<span class="barre">B</span>) = <span class="fraction"><span>16</span><span class="sr"> sur </span><span>32</span></span> = 0,50<br>La probabilité de l’événement « ne pas tirer une carte rouge » est de 0,50.</li>
-<li>Il y a 2 dames rouges, la dame de cœur et la dame de carreau.<br>P(A ∩ B) = <span class="fraction"><span>2</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,06<br>La probabilité de l’événement « tirer une dame rouge » est de 0,06.</li>
-<li>P(A ∪ B) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> + <span class="fraction"><span>16</span><span class="sr"> sur </span><span>32</span></span> − <span class="fraction"><span>2</span><span class="sr"> sur </span><span>32</span></span> = <span class="fraction"><span>18</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,56<br>La probabilité de l’événement « tirer une dame ou une carte rouge » est de 0,56.</li>
-<li>0,56 correspond à 56 %. Sandy a raison : la probabilité est bien d’au moins 56 %.</li>
+<li>p(A) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,13<br>La probabilité de l’événement « tirer une dame » est d’environ 0,13.<br>p(<span class="barre">A</span>) = <span class="fraction"><span>28</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,88<br>La probabilité de l’événement « ne pas tirer une dame » est d’environ 0,88.<br><b>Pourquoi le total fait 1 ?</b> Un événement et son contraire regroupent toutes les issues :<br><span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> + <span class="fraction"><span>28</span><span class="sr"> sur </span><span>32</span></span> = <span class="fraction"><span>32</span><span class="sr"> sur </span><span>32</span></span> = 1.<br>Avec les valeurs arrondies, 0,13 + 0,88 = 1,01 ≈ 1. Le petit écart vient seulement des arrondis.</li>
+<li>p(B) = <span class="fraction"><span>16</span><span class="sr"> sur </span><span>32</span></span> = 0,50<br>La probabilité de l’événement « tirer une carte rouge » est de 0,50.<br>p(<span class="barre">B</span>) = <span class="fraction"><span>16</span><span class="sr"> sur </span><span>32</span></span> = 0,50<br>La probabilité de l’événement « ne pas tirer une carte rouge » est de 0,50.</li>
+<li>Il y a 2 dames rouges, la dame de cœur et la dame de carreau.<br>p(A ∩ B) = <span class="fraction"><span>2</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,06<br>La probabilité de l’événement « tirer une dame rouge » est d’environ 0,06.</li>
+<li>p(A ∪ B) = <span class="fraction"><span>4</span><span class="sr"> sur </span><span>32</span></span> + <span class="fraction"><span>16</span><span class="sr"> sur </span><span>32</span></span> − <span class="fraction"><span>2</span><span class="sr"> sur </span><span>32</span></span> = <span class="fraction"><span>18</span><span class="sr"> sur </span><span>32</span></span> ≈ 0,56<br>La probabilité de l’événement « tirer une dame ou une carte rouge » est d’environ 0,56.</li>
+<li>p(A ∪ B) = <span class="fraction"><span>18</span><span class="sr"> sur </span><span>32</span></span> = 0,5625 = 56,25 %<br>Comme 56,25 % ≥ 56 %, Sandy a raison.</li>
 </ol>
 </details>
 </section>
