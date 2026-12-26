@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumière et couleurs – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/lumiere-couleurs.css">
+</head>
+<body class="c-2mtne">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#2mtne"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre">2MTNE</span>
+</header>
+<main class="seance">
+<h1>Lumière et couleurs</h1>
+<!-- Chaque partie est une page de seances/lumiere-couleurs/, chargée quand on ouvre son onglet : voir js/lumiere-couleurs.js -->
+<div class="parties" role="tablist" aria-label="Parties de l’atelier">
+<button type="button" role="tab" id="t-decomposition" aria-controls="decomposition-partie">I. La décomposition</button>
+<button type="button" role="tab" id="t-recomposition" aria-controls="recomposition-partie">II. La recomposition</button>
+<button type="button" role="tab" id="t-longueur-onde" aria-controls="longueur-onde-partie">III. La longueur d’onde</button>
+<button type="button" role="tab" id="t-seance-2" aria-controls="seance-2-partie">III bis. Séance 2 (fiche)</button>
+<button type="button" role="tab" id="t-synthese" aria-controls="synthese-partie">La synthèse additive</button>
+</div>
+<section class="partie" id="decomposition-partie" role="tabpanel" aria-labelledby="t-decomposition" hidden>
+<iframe data-src="lumiere-couleurs/prisme.html" title="I. La décomposition de la lumière : le prisme"></iframe>
+<div class="suite"><p>Le prisme sépare la lumière blanche en couleurs.<br>Et si on remélange les couleurs ?</p><button type="button" class="bouton" data-vers="recomposition">Passer au II →</button></div>
+</section>
+<section class="partie" id="recomposition-partie" role="tabpanel" aria-labelledby="t-recomposition" hidden>
+<p class="lien">Dans le I, le prisme a <b>séparé</b> la lumière blanche en couleurs. Ici, on les <b>remélange</b>.</p>
+<iframe data-src="lumiere-couleurs/disque.html" title="II. La recomposition de la lumière : le disque de Newton"></iframe>
+</section>
+<section class="partie" id="longueur-onde-partie" role="tabpanel" aria-labelledby="t-longueur-onde" hidden>
+<iframe data-src="lumiere-couleurs/longueur-onde.html" title="III. La longueur d’onde"></iframe>
+</section>
+<section class="partie" id="seance-2-partie" role="tabpanel" aria-labelledby="t-seance-2" hidden>
+<iframe data-src="lumiere-couleurs/seance2.html" title="Séance 2, version fiche : la longueur d’onde, lumière visible, IR et UV"></iframe>
+</section>
+<section class="partie" id="synthese-partie" role="tabpanel" aria-labelledby="t-synthese" hidden>
+<p class="lien">Avec le disque de Newton, on a <b>mélangé</b> les couleurs en tournant. Ici, on <b>superpose</b> des lumières colorées.</p>
+<iframe data-src="lumiere-couleurs/synthese.html" title="La synthèse additive des couleurs"></iframe>
+</section>
+</main>
+<button type="button" class="remonter" hidden>↑ Parties</button>
+<script src="../js/lumiere-couleurs.js"></script>
+<script src="../js/calculatrice.js"></script>
+<script src="../js/adresse.js"></script>
+</body>
+</html>

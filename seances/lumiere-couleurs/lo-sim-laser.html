@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que veut dire « 650 nm » ?</title>
+<style>
+:root{color-scheme:dark;--bg:#11141d;--band:#1a1f2c;--line:#2d3447;--ink:#eef1f7;--mut:#a6aec2;--acc:#ffd23f;--foc:#7fb4ff;--ok:#4fd27a;--no:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:8px 16px 24px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 18px}
+h2{font-size:24px;line-height:1.15;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+h3{font-size:19px;margin:18px 0 8px}
+.steps{display:grid;gap:18px;margin-top:8px}
+.step{background:var(--band);border:1px solid var(--line);border-radius:14px;padding:18px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#1b1b1b;display:grid;place-items:center;font-size:18px;font-weight:800}
+.q{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.2;margin:0 0 10px}
+.hint{color:var(--mut);margin:0 0 10px}
+button{font:inherit;font-weight:700;color:var(--ink);background:#262d3e;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--mut)}
+button.go{background:var(--acc);color:#1b1b1b;border-color:var(--acc);min-width:150px}
+button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+button:focus-visible,input:focus-visible,canvas:focus-visible,.scroller:focus-visible{outline:3px solid var(--foc);outline-offset:2px}
+[hidden]{display:none!important}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.mine{margin:8px 0 0;padding:10px 14px;border-radius:10px;background:#0f121a;border-left:4px solid var(--foc)}
+.key{font-size:clamp(20px,3vw,25px);font-weight:800;line-height:1.3;margin:10px 0;padding:14px 16px;border-radius:12px;background:#0f121a;border-left:5px solid var(--acc)}
+.fb{margin:8px 0 0;font-weight:800;font-size:18px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.keep{background:#0f121a;border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:14px;padding:14px 18px;margin-top:16px;font-size:18px}
+.keep p{margin:0 0 6px}.keep p:last-child{margin:0}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:10px}
+figcaption{color:var(--mut);font-size:14px;text-align:center;margin-top:4px}
+.introg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
+@media(max-width:700px){.introg{grid-template-columns:minmax(0,1fr)}}
+.introg p{margin:0 0 10px}
+.view{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#05070e}
+canvas{display:block;width:100%}
+#wave{aspect-ratio:960/300}
+#las{aspect-ratio:960/300}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.sl{flex:1 1 260px}
+.sl label{display:block;font-weight:700;margin-bottom:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.big{font-size:clamp(22px,3.4vw,30px);font-weight:800}
+/* nanomètre */
+.nm{display:grid;gap:8px;margin-top:4px}
+.nm .card3>div{padding:8px 12px}.nm .big{font-size:clamp(17px,2.4vw,22px)}.nm .dec{font-size:clamp(20px,3vw,28px)}.nm .pow{font-size:clamp(22px,3.2vw,30px)}
+#uKey{font-size:clamp(17px,2.4vw,21px);margin:0;padding:10px 14px}
+@media(max-width:700px){.nm .card3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nm .card3>div:nth-child(2){grid-column:1/-1;order:3}}
+.ticks{display:flex;justify-content:space-between;font-weight:800;color:var(--mut);font-size:15px;padding:0 4px}
+.ticks span.on{color:var(--acc)}
+.card3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.card3{grid-template-columns:minmax(0,1fr)}}
+.card3>div{background:#0f121a;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card3 small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.dec{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:.5px;white-space:nowrap;overflow-x:auto}
+.dec b{color:var(--acc)}
+.dec i{font-style:normal;color:#ff8f8f}
+.pow{font-size:clamp(28px,4.5vw,40px);font-weight:800}
+.pow sup{font-size:.6em}
+.cnt{font-size:clamp(28px,4.5vw,40px);font-weight:800;color:var(--acc)}
+.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;position:relative;scroll-behavior:smooth}
+.scroller .in{position:relative;width:1500px}
+.scroller img{display:block;width:100%;height:auto}
+.mk{position:absolute;top:0;bottom:0;width:0;border-left:3px solid rgba(224,33,138,.7);transition:left .4s}
+.mk::before{content:"";position:absolute;left:-14px;top:0;border:12px solid transparent;border-top:16px solid #e0218a}
+@media(prefers-reduced-motion:reduce){.scroller{scroll-behavior:auto}.mk{transition:none}}
+/* spectre */
+.spec{position:relative;margin:34px 6px 6px}
+.bar{height:44px;border-radius:8px;border:1px solid var(--line)}
+.arr{position:absolute;top:-34px;transform:translateX(-50%);text-align:center;font-weight:800;white-space:nowrap}
+.arr::after{content:"";display:block;margin:2px auto 0;border:10px solid transparent;border-top:12px solid var(--ink);width:0}
+.sc{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:4px}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.lmk{position:absolute;bottom:-26px;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap}
+</style>
+<style id="theme-apple">
+:root{color-scheme:light;--bg:#f5f5f7;--band:#ffffff;--line:#e5e5ea;--ink:#1d1d1f;--mut:#6e6e73;--acc:#0071e3;--foc:#0071e3;--ok:#248a3d;--no:#d70015}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+h1{font-weight:700;letter-spacing:-.035em;font-size:clamp(34px,6vw,58px);line-height:1.04;background:linear-gradient(90deg,#ff3b30,#ff9500 20%,#ffcc00 38%,#34c759 56%,#007aff 76%,#af52de);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+h2,h3{letter-spacing:-.02em;font-weight:700}
+h2{font-size:26px}
+.sub,.hint{color:var(--mut)}
+.step,.panel,.card,.newton{border:0!important;border-radius:24px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+.step{padding:26px}
+.steps{gap:22px}
+.n{color:#fff!important;background:linear-gradient(135deg,#0a84ff,#5e5ce6)!important;font-weight:700}
+button{background:#e8e8ed;color:#1d1d1f;border:1px solid transparent;border-radius:980px;font-weight:600;padding:10px 18px}
+button:hover{background:#dedee3;border-color:transparent}
+button.go{background:#0071e3;color:#fff!important;border-color:#0071e3}
+button.go:hover{background:#0077ed}
+button[aria-pressed=true]{background:#e8f1fc;box-shadow:inset 0 0 0 2px #0071e3;border-color:transparent}
+.key{background:linear-gradient(135deg,#eef5ff,#f6efff)!important;border-left:0!important;border-radius:18px!important;font-weight:700;letter-spacing:-.02em}
+.keep{background:#f5f5f7!important;border:0!important;border-radius:20px!important}
+.keep p:first-child b{color:#0071e3}
+.mine,.caption,.pal,.src,.card3>div,.mat li,textarea{background:#f5f5f7!important;border-color:#e5e5ea!important}
+.mine,.caption{border-left:4px solid #0071e3!important;border-radius:14px!important}
+.mat li{border:0!important}
+th{background:#f5f5f7!important;color:var(--mut)}
+#tab tbody tr.sel td{background:#e8f1fc!important}
+.fb.ok,.mark.ok{color:#248a3d!important}.fb.no,.mark.no{color:#d70015!important}
+.dec i{color:#d70015!important}
+.stage,.view{border:0!important;border-radius:20px!important;background:#000!important}
+.view b{color:#a1a1a6!important;border-color:#1d1d1f!important}
+svg.schema{background:#1d1d1f;border-radius:20px;padding:12px}
+figure img{border-radius:18px!important}
+input[type=range]{accent-color:#0071e3}
+.chk input,.cols input{accent-color:#0071e3}
+.scroller{border-radius:18px;border-color:#e5e5ea}
+.found span.got{border-color:#0071e3}
+
+/* code couleur du cours */
+.step.sit{border:3px solid #5ac8fa!important}
+.step.act{border:3px solid #34c759!important}
+.step.cours{border:3px solid #ff3b30!important}
+.step.sit h2{color:#0a84ff}.step.cours h2{color:#d70015}
+.step.sit .n{background:#5ac8fa!important}.step.act .n{background:#34c759!important}.step.cours .n{background:#ff3b30!important}
+.step{font-size:18px}
+.sit .introg{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+.sit .introg>figure{order:2}
+.sit .introg p,.sit .intro p{font-size:clamp(19px,2.3vw,25px);line-height:1.45}
+.hint,.todo li{font-size:19px}
+.q{font-size:clamp(24px,3.4vw,32px)!important}
+.choices button,#hyp button{font-size:19px;padding:14px 22px;min-height:54px}
+.caption{font-size:clamp(18px,2.2vw,21px)!important}
+.note{font-size:16px}
+</style>
+<style id="sim-only">
+main>h1,main>.sub,main>section,.steps>.step:not(.only){display:none!important}
+.steps>.step.only>h2,.steps>.step.only>h3,#qa,#qaF,#qc,#qcF{display:none!important}
+.steps>.step.only{border:0!important;box-shadow:none!important;padding:0!important;background:transparent!important}
+main{padding:0!important}
+html,body{background:#fff!important;overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>Que veut dire « 650 nm » ?</h1>
+<p class="sub">Suivre les étapes dans l'ordre.</p>
+
+<div class="steps">
+
+<div class="step sit">
+  <h2>Ce qu'on a vu</h2>
+  <div class="introg">
+    <figure><img src="data:," alt="Publicité d'un pointeur laser rouge : on lit « Laser rouge, longueur d'onde : 650 nm », portée lumineuse 200 m, portée sans fil 50 m"><figcaption>La fiche d'un pointeur laser.</figcaption></figure>
+    <div>
+      <p>Sur la fiche d'un pointeur laser, on lit :</p>
+      <p class="big">« Longueur d'onde : 650 nm »</p>
+      <p>On voit aussi d'autres nombres : 200 m et 50 m.</p>
+    </div>
+  </div>
+</div>
+
+<div class="step act">
+  <h2><span class="n">1</span>La question</h2>
+  <p class="q">Que veut dire « 650 nm » ?</p>
+  <p class="hint">Je pense que ce nombre indique :</p>
+  <div class="choices" id="hyp"></div>
+</div>
+
+<div class="step act">
+  <h2><span class="n">2</span>C'est quoi, une longueur d'onde ?</h2>
+  <p class="hint">La lumière est une <b>onde</b>, comme une vague. La distance entre deux sommets, c'est la <b>longueur d'onde λ</b> (« lambda »).</p>
+  <div class="view"><canvas id="wave" role="img" aria-label="Une onde lumineuse qui avance. Une flèche mesure la distance entre deux sommets."></canvas></div>
+  <div class="row">
+    <div class="sl"><label for="wl1">Changer la couleur</label><input type="range" id="wl1" min="400" max="800" step="1" value="650"></div>
+    <div class="big" id="wv1"></div>
+  </div>
+  <div class="choices"><button data-w="450">Bleu : 450 nm</button><button data-w="650">Rouge : 650 nm</button></div>
+  <h3>Quelle lumière a la plus grande longueur d'onde ?</h3>
+  <div class="choices" id="qa"><button data-a="bleu">La bleue</button><button data-a="rouge">La rouge</button></div>
+  <p class="fb" id="qaF" hidden></p>
+</div>
+
+<div class="step act">
+  <h2><span class="n">3</span>Le nanomètre, c'est petit comment ?</h2>
+  <p class="hint">Faire glisser le curseur : du mètre au nanomètre. L'échelle suit.</p>
+  <div class="nm">
+    <input type="range" id="u" min="0" max="5" step="1" value="0" aria-label="Unité de longueur">
+    <div class="ticks" id="ut"></div>
+    <div class="scroller" id="scl" tabindex="0" aria-label="Échelle des longueurs, du mètre au nanomètre, à faire défiler"><div class="in"><img src="data:," alt="Échelle des longueurs du mètre au nanomètre : porte 1 m, ongle 1 cm, grain de sable 1 mm, cheveu 70 µm, globule rouge 8 µm, bactérie 1 µm, lumière visible de 400 à 800 nm, virus de la grippe 100 nm, ADN 2 nm"><div class="mk" id="mk"></div></div></div>
+    <div class="card3">
+      <div><small>Unité</small><div class="big" id="uName"></div></div>
+      <div><small>En mètre</small><div class="dec" id="uDec"></div></div>
+      <div><small>Puissance de 10</small><div class="pow" id="uPow"></div></div>
+    </div>
+    <p class="key" id="uKey"></p>
+  </div>
+  <h3>Un cheveu fait environ 70 000 nm. Le laser vert : 532 nm. Lequel est le plus petit ?</h3>
+  <div class="choices" id="qc"><button data-a="cheveu">Le cheveu</button><button data-a="laser">La longueur d'onde du laser</button></div>
+  <p class="fb" id="qcF" hidden></p>
+</div>
+
+<div class="step act only">
+  <h2><span class="n">4</span>Le laser qui change de couleur</h2>
+  <p class="hint">Régler la couleur du laser. La flèche montre sa position sur le spectre.</p>
+  <div class="view"><canvas id="las" role="img" aria-label="Un pointeur laser envoie un faisceau sur un mur"></canvas></div>
+  <div class="spec">
+    <div class="arr" id="arr"></div>
+    <div class="bar" id="bar"></div>
+    <div class="lmk" style="left:33%">laser vert</div><div class="lmk" style="left:62.5%">laser rouge</div>
+  </div>
+  <div class="sc" style="margin-top:28px"><span>400 nm</span><span>500</span><span>600</span><span>700</span><span>800 nm</span></div>
+  <div class="row">
+    <div class="sl"><label for="wl2">Couleur du laser</label><input type="range" id="wl2" min="400" max="800" step="1" value="532"></div>
+    <div class="big" id="wv2"></div>
+  </div>
+</div>
+
+<div class="step cours">
+  <h2><span class="n">5</span>La réponse</h2>
+  <button class="go" id="ansBtn">Voir la réponse</button>
+  <div id="ans" hidden>
+    <p class="key">« 650 nm », c'est la <b>longueur d'onde</b> du laser : une longueur liée à sa <b>couleur</b> (rouge).</p>
+    <p class="mine" id="mine"></p>
+    <div class="keep">
+      <p><b>À retenir</b></p>
+      <p>La lumière est une <b>onde</b>. Sa longueur d'onde <b>λ</b> est la distance entre deux sommets.</p>
+      <p>Chaque couleur a sa longueur d'onde. On l'exprime en <b>nanomètres</b> : 1 nm = 0,000 000 001 m = 10<sup>−9</sup> m.</p>
+      <p>L'œil voit la lumière de <b>400 nm</b> (violet) à <b>800 nm</b> (rouge) environ : c'est le <b>visible</b>.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+</main>
+
+<script>{
+const $=id=>document.getElementById(id);
+// couleur d'une longueur d'onde (approximation classique)
+function wl2rgb(w){
+  let r=0,g=0,b=0;
+  if(w<440){r=-(w-440)/40;b=1;}else if(w<490){g=(w-440)/50;b=1;}else if(w<510){g=1;b=-(w-510)/20;}
+  else if(w<580){r=(w-510)/70;g=1;}else if(w<645){r=1;g=-(w-645)/65;}else{r=1;}
+  let f=w<420?0.35+0.65*(w-400)/20:w>700?Math.max(0.25,1-0.75*(w-700)/100):1;
+  return[r,g,b].map(v=>Math.round(255*Math.pow(v*f,0.8)));
+}
+const css=w=>`rgb(${wl2rgb(w)})`;
+const name=w=>w<450?"violet":w<495?"bleu":w<570?"vert":w<590?"jaune":w<620?"orange":"rouge";
+
+// hypothèse
+const H=["la puissance","le prix","la portée","une longueur liée à la couleur"];let hyp=null;
+$("hyp").innerHTML=H.map((h,i)=>`<button data-i="${i}" aria-pressed="false">${h}</button>`).join("");
+$("hyp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hyp=+b.dataset.i;for(const x of $("hyp").children)x.setAttribute("aria-pressed",x===b);});
+
+// onde
+const wc=$("wave"),wx=wc.getContext("2d"),WW=960,WH=300;let w1=650,t0=performance.now();
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fit(cv,h){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth||WW;cv.width=Math.round(w*d);cv.height=Math.round(w*d*h/WW);}
+function drawWave(now){
+  const c=wx;c.setTransform(wc.width/WW,0,0,wc.height/WH,0,0);
+  c.fillStyle="#05070e";c.fillRect(0,0,WW,WH);
+  const L=w1*0.42,A=70,y0=165,sh=reduce?0:((now-t0)/1000*90)%L,col=css(w1);
+  c.strokeStyle="#2d3447";c.lineWidth=2;c.beginPath();c.moveTo(0,y0);c.lineTo(WW,y0);c.stroke();
+  c.strokeStyle=col;c.lineWidth=6;c.shadowColor=col;c.shadowBlur=14;c.beginPath();
+  for(let x=0;x<=WW;x+=3){const y=y0-A*Math.cos(2*Math.PI*(x-sh)/L);x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.shadowBlur=0;
+  // flèche λ entre deux sommets
+  let xa=sh;while(xa<60)xa+=L;const xb=xa+L,ya=y0-A-26;
+  c.strokeStyle="#fff";c.fillStyle="#fff";c.lineWidth=3;
+  c.setLineDash([6,6]);c.beginPath();c.moveTo(xa,y0-A);c.lineTo(xa,ya-8);c.moveTo(xb,y0-A);c.lineTo(xb,ya-8);c.stroke();c.setLineDash([]);
+  c.beginPath();c.moveTo(xa,ya);c.lineTo(xb,ya);c.stroke();
+  for(const[x,s]of[[xa,1],[xb,-1]]){c.beginPath();c.moveTo(x,ya);c.lineTo(x+14*s,ya-8);c.lineTo(x+14*s,ya+8);c.fill();}
+  c.font="800 30px Nunito,sans-serif";c.textAlign="center";c.fillText("λ",(xa+xb)/2,ya-12);
+}
+function setW1(v){w1=+v;$("wl1").value=w1;$("wv1").innerHTML=`<span style="color:${css(w1)}">λ = ${w1} nm</span> · ${name(w1)}`;if(reduce)drawWave(0);}
+$("wl1").addEventListener("input",e=>setW1(e.target.value));
+document.querySelectorAll("[data-w]").forEach(b=>b.addEventListener("click",()=>setW1(b.dataset.w)));
+$("qa").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ok=b.dataset.a==="rouge";
+  $("qaF").hidden=false;$("qaF").className="fb "+(ok?"ok":"no");$("qaF").textContent=ok?"Oui ! Rouge : 650 nm, plus grand que bleu : 450 nm.":"Non : regarder la flèche λ. Elle est plus longue pour le rouge (650 nm) que pour le bleu (450 nm).";});
+
+// nanomètre
+const U=[["mètre","m",0],["décimètre","dm",1],["centimètre","cm",2],["millimètre","mm",3],["micromètre","µm",6],["nanomètre","nm",9]];
+const KEY=["Le mètre : 1 m.","10 fois plus petit que le mètre.","100 fois plus petit que le mètre.","1 000 fois plus petit que le mètre.","1 million de fois plus petit que le mètre.","1 milliard de fois plus petit que le mètre !"];
+const XPOS=e=>(122+195*e)/2000; // position sur l'échelle
+$("ut").innerHTML=U.map(u=>`<span>${u[1]}</span>`).join("");
+function dec(z){ if(!z)return`<b>1</b> m`;
+  let s=`<i>0</i>,`;for(let k=1;k<z;k++){s+=`<i>0</i>`;if(k%3===0)s+=" ";}return s+`<b>1</b> m`;}
+function setU(i){const[u,a,z]=U[i];
+  $("uName").textContent=`1 ${u} (${a})`;$("uDec").innerHTML=dec(z);
+  $("uPow").innerHTML=`10<sup>${z?"−"+z:"0"}</sup> m`;
+  $("uKey").innerHTML=`${KEY[i]}<br><span style="color:#d70015">${z} zéro${z>1?"s":""}</span> avant le 1 → 10<sup>${z?"−"+z:"0"}</sup>`;
+  [...$("ut").children].forEach((s,k)=>s.classList.toggle("on",k===i));
+  const f=XPOS(z),sc=$("scl");$("mk").style.left=(f*100)+"%";
+  sc.scrollLeft=Math.max(0,f*sc.querySelector(".in").offsetWidth-sc.clientWidth/2);}
+$("u").addEventListener("input",e=>setU(+e.target.value));
+$("qc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ok=b.dataset.a==="laser";
+  $("qcF").hidden=false;$("qcF").className="fb "+(ok?"ok":"no");$("qcF").textContent=ok?"Oui ! 532 nm, c'est environ 130 fois plus petit que l'épaisseur d'un cheveu.":"Non : 532 nm est bien plus petit que 70 000 nm. La longueur d'onde est environ 130 fois plus petite qu'un cheveu.";});
+
+// laser
+const lc=$("las"),lx=lc.getContext("2d");let w2=532;
+let g="";for(let w=400;w<=800;w+=10)g+=`${css(w)} ${(w-400)/4}%,`;$("bar").style.background=`linear-gradient(90deg,${g.slice(0,-1)})`;
+function drawLaser(){
+  const c=lx;c.setTransform(lc.width/WW,0,0,lc.height/WH,0,0);
+  c.fillStyle="#05070e";c.fillRect(0,0,WW,WH);
+  const col=css(w2),y=150;
+  // mur
+  c.fillStyle="#1d2029";c.fillRect(860,20,80,230);
+  // faisceau
+  c.strokeStyle=col;c.shadowColor=col;c.shadowBlur=18;c.lineWidth=5;c.beginPath();c.moveTo(250,y);c.lineTo(860,y);c.stroke();
+  c.lineWidth=2;c.strokeStyle="#fff";c.globalAlpha=.6;c.beginPath();c.moveTo(250,y);c.lineTo(860,y);c.stroke();c.globalAlpha=1;
+  const gr=c.createRadialGradient(866,y,2,866,y,40);gr.addColorStop(0,"#fff");gr.addColorStop(.25,col);gr.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=gr;c.beginPath();c.arc(866,y,40,0,7);c.fill();c.shadowBlur=0;
+  // pointeur
+  c.fillStyle="#2a2f3d";c.strokeStyle="#4a5368";c.lineWidth=3;c.beginPath();c.roundRect(40,y-26,215,52,24);c.fill();c.stroke();
+  c.fillStyle="#11141d";c.fillRect(250,y-10,10,20);
+  c.fillStyle=col;c.beginPath();c.arc(120,y,9,0,7);c.fill();
+  c.fillStyle="#a6aec2";c.font="700 22px Nunito,sans-serif";c.textAlign="center";c.fillText("Pointeur laser",148,y+62);c.fillText("Mur",900,y+122);
+}
+function setW2(v){w2=+v;const p=(w2-400)/4;$("arr").style.left=p+"%";$("arr").innerHTML=`λ = ${w2} nm`;
+  $("wv2").innerHTML=`<span style="color:${css(w2)}">${name(w2)}</span>`;drawLaser();}
+$("wl2").addEventListener("input",e=>setW2(e.target.value));
+
+// réponse
+$("ansBtn").addEventListener("click",()=>{$("ans").hidden=false;
+  $("mine").textContent=hyp===null?"Aucune hypothèse choisie.":`Hypothèse choisie : « ${H[hyp]} ». ${hyp===3?"Bravo, c'était juste !":"Ce n'était pas ça."}`;});
+
+function resize(){fit(wc,WH);fit(lc,WH);drawWave(performance.now());drawLaser();}
+const ro=new ResizeObserver(resize);ro.observe(wc);ro.observe(lc);
+let on=true;const io=new IntersectionObserver(es=>{on=es[0].isIntersecting;});io.observe(wc);
+function loop(now){if(on&&!reduce)drawWave(now);requestAnimationFrame(loop);}
+setW1(650);setU(0);setW2(532);requestAnimationFrame(loop);
+}</script>
+<script>{const p=()=>{try{parent.postMessage({lcH:document.documentElement.scrollHeight,lcId:"lo-sim-laser"},"*")}catch(e){}};const lcRO=new ResizeObserver(p);lcRO.observe(document.body);addEventListener("load",p);p();}</script>
+</body>
+</html>
