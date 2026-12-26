@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test des ions (cuivre II, fer II, fer III) – TP en autonomie – version 1 (à modifier)</title>
+<meta name="claude:search" content="Atelier de chimie pour lycée professionnel : reconnaître les ions cuivre II, fer II et fer III avec la soude. L'élève s'équipe, prend un tube, ajoute des gouttes avec la pipette, observe le précipité, vide le tube dans le bécher poubelle et remplit son tableau d'observations.">
+<style>
+:root{--ink:#1d2730;--navy:#1f3b57;--blue:#2b6c8f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:#eef2f5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--navy);color:#fff;padding:10px 16px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:12px}
+section{background:#fff;border:1px solid #d3dce4;border-radius:8px;padding:6px 16px 16px;margin-bottom:12px}
+h1{font-size:21px;color:var(--navy);margin:12px 0 2px}
+h2{font-size:17px;color:var(--blue);margin:12px 0 6px}
+.cap{color:#5b6b78;font-size:14px;margin:0 0 6px}
+label.sf{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:6px 0;border:1px solid #cfd9e1;border-radius:8px;background:#f7fafc;cursor:pointer;min-height:44px}
+label.sf input{width:22px;height:22px;flex:none}
+label.sf.ok{background:#e6f5ea;border-color:#7cc38f}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid #1f3b57;background:var(--navy);color:#fff;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn:disabled{background:#aab7c2;border-color:#aab7c2;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--navy)}
+.btn.sec[aria-pressed="true"]{background:#ffe9a8;border-color:#c99a00}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#st{width:100%;max-width:560px;display:block;margin:6px auto;border-radius:8px;touch-action:manipulation}
+[data-f],[data-tube],[data-r],[data-waste]{cursor:pointer}
+[data-f]:focus-visible,[data-r]:focus-visible,[data-tube]:focus-visible,[data-waste]:focus-visible{outline:3px solid #ffb300}
+#msg{min-height:48px;background:#fff8e1;border-left:4px solid #e0a800;padding:8px 12px;border-radius:0 6px 6px 0;margin:6px 0}
+ol.steps{margin:4px 0 8px 20px;padding:0}
+.card{border:1px solid #cfd9e1;border-radius:8px;padding:8px 12px;margin:10px 0;background:#fbfdfe}
+.card h3{margin:2px 0 6px;font-size:16px;color:var(--navy)}
+.f{display:grid;grid-template-columns:1fr;gap:2px;margin:6px 0}
+.f span.l{font-size:14px;color:#44586a}
+select{font:inherit;padding:8px;min-height:44px;border:1px solid #9fb3c4;border-radius:6px;background:#fff;width:100%}
+select.good{border-color:#2e9b4f;background:#e6f5ea}
+select.bad{border-color:#d33;background:#fdeaea}
+.res{font-weight:700}
+.sol{display:none;background:#eef6fb;border-radius:6px;padding:6px 10px;margin-top:6px}
+.show .sol{display:block}
+#notes{display:none;border:2px dashed #c99a00;background:#fffbe8}
+</style>
+</head>
+<body>
+<div class="top">Chimie – TP en autonomie</div>
+<main>
+<section>
+<h1>Reconnaître des ions en solution</h1>
+<p class="cap">Version 1 : ions cuivre II, fer II et fer III, avec la soude (hydroxyde de sodium).</p>
+<h2>1. Équipement de sécurité</h2>
+<p>Avant de manipuler, coche chaque élément que tu portes. Sans blouse ni chaussures fermées, on ne manipule pas.</p>
+<div id="safety"></div>
+<div class="row"><button class="btn" id="go" disabled>Commencer l'activité</button></div>
+</section>
+
+<section id="act" hidden>
+<h2>2. Manipulation</h2>
+<ol class="steps">
+<li>Clique sur un flacon pour remplir un tube à essai avec cette solution.</li>
+<li>Clique sur le flacon de soude pour prendre la pipette.</li>
+<li>Clique sur le tube pour faire tomber les gouttes une à une. Observe.</li>
+<li>Vide le tube dans le bécher poubelle avant d'en prendre un autre.</li>
+</ol>
+<svg id="st" viewBox="0 0 400 300" role="group" aria-label="Paillasse : flacons de solutions, tube à essai, pipette de soude, bécher poubelle"></svg>
+<div class="row">
+<button class="btn sec" id="bNaoh" aria-pressed="false">Prendre la soude</button>
+<button class="btn sec" id="b1">+ 1 goutte</button>
+<button class="btn sec" id="b5">+ 5 gouttes</button>
+<button class="btn sec" id="bPour">Vider dans le bécher poubelle</button>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+</section>
+
+<section id="tab" hidden>
+<h2>3. Tableau d'observations</h2>
+<p class="cap">Chaque flacon contient une des trois solutions. Remplis une fiche par flacon.</p>
+<div id="cards"></div>
+<div class="row">
+<button class="btn" id="chk">Vérifier mes réponses</button>
+<button class="btn sec" id="rev">Voir les solutions</button>
+<button class="btn sec" id="again">Nouvelle série</button>
+</div>
+<p id="sum" class="res" role="status" aria-live="polite"></p>
+</section>
+
+<section id="notes">
+<h2>Notes pour le professeur (visibles avec #prof)</h2>
+<ul>
+<li>Les solutions sont volontairement presque incolores dans l'animation, pour que le précipité soit la seule information. Le précipité est animé en volutes (nuage qui descend puis se dépose).</li>
+<li>Version 1 : trois solutions (sulfate de cuivre II, chlorure de fer II, chlorure de fer III), un seul réactif (soude). À ajouter plus tard : nitrate d'argent (ions chlorure), zinc, aluminium.</li>
+<li>Simplifications : le précipité apparaît progressivement jusqu'à 6 gouttes, puis ne change plus. Pas de redissolution en excès de soude, pas d'oxydation à l'air du précipité de fer II.</li>
+<li>Concentrations non indiquées sur les flacons. Les gants sont notés « latex ou nitrile ».</li>
+<li>Le bouton « Voir les solutions » donne la correction : à retirer si besoin pour une évaluation.</li>
+<li>Les flacons sont mélangés à chaque ouverture de la page et à chaque « Nouvelle série ».</li>
+</ul>
+</section>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+/* ---------- données ---------- */
+const SOLS=[
+ {k:"cu",name:"Sulfate de cuivre II",ions:"Cu²⁺ + SO₄²⁻",col:"#dbe7ee",op:.3,cat:"Cu",naoh:{k:"bleu",c:"#1f5fd0",o:1}},
+ {k:"fe2",name:"Chlorure de fer II",ions:"Fe²⁺ + 2 Cl⁻",col:"#dbe7ee",op:.3,cat:"Fe2",naoh:{k:"vert",c:"#6d9450",o:.85}},
+ {k:"fe3",name:"Chlorure de fer III",ions:"Fe³⁺ + 3 Cl⁻",col:"#dbe7ee",op:.3,cat:"Fe3",naoh:{k:"rouille",c:"#b4501c",o:.9}}
+];
+const NF=SOLS.length,MAXD=20,FULL=6;
+const SAFE=["Blouse en coton boutonnée","Chaussures fermées","Gants (latex ou nitrile)","Lunettes de protection"];
+const OBS=[["","— choisir —"],["none","pas de précipité"],["blanc","précipité blanc"],["bleu","précipité bleu"],["vert","précipité vert"],["rouille","précipité rouille (orangé)"]];
+const CATS=[["","— choisir —"],["Cu","ion cuivre II : Cu²⁺"],["Fe2","ion fer II : Fe²⁺"],["Fe3","ion fer III : Fe³⁺"]];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- état ---------- */
+let order=shuffle([...Array(NF).keys()]),tube=null,pip=false,busy=false,waste=0,msg="";
+/* ---------- sécurité ---------- */
+$("safety").innerHTML=SAFE.map((t,i)=>`<label class="sf"><input type="checkbox" data-sf="${i}"> ${t}</label>`).join("");
+$("safety").addEventListener("change",e=>{
+ const all=[...document.querySelectorAll("[data-sf]")];
+ all.forEach(c=>c.parentNode.classList.toggle("ok",c.checked));
+ $("go").disabled=!all.every(c=>c.checked)});
+$("go").addEventListener("click",()=>{$("act").hidden=false;$("tab").hidden=false;$("go").disabled=true;$("go").textContent="Activité commencée";say("Clique sur un flacon pour prendre un tube.")});
+function say(t){msg=t;$("msg").textContent=t}
+/* ---------- paillasse (SVG) ---------- */
+const svg=$("st");
+const liqH=()=>70+Math.min(tube.drops*.8,16);
+function flaconSVG(i){const cx=40+80*(i+1)*0+ (400/ (NF))*(i+.5),s=SOLS[order[i]];
+ return `<g data-f="${i}" role="button" tabindex="0" aria-label="Flacon ${i+1} : prendre un tube de cette solution">
+ <rect x="${cx-24}" y="14" width="48" height="76" fill="transparent"/>
+ <rect x="${cx-9}" y="26" width="18" height="12" fill="#e9eef1" stroke="#7b8791"/>
+ <rect x="${cx-11}" y="18" width="22" height="9" rx="3" fill="#444"/>
+ <rect x="${cx-21}" y="37" width="42" height="47" rx="8" fill="${s.col}" fill-opacity="${Math.max(s.op,.45)}" stroke="#56626c" stroke-width="2"/>
+ <circle cx="${cx}" cy="62" r="12" fill="#fff" stroke="#56626c"/><text x="${cx}" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2730">${i+1}</text></g>`}
+function bottleSVG(){const cx=330,on=pip;
+ return `<g data-r="naoh" role="button" tabindex="0" aria-label="Flacon de soude : prendre la pipette">
+ <rect x="${cx-30}" y="146" width="60" height="112" fill="transparent"/>
+ ${on?`<rect x="${cx-27}" y="170" width="54" height="86" rx="12" fill="none" stroke="#ffd23c" stroke-width="4"/>`:""}
+ <rect x="${cx-9}" y="174" width="18" height="12" fill="#ddd" stroke="#777"/>
+ <rect x="${cx-9}" y="150" width="18" height="26" rx="9" fill="#222"/>
+ <rect x="${cx-23}" y="186" width="46" height="68" rx="9" fill="#e9f3f9" fill-opacity=".85" stroke="#56626c" stroke-width="2"/>
+ <rect x="${cx-19}" y="196" width="38" height="44" rx="3" fill="#fff"/>
+ <g transform="translate(${cx},212) rotate(45)"><rect x="-8" y="-8" width="16" height="16" fill="#fff" stroke="#d11" stroke-width="3"/></g>
+ <text x="${cx}" y="216" text-anchor="middle" font-size="12" font-weight="800" fill="#d11">!</text>
+ <text x="${cx}" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#1d2730">Soude</text></g>
+ <text x="${cx}" y="274" text-anchor="middle" font-size="11" fill="#1d2730">Soude (corrosive)</text>`}
+function wasteSVG(){const lv=Math.min(1,waste)*62;
+ return `<g data-waste="1" role="button" tabindex="0" aria-label="Bécher poubelle : vider le tube">
+ <rect x="12" y="160" width="76" height="100" fill="transparent"/>
+ <g clip-path="url(#bclip)"><rect x="12" y="${254-lv}" width="76" height="${lv+2}" fill="#8a8068" fill-opacity=".7"/></g>
+ <path d="M20,170 L24,250 Q25,254 30,254 H70 Q75,254 76,250 L80,170" fill="rgba(255,255,255,.15)" stroke="#f2f6f8" stroke-width="2.5"/>
+ <path d="M16,168 H20" stroke="#f2f6f8" stroke-width="2.5"/>
+ </g><text x="50" y="274" text-anchor="middle" font-size="11" fill="#1d2730">Bécher poubelle</text>`}
+function tubeSVG(dx,rot,lvl,pourMode){const s=SOLS[tube.s],H=liqH()*lvl,y=254-H,rx=tube.drops>0?s.naoh:null,p=rx?Math.min(1,tube.sed):0;
+ let L=`<rect x="126" y="${y}" width="48" height="${H+8}" fill="${s.col}" fill-opacity="${s.op}"/>`;
+ if(rx)L+=`<rect x="126" y="${y}" width="48" height="${H+8}" fill="${rx.c}" fill-opacity="${(.03+.13*p*rx.o).toFixed(2)}"/>`;
+ if(rx&&pourMode)L+=`<rect x="126" y="${254-(3+16*p)*lvl}" width="48" height="${(3+16*p)*lvl+8}" fill="${rx.c}" fill-opacity="${(.5+.45*p).toFixed(2)}"/>`;
+ L+=`<rect x="126" y="${y}" width="48" height="2" fill="#fff" fill-opacity=".6"/>`;
+ return `<g transform="translate(${dx},0) rotate(${rot},150,118)"><g clip-path="url(#tclip)">${L}</g>
+ <path d="M132,118V236A18,18 0 0 0 168,236V118" fill="rgba(255,255,255,.14)" stroke="#f2f6f8" stroke-width="2.5"/>
+ <path d="M128,118H172" stroke="#f2f6f8" stroke-width="3" stroke-linecap="round"/></g>`}
+/* nuage de précipité : volutes animées */
+let pouring=false,lastT=0;
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a>0?255:0,k=Math.abs(a);r=Math.round(r+(f-r)*k);g=Math.round(g+(f-g)*k);b=Math.round(b+(f-b)*k);return "rgb("+r+","+g+","+b+")"}
+function spawn(){const top=254-liqH()+4;
+ for(let k=0;k<9;k++){const n=6+Math.floor(Math.random()*3),pts=[];for(let j=0;j<n;j++)pts.push(.55+Math.random()*.8);
+  const x0=150+(Math.random()-.5)*12;
+  tube.blobs.push({x:x0,y:top+Math.random()*8,r:3+Math.random()*5,vy:9+Math.random()*13,ph:Math.random()*6.28,w:.8+Math.random()*1.3,amp:2+Math.random()*6,a:.8+Math.random()*.2,x0:x0,pts:pts,rot:Math.random()*6.28,vr:(Math.random()-.5)*.8,sh:(Math.random()-.5)*.5})}}
+function tick(now){
+ const dt=Math.min(.05,(now-lastT)/1000||0);lastT=now;const gc=svg.querySelector("#gc");
+ if(!gc){requestAnimationFrame(tick);return}
+ if(!tube||pouring||!tube.drops){gc.innerHTML="";requestAnimationFrame(tick);return}
+ const s=SOLS[tube.s],rx=s.naoh,bottom=254-(3+16*Math.min(1,tube.sed));
+ let h="",haze="";
+ tube.blobs=tube.blobs.filter(b=>{b.t=(b.t||0)+dt;b.y+=b.vy*dt;b.r=Math.min(12,b.r+dt*1.1);b.rot+=b.vr*dt;b.x=b.x0+Math.sin(b.ph+b.t*b.w)*b.amp*(1+b.t*.12);b.x=Math.max(134+b.r*.5,Math.min(166-b.r*.5,b.x));
+  if(b.y>=bottom-2){tube.sed=Math.min(1,tube.sed+.028);return false}
+  let d="";b.pts.forEach((m,j)=>{const an=b.rot+j/b.pts.length*6.283;d+=(j?"L":"M")+(b.x+Math.cos(an)*b.r*m).toFixed(1)+","+(b.y+Math.sin(an)*b.r*m*.85).toFixed(1)});
+  h+=`<path d="${d}Z" fill="${shade(rx.c,b.sh)}" fill-opacity="${b.a.toFixed(2)}"/>`;
+  haze+=`<circle cx="${b.x.toFixed(1)}" cy="${(b.y-3).toFixed(1)}" r="${(b.r*1.7).toFixed(1)}" fill="${rx.c}" fill-opacity=".10"/>`;return true});
+ const sed=`<rect x="126" y="${bottom}" width="48" height="${254-bottom+8}" fill="${shade(rx.c,-.15)}" fill-opacity="${(.55+.4*Math.min(1,tube.sed)).toFixed(2)}"/>`;
+ gc.innerHTML=`<g clip-path="url(#tclip)"><g filter="url(#bl)">${haze}</g><g filter="url(#bl2)">${h}</g>${sed}</g>`;
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function pipSVG(){return `<g opacity="${tube?1:.55}"><rect x="141" y="26" width="18" height="28" rx="9" fill="#222"/><rect x="143" y="52" width="14" height="6" fill="#555"/>
+ <path d="M144,58H156L152,104H148Z" fill="rgba(255,255,255,.6)" stroke="#667"/><path d="M145.5,76H154.5L152,102H148Z" fill="rgba(190,220,240,.85)"/></g>`}
+function refresh(){
+ const g=id=>svg.querySelector(id);
+ g("#gw").innerHTML=wasteSVG();
+ g("#gb").innerHTML=bottleSVG();
+ g("#gp").innerHTML=pip?pipSVG():"";
+ if(tube&&!busy)g("#gt").innerHTML=tubeSVG(0,0,1,false)+`<rect data-tube="1" role="button" tabindex="0" aria-label="Tube à essai : ajouter une goutte" x="124" y="100" width="52" height="160" fill="transparent"/>`;
+ else if(!tube)g("#gt").innerHTML=`<path d="M132,118V236A18,18 0 0 0 168,236V118" fill="none" stroke="#e8eef2" stroke-opacity=".6" stroke-dasharray="5 5" stroke-width="2"/>`;
+ g("#gi").innerHTML=tube?`<text x="200" y="294" text-anchor="middle" font-size="12" fill="#1d2730">Flacon ${tube.f+1} · gouttes : ${tube.drops}</text>`:`<text x="200" y="294" text-anchor="middle" font-size="11" fill="#1d2730">Tube vide : choisis un flacon</text>`;
+ $("bNaoh").setAttribute("aria-pressed",String(pip));$("bNaoh").textContent=pip?"Reposer la pipette":"Prendre la soude"}
+svg.innerHTML=`<defs><filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><filter id="bl2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.9"/></filter><clipPath id="tclip"><path d="M132,118V236A18,18 0 0 0 168,236V118Z"/></clipPath><clipPath id="bclip"><path d="M20,170 L24,250 Q25,254 30,254 H70 Q75,254 76,250 L80,170Z"/></clipPath></defs>
+<rect width="400" height="300" fill="#aeb9c1"/><rect y="256" width="400" height="44" fill="#8d98a0"/>
+<rect x="118" y="254" width="64" height="7" rx="2" fill="#6a4d33"/><rect x="184" y="190" width="5" height="70" fill="#6a4d33"/><rect x="126" y="188" width="63" height="5" fill="#6a4d33"/>
+${[...Array(NF).keys()].map(flaconSVG).join("")}
+<g id="gw"></g><g id="gt"></g><g id="gc"></g><g id="gb"></g><g id="gp"></g><g id="gd"></g><g id="gi"></g>`;
+/* ---------- actions ---------- */
+function takeTube(i){
+ if(busy)return;
+ if(tube){say("Il y a déjà un tube sur le support. Vide-le d'abord dans le bécher poubelle.");return}
+ tube={f:i,s:order[i],drops:0,sed:0,blobs:[]};say("Tube rempli avec la solution du flacon "+(i+1)+". Prends maintenant la soude.");refresh()}
+function togglePip(){
+ if(busy)return;pip=!pip;say(pip?"Pipette de soude prête. Clique sur le tube pour faire tomber une goutte.":"Pipette reposée.");refresh()}
+function dropAnim(){return new Promise(res=>{
+ const top=254-liqH(),y0=108,c=document.createElementNS(NS,"circle");
+ c.setAttribute("cx",150);c.setAttribute("r",3.3);c.setAttribute("fill","#fff");c.setAttribute("stroke","#7a8fa0");
+ svg.querySelector("#gd").appendChild(c);const t0=performance.now(),D=300;
+ (function f(now){const u=Math.min(1,(now-t0)/D);c.setAttribute("cy",y0+(top-y0)*u*u);if(u<1)requestAnimationFrame(f);else{c.remove();res()}})(t0)
+ ;requestAnimationFrame(function g(now){})})}
+async function addDrops(n){
+ if(busy)return;
+ if(!tube){say("Prends d'abord un tube : clique sur un flacon de solution.");return}
+ if(!pip){say("Prends d'abord la pipette : clique sur le flacon de soude.");return}
+ busy=true;
+ for(let k=0;k<n;k++){
+  if(tube.drops>=MAXD){say("Assez de gouttes : tu en as versé "+tube.drops+". Observe et note.");break}
+  await dropAnim();tube.drops++;spawn();busy=false;refresh();busy=true;
+  say("Gouttes versées : "+tube.drops+". Observe le contenu du tube.")}
+ busy=false;refresh()}
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+function anim(D,fn){return new Promise(res=>{const t0=performance.now();(function f(now){const u=Math.min(1,(now-t0)/D);fn(u);if(u<1)requestAnimationFrame(f);else res()})(t0)})}
+async function pour(){
+ if(busy)return;
+ if(!tube){say("Il n'y a aucun tube à vider.");return}
+ busy=true;pouring=true;const gt=svg.querySelector("#gt");
+ await anim(1500,u=>{
+  const a=Math.min(1,u/.35),b=u<.4?0:Math.min(1,(u-.4)/.45),lvl=1-b,m=ease(a);
+  let h=tubeSVG(-100*m,-110*m,lvl,true);
+  if(u>.3&&u<.9&&lvl>.02)h+=`<path d="M${50},118 Q${46},150 ${50},${254-Math.min(1,waste)*62}" stroke="${SOLS[tube.s].col}" stroke-opacity=".8" stroke-width="4" fill="none"/>`;
+  gt.innerHTML=h});
+ waste=Math.min(1,waste+.14);tube=null;busy=false;pouring=false;say("Tube vidé dans le bécher poubelle. Le tube est mis à rincer. Tu peux prendre un autre tube.");refresh()}
+/* clics */
+svg.addEventListener("click",e=>{
+ const f=e.target.closest("[data-f]"),t=e.target.closest("[data-tube]"),r=e.target.closest("[data-r]"),w=e.target.closest("[data-waste]");
+ if(f)takeTube(+f.dataset.f);else if(t)addDrops(1);else if(r)togglePip();else if(w)pour()});
+svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const el=e.target.closest("[data-f],[data-tube],[data-r],[data-waste]");if(el){e.preventDefault();el.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+$("bNaoh").addEventListener("click",togglePip);
+$("b1").addEventListener("click",()=>addDrops(1));
+$("b5").addEventListener("click",()=>addDrops(5));
+$("bPour").addEventListener("click",pour);
+/* ---------- tableau d'observations ---------- */
+const opt=(L)=>L.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("");
+function buildCards(){
+ $("cards").className="";
+ $("cards").innerHTML=[...Array(NF).keys()].map(i=>{const s=SOLS[order[i]];return `<div class="card" id="c${i}"><h3>Solution du flacon ${i+1}</h3>
+ <div class="f"><span class="l">Observation après ajout de soude</span><select data-i="${i}" data-k="naoh">${opt(OBS)}</select></div>
+ <div class="f"><span class="l">Conclusion : ion métallique présent</span><select data-i="${i}" data-k="cat">${opt(CATS)}</select></div>
+ <div class="sol">Solution : <b>${s.name}</b> (${s.ions})</div></div>`}).join("");$("sum").textContent=""}
+function truth(i,k){const s=SOLS[order[i]];return k==="naoh"?s.naoh.k:s.cat}
+$("chk").addEventListener("click",()=>{
+ let bad=0,empty=0;
+ document.querySelectorAll("#cards select").forEach(se=>{
+  se.classList.remove("good","bad");
+  if(!se.value){empty++;return}
+  const ok=se.value===truth(+se.dataset.i,se.dataset.k);se.classList.add(ok?"good":"bad");if(!ok)bad++});
+ $("sum").textContent=empty?`Il reste ${empty} case(s) à remplir.`+(bad?` ${bad} réponse(s) à revoir.`:""):bad?`${bad} réponse(s) à revoir (en rouge). Refais le test si besoin.`:"Tout est juste, bravo !"});
+$("rev").addEventListener("click",()=>{const c=$("cards");c.classList.toggle("show");$("rev").textContent=c.classList.contains("show")?"Cacher les solutions":"Voir les solutions"});
+$("again").addEventListener("click",()=>{order=shuffle([...Array(NF).keys()]);tube=null;pip=false;busy=false;waste=0;
+ svg.querySelectorAll("[data-f]").forEach(n=>n.remove());
+ const tmp=document.createElementNS(NS,"g");tmp.innerHTML=[...Array(NF).keys()].map(flaconSVG).join("");
+ const ref=svg.querySelector("#gw");[...tmp.childNodes].forEach(n=>svg.insertBefore(n,ref));
+ buildCards();$("rev").textContent="Voir les solutions";say("Nouvelle série : les flacons ont été mélangés.");refresh()});
+/* ---------- prof ---------- */
+const showNotes=()=>{$("notes").style.display=location.hash==="#prof"?"block":"none"};
+addEventListener("hashchange",showNotes);showNotes();
+buildCards();refresh();
+</script>
+</body>
+</html>

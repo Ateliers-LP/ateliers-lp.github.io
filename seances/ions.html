@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les ions en solution – Repère</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="c-2mtne">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#2mtne"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Repère</span></a>
+<span class="titre">2MTNE</span>
+</header>
+<main class="seance">
+<h1>Les ions en solution</h1>
+<p><b>Séance 1 : reconnaître des ions.</b> Objectif : identifier un ion métallique avec la soude.</p>
+
+<section class="bloc rappel"><h2>I – Rappel</h2><div class="corps">
+<p>L’ion Cu²⁺ est un atome de cuivre qui a :</p>
+<div class="choix qcm"><button type="button" aria-pressed="false" data-retour="✓ Juste : il lui manque deux charges négatives">perdu deux électrons</button><button type="button" aria-pressed="false" data-retour="✗ À revoir">gagné deux électrons</button><button type="button" aria-pressed="false" data-retour="✗ À revoir">perdu deux protons</button><b role="status"></b></div>
+</div></section>
+
+<section class="bloc activite"><div class="cadre"><h2>II – Activité : trois flacons à identifier</h2><div class="corps">
+<p><b>Avant de manipuler :</b> blouse, chaussures fermées, gants et lunettes.</p>
+<div class="deux">
+<div>
+<p>Choisis un flacon.</p>
+<div class="flacons"><button type="button" data-flacon="0" aria-pressed="true" aria-label="Flacon 1"><svg width="70" height="104" viewBox="0 0 70 104" aria-hidden="true"><path d="M26 22H44V36Q62 42 62 56V94Q62 100 56 100H14Q8 100 8 94V56Q8 42 26 36Z" fill="#e6edf2" stroke="#16202e" stroke-width="4"/><rect x="22" y="4" width="26" height="18" rx="3" fill="#16202e"/><circle cx="35" cy="70" r="17" fill="#fff" stroke="#16202e" stroke-width="3"/><text x="35" y="78" text-anchor="middle" font-size="22" font-weight="700">1</text></svg></button><button type="button" data-flacon="1" aria-pressed="false" aria-label="Flacon 2"><svg width="70" height="104" viewBox="0 0 70 104" aria-hidden="true"><path d="M26 22H44V36Q62 42 62 56V94Q62 100 56 100H14Q8 100 8 94V56Q8 42 26 36Z" fill="#e6edf2" stroke="#16202e" stroke-width="4"/><rect x="22" y="4" width="26" height="18" rx="3" fill="#16202e"/><circle cx="35" cy="70" r="17" fill="#fff" stroke="#16202e" stroke-width="3"/><text x="35" y="78" text-anchor="middle" font-size="22" font-weight="700">2</text></svg></button><button type="button" data-flacon="2" aria-pressed="false" aria-label="Flacon 3"><svg width="70" height="104" viewBox="0 0 70 104" aria-hidden="true"><path d="M26 22H44V36Q62 42 62 56V94Q62 100 56 100H14Q8 100 8 94V56Q8 42 26 36Z" fill="#e6edf2" stroke="#16202e" stroke-width="4"/><rect x="22" y="4" width="26" height="18" rx="3" fill="#16202e"/><circle cx="35" cy="70" r="17" fill="#fff" stroke="#16202e" stroke-width="3"/><text x="35" y="78" text-anchor="middle" font-size="22" font-weight="700">3</text></svg></button></div>
+<p><button type="button" class="bouton" id="soude">Ajouter la soude</button></p>
+<p>Quel ion as-tu reconnu ?</p>
+<div class="choix" id="ions"><button type="button" aria-pressed="false">Ion cuivre II</button><button type="button" aria-pressed="false">Ion fer II</button><button type="button" aria-pressed="false">Ion fer III</button></div>
+<p class="message" id="message" role="status"></p>
+</div>
+<div class="schema quadrille" style="--l1:rgba(22,32,46,.12);--l2:rgba(22,32,46,.06)">
+<svg id="tube" viewBox="0 0 420 340" role="img" aria-label="Tube à essai">
+<path d="M124 120H196V252A36 36 0 0 1 124 252Z" fill="#e6edf2"/>
+<path id="precipite" d="M124 206Q142 190 160 204T196 202V252A36 36 0 0 1 124 252Z" visibility="hidden"/>
+<path d="M124 44V252A36 36 0 0 0 196 252V44M110 44H210M70 312H250M90 312V170H124M196 170H214" fill="none" stroke="#16202e" stroke-width="6"/>
+<path d="M190 120H252M180 236H252" stroke="#16202e" stroke-width="2.5"/><circle cx="190" cy="120" r="5" fill="#16202e"/><circle cx="180" cy="236" r="5" fill="#16202e"/>
+<g font-size="21"><text id="t0" x="260" y="127">solution 1</text><text id="t1" x="260" y="233" font-weight="700">pas de soude</text><text id="t2" x="260" y="260" font-weight="700">pour l’instant</text></g>
+</svg>
+</div>
+</div>
+<div class="examinateur"><svg viewBox="0 0 76 72" role="img" aria-label="Symbole : appeler l’examinateur"><circle cx="37.500" cy="35.500" r="33" fill="#ffffff" stroke="#16202e" stroke-width="2.500"/><path d="M24.500 7.500H32.500V26H24.500ZM33 44H41.500V62H33Z" fill="#16202e"/><path d="M24.700 26.500H51.300V35L41.500 44.500H33L24.700 36Z" fill="#ffffff" stroke="#16202e" stroke-width="1.800"/><path d="M32 41L37.300 28L42.600 41M34 36.200H40.600" fill="none" stroke="#16202e" stroke-width="2"/></svg><p><b>Appelle l’examinateur.</b> Montre-lui ton tube et explique ce que tu observes.</p></div>
+<p><a class="bouton" href="../outils/test-des-ions.html">Ouvrir le TP virtuel complet</a></p>
+</div></div></section>
+
+<section class="bloc cours"><h2>III – Cours</h2><div class="corps">
+<p>La soude forme un <b>précipité</b>, un solide coloré, avec certains ions métalliques. Sa couleur permet de reconnaître l’ion.</p>
+<div class="tubes">
+<div><svg viewBox="0 0 54 120" aria-hidden="true"><path d="M10 40H44V92A17 17 0 0 1 10 92Z" fill="#e6edf2"/><path d="M10 74Q18 66 27 73T44 72V92A17 17 0 0 1 10 92Z" fill="#1f5fd0"/><path d="M10 6V92A17 17 0 0 0 44 92V6M4 6H50" fill="none" stroke="#16202e" stroke-width="4"/></svg><span><b>Ion cuivre II, Cu²⁺</b><br>précipité bleu</span></div>
+<div><svg viewBox="0 0 54 120" aria-hidden="true"><path d="M10 40H44V92A17 17 0 0 1 10 92Z" fill="#e6edf2"/><path d="M10 74Q18 66 27 73T44 72V92A17 17 0 0 1 10 92Z" fill="#6d9450"/><path d="M10 6V92A17 17 0 0 0 44 92V6M4 6H50" fill="none" stroke="#16202e" stroke-width="4"/></svg><span><b>Ion fer II, Fe²⁺</b><br>précipité vert</span></div>
+<div><svg viewBox="0 0 54 120" aria-hidden="true"><path d="M10 40H44V92A17 17 0 0 1 10 92Z" fill="#e6edf2"/><path d="M10 74Q18 66 27 73T44 72V92A17 17 0 0 1 10 92Z" fill="#b4501c"/><path d="M10 6V92A17 17 0 0 0 44 92V6M4 6H50" fill="none" stroke="#16202e" stroke-width="4"/></svg><span><b>Ion fer III, Fe³⁺</b><br>précipité rouille</span></div>
+</div>
+</div></section>
+
+<section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<p>On ajoute de la soude à une solution. Un précipité vert apparaît.<br>La solution contient des <b>ions fer II, Fe²⁺</b>.</p>
+</div></section>
+</main>
+<script src="../js/qcm.js"></script>
+<script src="../js/ions.js"></script>
+</body>
+</html>

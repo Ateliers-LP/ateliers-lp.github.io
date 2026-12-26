@@ -1,0 +1,80 @@
+/* Site maths-sciences : couleurs et blocs repris du polycopié. */
+@import url(polices.css);
+:root{
+  --encre:#16202e;
+  --rappel:#8eaadb; --activite:#538135; --cours:#c00000;      /* code couleur du polycopié */
+  --classe:#ffc533; --classe-texte:var(--encre); --point:#fff; /* couleur de la classe, changée ci-dessous */
+}
+.c-2mtne{--classe:#5b2a91;--classe-texte:#fff;--point:#5b2a91;--l1:rgba(255,255,255,.12);--l2:rgba(255,255,255,.09)}
+.c-1mcv{--classe:#ffc533;--classe-texte:var(--encre);--point:#fff}
+.c-tmcv{--classe:#f58a2c;--classe-texte:var(--encre);--point:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--encre);font:18px/1.5 Andika,"Trebuchet MS",Verdana,sans-serif}
+h1,.titre{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:44px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid #5b2a91;outline-offset:3px}
+.c-2mtne :focus-visible{outline-color:var(--encre)}
+.quadrille{background-image:linear-gradient(var(--l1,rgba(22,32,46,.1)) 1px,transparent 1px),linear-gradient(90deg,var(--l1,rgba(22,32,46,.1)) 1px,transparent 1px),linear-gradient(var(--l2,rgba(22,32,46,.06)) 1px,transparent 1px),linear-gradient(90deg,var(--l2,rgba(22,32,46,.06)) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 26px;border:3px solid var(--encre);border-radius:4px;background:var(--encre);color:#fff;font-weight:700;text-decoration:none}
+.choix{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.choix button{min-width:110px;min-height:48px;padding:8px 18px;border:3px solid var(--encre);border-radius:4px;background:#fff;font-weight:700}
+.choix button[aria-pressed=true]{background:var(--encre);color:#fff}
+
+/* Bandeau */
+.haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px 40px}
+.haut.classe{background-color:var(--classe);color:var(--classe-texte);border-bottom:3px solid var(--encre)}
+.marque{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
+.marque svg{width:42px;height:42px}
+.haut .titre{font-size:28px}
+.haut nav a{display:inline-block;padding:10px 0;margin-left:28px;font-weight:700;text-decoration:none}
+
+/* Accueil */
+.accueil h1{font-size:48px;padding:10px 40px 22px}
+.classes{display:flex;flex-wrap:wrap}
+.classes button{flex:1 1 300px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:26px 32px 0 40px;border:0;text-align:left;background-color:var(--classe);color:var(--classe-texte)}
+.classes button[aria-pressed=true]{flex-grow:1.5}
+.classes .titre{display:block;font-size:60px;margin-bottom:8px}
+.classes svg{width:100%;height:210px}
+.bas{display:flex;flex-wrap:wrap;gap:36px 64px;padding:34px 40px 44px}
+.bas section:first-child{flex:2 1 480px}.bas section{flex:1 1 300px}
+.bas h2{font-size:32px;margin-bottom:10px}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;border-top:2px solid var(--encre);padding:8px 0}
+.ligne b{flex:1 1 240px;font-size:20px}.ligne span{width:100px}
+.outils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.outils a{display:flex;flex-direction:column;gap:14px;padding:18px;border:2px solid var(--encre);border-radius:4px;font-size:20px;font-weight:700;text-decoration:none}
+.outils svg{height:72px;align-self:flex-start}
+
+/* Séance */
+main.seance{max-width:1240px;margin:0 auto;padding:26px 40px 48px;font-size:20px}
+.seance>p{margin:6px 0 28px}
+.bloc{margin-bottom:34px}
+.bloc h2{margin:0;padding:7px 18px;color:#fff;font-size:24px;line-height:1.3}
+.bloc .corps{padding:16px 18px 6px}
+.corps p{margin:0 0 12px;max-width:46em}
+.rappel{border-left:2px solid var(--rappel)}.rappel h2{background:var(--rappel)}
+.cours{border-left:2px solid var(--cours)}.cours h2{background:var(--cours)}
+.activite{border:solid var(--activite);border-width:2px 0 0 2px;padding:5px 0 0 5px}
+.activite .cadre{border:solid var(--activite);border-width:5px 0 0 5px;padding:5px 0 0 5px}
+.activite h2{background:var(--activite)}
+.activite .corps{padding-right:0}
+.exemple{margin-left:56px;border-left:9px double var(--encre)}
+.exemple h2{width:fit-content;padding:5px 18px;background:var(--encre);font-size:20px}
+.deux{display:flex;flex-wrap:wrap;gap:32px 56px}
+.deux>*{flex:1 1 420px}
+.schema{align-self:flex-start;border:3px solid var(--encre);padding:26px}
+.schema svg{display:block;width:100%;max-height:380px}
+svg text{fill:var(--encre)}
+.champ{margin-bottom:18px}.champ label{display:block;font-size:18px;font-weight:700;margin-bottom:6px}
+.champ input{width:180px;height:56px;padding:0 14px;border:3px solid var(--encre);border-radius:4px;font:inherit;font-size:24px;color:inherit;background:#fff}
+.champ b{margin-left:12px}
+.message{min-height:58px}
+.flacons{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.flacons button{width:104px;height:132px;padding:0;border:3px solid var(--encre);border-radius:4px;background:#fff}
+.flacons button[aria-pressed=true]{background:#d9cbe9}
+.examinateur{display:flex;align-items:center;gap:20px;margin:26px 0 20px;padding:12px 20px;border:3px solid var(--encre);border-radius:4px}
+.examinateur svg{flex:none;width:76px;height:76px}.examinateur p{margin:0}
+.tubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px}
+.tubes div{display:flex;align-items:center;gap:16px}.tubes svg{flex:none;width:54px;height:120px}
+@media(max-width:600px){.haut,.bas{padding-left:16px;padding-right:16px}.accueil h1{padding-left:16px}.classes button{padding-left:16px;min-height:0}main.seance{padding:20px 16px}.exemple{margin-left:16px}.schema{padding:12px}}

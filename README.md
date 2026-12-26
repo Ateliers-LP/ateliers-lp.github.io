@@ -1,0 +1,11 @@
+# Repère
+
+Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCV, TMCV). Pages HTML simples, sans installation : ouvrir `index.html`.
+
+- `index.html` : accueil et liste des activités par classe
+- `seances/` : une page par séance (rappel, activité, cours, exemple)
+- `outils/` : calculatrice, tableur, test des ions
+- `css/style.css` : couleurs et mise en page
+- `polices/` : Andika et Barlow Semi Condensed, avec leur licence libre (OFL)
+
+Pour créer une séance, copier une page de `seances/`, changer son contenu, puis ajouter une ligne dans `index.html`.
