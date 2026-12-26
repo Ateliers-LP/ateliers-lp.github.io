@@ -24,7 +24,7 @@
 .atelier .legende{margin:8px 0 0;font-size:17px}
 .atelier .formule{font-size:21px;font-weight:700}
 .atelier .avis{min-height:30px;font-weight:700}
-.cf{color:#205cad}.cg{color:#b44909}
+.cf{color:#205cad}.cg{color:#e8710a}
 @media(max-width:820px){.atelier .grille{grid-template-columns:1fr}}
 @media print{
   .haut,.seances,.etapes,.atelier button,.atelier select{display:none!important}

@@ -3,7 +3,7 @@
 {
   const $ = (s) => document.querySelector(s);
   const moins = (n) => String(n).replace('-', '−').replace('.', ',');
-  const BLEU = '#205cad', ORANGE = '#b44909', BRUN = '#745127', ENCRE = '#16202e';
+  const BLEU = '#205cad', ORANGE = '#e8710a', BRUN = '#745127', ENCRE = '#16202e';
   const ligne = (x1, y1, x2, y2, couleur, largeur = 1, plus = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${couleur}" stroke-width="${largeur}" ${plus}/>`;
   // La couleur passe par style : la feuille du site impose sinon l'encre à tous les textes des dessins.
   const texte = (x, y, t, taille = 14, couleur = ENCRE, plus = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${taille}" style="fill:${couleur}" ${plus}>${t}</text>`;
