@@ -1,6 +1,7 @@
 // Fichiers Excel (.xlsx) des tableurs : boutons « Télécharger en Excel » et « Ouvrir un fichier ».
 // Tout se passe dans le navigateur : aucun fichier n'est envoyé sur Internet, aucune bibliothèque extérieure.
-// Le script utilise les variables du tableur (SHEETS, S, ai, val…) et doit être chargé avant retour.js.
+// Le script utilise les variables du tableur (SHEETS, S, ai, val…) et doit être chargé après selection.js
+// et avant retour.js.
 {
   // ───────── Noms des fonctions : français du tableur → [anglais du fichier Excel, nombre d'arguments minimum, maximum]
   const FONCTIONS = {
@@ -205,16 +206,16 @@
     `<Relationship Id="rId${i + 1}" Type="${REL}/${type}" Target="${xml(cible)}"${ext ? ' TargetMode="External"' : ''}/>`).join('')}</Relationships>`;
 
   const graphique = (o, nomFeuille) => {
-    const D = chartData(o), R = parseRange(o.range);
+    const D = chartData(o), R = colonnesPlage(o.range);
     if (!D || !D.series.length) return null;
-    const entete = D.series[0].vals.length < R.r2 - R.r1 + 1, avecCat = D.series.length < R.c2 - R.c1 + 1;
+    const entete = D.series[0].vals.length < R.r2 - R.r1 + 1, avecCat = D.series.length < R.cols.length;
     const r0 = entete ? R.r1 + 1 : R.r1;
     const plage = (c, a, b) => `'${nomFeuille}'!$${CN(c)}$${a}` + (b && b !== a ? `:$${CN(c)}$${b}` : '');
     const { ct } = o, plein = (c) => `<a:solidFill><a:srgbClr val="${c.slice(1)}"/></a:solidFill>`;
     const nombres = (v) => `<c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="${v.length}"/>${v.map((x, i) => `<c:pt idx="${i}"><c:v>${x}</c:v></c:pt>`).join('')}</c:numCache>`;
     const textes = (v) => `<c:strCache><c:ptCount val="${v.length}"/>${v.map((x, i) => `<c:pt idx="${i}"><c:v>${xml(x)}</c:v></c:pt>`).join('')}</c:strCache>`;
     const series = D.series.map((s, i) => {
-      const c = R.c1 + (avecCat ? 1 : 0) + i, teinte = PAL[i % 6];
+      const c = R.cols[i + (avecCat ? 1 : 0)], teinte = PAL[i % 6];
       let x = `<c:ser><c:idx val="${i}"/><c:order val="${i}"/>`;
       if (entete) x += `<c:tx><c:strRef><c:f>${plage(c, R.r1)}</c:f>${textes([s.name])}</c:strRef></c:tx>`;
       if (ct === 'line') x += `<c:spPr><a:ln w="28575">${plein(teinte)}</a:ln></c:spPr><c:marker><c:symbol val="circle"/><c:size val="6"/><c:spPr>${plein(teinte)}</c:spPr></c:marker>`;
@@ -228,7 +229,7 @@
         const eq = o.trend.eq ? 1 : 0;
         x += `<c:trendline><c:spPr><a:ln w="19050">${plein('#C0504D')}<a:prstDash val="dash"/></a:ln></c:spPr><c:trendlineType val="${{ lin: 'linear', exp: 'exp', poly: 'poly' }[o.trend.t]}"/>${o.trend.t === 'poly' ? '<c:order val="2"/>' : ''}<c:dispRSqr val="${eq}"/><c:dispEq val="${eq}"/></c:trendline>`;
       }
-      const cat = R.c1, fin = R.r2;
+      const cat = R.cols[0], fin = R.r2;
       if (avecCat) x += ct === 'scatter' ? `<c:xVal><c:numRef><c:f>${plage(cat, r0, fin)}</c:f>${nombres(D.cats)}</c:numRef></c:xVal>`
         : `<c:cat><c:strRef><c:f>${plage(cat, r0, fin)}</c:f>${textes(D.cats)}</c:strRef></c:cat>`;
       const y = ct === 'scatter' ? 'yVal' : 'val';
@@ -732,12 +733,19 @@
       const p = series[0];
       if (!p?.v) return null;
       const { r1, r2, c1 } = p.v, memes = (R) => R && R.c1 === R.c2 && R.r1 === r1 && R.r2 === r2;
-      if (series.some((x, i) => !memes(x.v) || x.v.c1 !== c1 + i || x.aCat !== p.aCat || (x.aCat && (!memes(x.cat) || x.cat.c1 !== c1 - 1)) || x.aTx !== p.aTx || (x.aTx && (!x.tx || x.tx.r1 !== r1 - 1 || x.tx.c1 !== c1 + i)))) return null;
-      const c2 = c1 + series.length - 1;
-      if (c2 >= NC || r2 > NR) return null;
-      const o = { type: 'chart', ct, range: `${K(p.aCat ? c1 - 1 : c1, p.aTx ? r1 - 1 : r1)}:${K(c2, r2)}` };
-      const D = surFeuille(s, () => chartData(o)); // le tableur comprend-il la plage de la même façon ?
-      if (!D || D.series.length !== series.length || D.series[0].vals.length !== r2 - r1 + 1) return null;
+      if (series.some((x, i) => !memes(x.v) || (i && x.v.c1 <= series[i - 1].v.c1) || x.aCat !== p.aCat || (x.aCat && (!memes(x.cat) || x.cat.c1 !== p.cat.c1 || x.cat.c1 >= c1)) || x.aTx !== p.aTx || (x.aTx && (!x.tx || x.tx.r1 !== r1 - 1 || x.tx.c1 !== x.v.c1)))) return null;
+      const cols = [...(p.aCat ? [p.cat.c1] : []), ...series.map((x) => x.v.c1)], fin = cols[cols.length - 1], r0 = p.aTx ? r1 - 1 : r1;
+      if (fin >= NC || r2 > NR) return null;
+      // Colonnes voisines : une seule plage. Sinon, ou si le tableur ne la comprend pas de la même façon : une plage par colonne.
+      const o = { type: 'chart', ct, range: `${K(cols[0], r0)}:${K(fin, r2)}` };
+      const compris = () => {
+        const D = surFeuille(s, () => chartData(o));
+        return D && D.series.length === series.length && D.series[0].vals.length === r2 - r1 + 1;
+      };
+      if (fin - cols[0] !== cols.length - 1 || !compris()) {
+        o.range = cols.map((c) => `${K(c, r0)}:${K(c, r2)}`).join(';');
+        if (!compris()) return null;
+      }
       const titre = fils(un(doc, 'chart'), 'title')[0], texte = tous(titre, 't').map((x) => x.textContent).join('');
       if (texte) o.title = texte; else if (!titre) o.title = '';
       const t = un(g, 'trendline');

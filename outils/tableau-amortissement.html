@@ -167,7 +167,7 @@ td.cp{outline:2px dashed #333;outline-offset:-2px}
 <style>
 .keys{max-width:1366px;margin:0 auto;padding:2px 4px 24px;color:#445;font-size:12.5px;line-height:1.5}
 </style>
-<div class="keys">Cliquer sur une cellule pour la sélectionner, taper pour écrire, double-clic ou F2 pour modifier. Glisser pour sélectionner une plage ; la petite poignée en bas à droite recopie vers le bas ou la droite. Formules : + − × ÷ ^, SOMME, MOYENNE, MIN, MAX, ARRONDI, SI, ET, OU, NB, NB.SI, SOMME.SI, MEDIANE, ECARTYPEP, VPM, INTPER, PRINCPER… (liste complète dans Formules &gt; Insérer une fonction) ; F4 pour les $ ; séparateur « ; ». Raccourcis : Ctrl+C, X, V, Z, Y, B, I, U, D, R ; Suppr.</div>
+<div class="keys">Cliquer sur une cellule pour la sélectionner, taper pour écrire, double-clic ou F2 pour modifier. Glisser pour sélectionner une plage ; Ctrl (Cmd sur Mac) pour en ajouter une autre ; la petite poignée en bas à droite recopie vers le bas ou la droite. Formules : + − × ÷ ^, SOMME, MOYENNE, MIN, MAX, ARRONDI, SI, ET, OU, NB, NB.SI, SOMME.SI, MEDIANE, ECARTYPEP, VPM, INTPER, PRINCPER… (liste complète dans Formules &gt; Insérer une fonction) ; F4 pour les $ ; séparateur « ; ». Raccourcis : Ctrl+C, X, V, Z, Y, B, I, U, D, R ; Suppr.</div>
 
 <style>
 #notes{max-width:1366px;margin:0 auto 30px;background:#fffbe8;border:1px solid #d9c46a;border-radius:4px;padding:10px 18px;font-size:13.5px;line-height:1.55}
@@ -862,6 +862,7 @@ if(self.claude?.hot?.ready)self.claude.hot.ready(start);else start(null);
 <ul>
 <li><b>Enregistrement :</b> le travail est gardé tout seul, seulement sur cet ordinateur et dans ce navigateur. Pour le garder ailleurs ou le rendre : « Télécharger en Excel ».</li>
 <li><b>Fonctions disponibles :</b> SOMME, MOYENNE, MIN, MAX, NB, NBVAL, NB.VIDE, NB.SI, SOMME.SI, MOYENNE.SI, SI, ET, OU, NON, ARRONDI, ARRONDI.SUP, ARRONDI.INF, ENT, TRONQUE, ABS, MOD, PRODUIT, PUISSANCE, RACINE, EXP, LN, LOG, LOG10, PI, MEDIANE, ECARTYPE, ECARTYPEP, PENTE, ORDONNEE, PREVISION, ALEA, ALEA.ENTRE.BORNES, CONCATENER, VPM, VC, VA, NPM, INTPER, PRINCPER.</li>
+<li><b>Sélection de colonnes séparées :</b> sélectionner la première, garder Ctrl appuyé (Cmd sur Mac), puis sélectionner les suivantes. Pour un graphique, prendre les mêmes lignes dans chaque colonne.</li>
 <li><b>Formules :</b> elles utilisent les cellules de la même feuille, pas celles d’une autre feuille. Pas d’opérateur &amp;.</li>
 <li><b>Fichier Excel téléchargé :</b> valeurs, formules, mise en forme, graphiques, images et formes. Les formules se recalculent dans Excel.</li>
 <li><b>Fichier Excel ouvert ici :</b> une formule non disponible est remplacée par son résultat, une date devient du texte. Non repris : ce qui dépasse la grille, filtres, listes déroulantes, commentaires, tableaux croisés, macros et certains graphiques. La liste de ce qui n’est pas repris s’affiche avant l’ouverture.</li>
@@ -876,6 +877,7 @@ window.reprendre=start;
 window.contenuDepart=()=>JSON.stringify(SHEETS.map(s=>s.raw));
 window.valider=()=>finishEdit();
 </script>
+<script src="../js/selection.js"></script>
 <script src="../js/excel.js"></script>
 <script src="../js/retour.js"></script>
 </body>
