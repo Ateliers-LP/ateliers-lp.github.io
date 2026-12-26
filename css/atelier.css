@@ -32,7 +32,7 @@
 .copie th{text-align:left}
 @media(max-width:820px){.atelier .grille{grid-template-columns:1fr}}
 @media print{
-  .haut,.etapes,.atelier button,.atelier select,.sans-impression{display:none!important}
+  .haut,.seances,.etapes,.atelier button,.atelier select,.sans-impression{display:none!important}
   main.seance{padding:0;font-size:15px}
   main.seance h1{font-size:26px}
   .seance>p{margin-bottom:10px}
