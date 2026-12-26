@@ -7,6 +7,7 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `images/` : illustrations, un dossier par chapitre
 - `outils/` : calculatrice, tableur vide (`tableur.html`), le même avec l’exercice (`tableau-amortissement.html`), test des ions
 - `js/calculatrice.js` : calculatrice qui flotte par-dessus la page, à droite ou à gauche
+- `js/piece.js` : pièce à lancer (pile ou face), avec `<div class="lancer" data-lancers="12"></div>`
 - `css/style.css` : couleurs et mise en page
 - `polices/` : Andika et Barlow Semi Condensed, avec leur licence libre (OFL)
 
