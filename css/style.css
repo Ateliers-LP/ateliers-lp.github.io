@@ -107,6 +107,7 @@ svg text{fill:var(--encre)}
 .avec-image{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 40px}
 .avec-image>div{flex:1 1 440px}
 .avec-image img{flex:0 1 auto;max-width:min(100%,240px);height:auto}
+.avec-image img.moyenne{max-width:min(100%,340px)}
 .avec-image img.large{max-width:min(100%,460px)}
 .defile{overflow-x:auto;margin:0 0 18px}
 table{border-collapse:collapse}
