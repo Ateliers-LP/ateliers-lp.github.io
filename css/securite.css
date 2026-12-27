@@ -1,0 +1,42 @@
+/* Chapitre 2 (2MTNE) : pictogrammes, étiquette et association des pictogrammes de danger */
+.securite img{height:auto}
+.pictos{display:flex;flex-wrap:wrap;gap:18px 28px;margin:0 0 18px}
+.pictos figure{flex:0 1 180px;text-align:center}
+.pictos img{display:block;max-width:100%;margin:0 auto 8px}
+.pictos figcaption{font-size:18px}
+.etiquette{align-self:flex-start;padding:16px 18px 4px;border:3px solid var(--encre);font-size:17px}
+.etiquette .produit{font-size:26px;font-weight:700;text-align:center}
+.etiquette .centre{text-align:center}
+.etiquette .danger{font-size:22px;font-weight:700;text-align:center;color:#c00000}
+.etiquette .dangers{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:8px}
+.etiquette .conseils{display:flex;align-items:flex-start;gap:12px}
+.repere-etiquette{flex:none;display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--encre);color:#fff;font-size:19px;line-height:34px;text-align:center;vertical-align:middle}
+.dangers-table td:nth-child(3){min-width:260px;text-align:left}
+.dangers-table img{display:block;margin:auto}
+/* Association à l'écran */
+#association{margin-bottom:22px}
+.asso-pictos{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-bottom:14px}
+.asso-pictos button{padding:4px;border:3px solid transparent;border-radius:4px;background:#fff}
+.asso-pictos button[aria-pressed=true]{border-color:var(--encre);background:#d9cbe9}
+.asso-pictos button.place{opacity:.35}
+.asso-pictos img{display:block;width:100%;max-width:84px;margin:auto;pointer-events:none}
+.asso-cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.asso-cartes button{display:flex;align-items:center;gap:12px;min-height:72px;padding:6px 12px;border:2px solid var(--encre);border-radius:4px;background:#fff;font-size:17px;line-height:1.3;text-align:left}
+.asso-cartes.textes button{font-size:15px}
+.asso-cartes button>span:last-child{flex:1}
+.asso-case{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;min-height:56px;border:2px dashed var(--encre);border-radius:4px;font-size:14px;font-weight:700;text-align:center}
+.asso-case:has(img){border-color:transparent}
+.asso-case img{display:block;width:52px}
+.asso-cartes button.survol{background:#d9cbe9}
+.asso-cartes button.juste{border-width:4px}
+.asso-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.asso-actions p{flex:1 1 260px;margin:0}
+.asso-actions .second{background:#fff;color:var(--encre)}
+@media(max-width:900px){.asso-cartes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.asso-pictos{position:sticky;top:0;z-index:1;grid-template-columns:repeat(5,1fr);gap:2px;background:#fff}.asso-pictos img{max-width:52px}.asso-cartes{grid-template-columns:1fr}.dangers-table td:nth-child(3){min-width:200px}.pictos figure{flex-basis:130px}}
+@media(max-height:800px) and (min-width:901px){.asso-pictos img{max-width:66px}.asso-cartes.textes button{padding:4px 10px;font-size:14px;line-height:1.25}}
+/* Le mot « À revoir » tient sur une ligne ; titres serrés pour que l'exercice tienne à l'écran */
+.asso-case:has(img){width:78px;white-space:nowrap}
+.asso-case img{margin-bottom:2px}
+#association h3{margin:0 0 4px;font-size:21px}
+#association>p{margin-bottom:8px}
