@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 370" width="520" height="370" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e" text-anchor="middle">
+<title>Diagramme en bâtons</title>
+<path d="M60 270H500M60 240H500M60 210H500M60 180H500M60 150H500M60 120H500M60 90H500M60 60H500" stroke="#cdd2d9" stroke-width="1.5"/>
+<rect x="88" y="180" width="24" height="120" fill="#1f5fa8"/><rect x="148" y="120" width="24" height="180" fill="#1f5fa8"/><rect x="268" y="60" width="24" height="240" fill="#1f5fa8"/><rect x="328" y="150" width="24" height="150" fill="#1f5fa8"/><rect x="448" y="240" width="24" height="60" fill="#1f5fa8"/>
+<path d="M60 40V300H505" fill="none" stroke="#16202e" stroke-width="3"/>
+<text x="100" y="324" fill="#16202e" >2</text>
+<text x="160" y="324" fill="#16202e" >3</text>
+<text x="220" y="324" fill="#16202e" >4</text>
+<text x="280" y="324" fill="#16202e" >5</text>
+<text x="340" y="324" fill="#16202e" >6</text>
+<text x="400" y="324" fill="#16202e" >7</text>
+<text x="460" y="324" fill="#16202e" >8</text>
+<text x="44" y="306" fill="#16202e" >0</text>
+<text x="44" y="276" fill="#16202e" >1</text>
+<text x="44" y="246" fill="#16202e" >2</text>
+<text x="44" y="216" fill="#16202e" >3</text>
+<text x="44" y="186" fill="#16202e" >4</text>
+<text x="44" y="156" fill="#16202e" >5</text>
+<text x="44" y="126" fill="#16202e" >6</text>
+<text x="44" y="96" fill="#16202e" >7</text>
+<text x="44" y="66" fill="#16202e" >8</text>
+<text x="54" y="24" fill="#16202e" font-weight="700">Effectif</text>
+<text x="280" y="356" fill="#16202e" font-weight="700">Nombre d’appareils connectés</text>
+</svg>
