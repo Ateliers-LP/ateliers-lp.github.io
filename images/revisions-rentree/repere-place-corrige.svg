@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 474" width="480" height="474" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Repère corrigé avec les points F, G, H, I et J</title>
+<path d="M42 38V460M96 38V460M150 38V460M204 38V460M258 38V460M312 38V460M366 38V460M420 38V460M20 438H442M20 384H442M20 330H442M20 276H442M20 222H442M20 168H442M20 114H442M20 60H442" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<path d="M20 330H446M150 460V26" stroke="#16202e" stroke-width="3"/><path d="M456 330l-14 -7v14zM150 16l-7 14h14z"/>
+<path d="M42 325v10M145 438h10M96 325v10M145 384h10M204 325v10M145 276h10M258 325v10M145 222h10M312 325v10M145 168h10M366 325v10M145 114h10M420 325v10M145 60h10" stroke="#16202e" stroke-width="2"/>
+<path d="M204 330V114H150M366 330V222H150M96 330V168H150M312 330V384H150" fill="none" stroke="#c00000" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="460" y="336" font-style="italic" font-weight="700">x</text><text x="164" y="28" font-style="italic" font-weight="700">y</text>
+<g text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke"><text x="42" y="355">−2</text><text x="96" y="355">−1</text><text x="204" y="355">1</text><text x="258" y="355">2</text><text x="312" y="355">3</text><text x="366" y="355">4</text><text x="420" y="355">5</text></g>
+<g text-anchor="end" stroke="#fff" stroke-width="5" paint-order="stroke"><text x="139" y="444">−2</text><text x="139" y="390">−1</text><text x="139" y="282">1</text><text x="139" y="228">2</text><text x="139" y="174">3</text><text x="139" y="120">4</text><text x="139" y="66">5</text><text x="141" y="352">0</text></g>
+<circle cx="204" cy="114" r="7" fill="#c00000"/><circle cx="366" cy="222" r="7" fill="#c00000"/><circle cx="96" cy="168" r="7" fill="#c00000"/><circle cx="312" cy="384" r="7" fill="#c00000"/><circle cx="150" cy="222" r="7" fill="#c00000"/><g fill="#c00000" font-size="20" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke"><text x="215" y="103">F</text><text x="377" y="211">G</text><text x="107" y="157">H</text><text x="323" y="408">I</text><text x="161" y="211">J</text></g>
+</svg>
