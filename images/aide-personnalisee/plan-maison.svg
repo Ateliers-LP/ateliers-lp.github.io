@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 560" width="750" height="560" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e">
+<title>Plan de la maison</title>
+<path d="M130 28V60M480 28V60M730 28V60M42 60H130M88 260H130M88 310H130M42 460H130M130 460V540M330 460V498M530 460V498M655 460V498M730 460V540" stroke="#8a929e" stroke-width="1.5"/>
+<path d="M130 260H730M130 310H730M480 60V260M330 310V460M530 310V460M655 310V460" stroke="#16202e" stroke-width="4"/><rect x="130" y="60" width="600" height="400" fill="none" stroke="#16202e" stroke-width="7"/>
+<g text-anchor="middle">
+<path d="M130 34L480 34" stroke="#16202e" stroke-width="2"/><path d="M130 34l9 -5v10zM480 34l-9 -5v10z"/><text x="305" y="26">7 m</text>
+<path d="M480 34L730 34" stroke="#16202e" stroke-width="2"/><path d="M480 34l9 -5v10zM730 34l-9 -5v10z"/><text x="605" y="26">5 m</text>
+<path d="M94 60L94 260" stroke="#16202e" stroke-width="2"/><path d="M94 60l-5 9h10zM94 260l-5 -9h10z"/><text x="86" y="160" transform="rotate(-90 86 160)">4 m</text>
+<path d="M94 260L94 310" stroke="#16202e" stroke-width="2"/><path d="M94 260l-5 9h10zM94 310l-5 -9h10z"/><text x="86" y="285" transform="rotate(-90 86 285)">1 m</text>
+<path d="M94 310L94 460" stroke="#16202e" stroke-width="2"/><path d="M94 310l-5 9h10zM94 460l-5 -9h10z"/><text x="86" y="385" transform="rotate(-90 86 385)">3 m</text>
+<path d="M48 60L48 460" stroke="#16202e" stroke-width="2"/><path d="M48 60l-5 9h10zM48 460l-5 -9h10z"/><text x="40" y="260" transform="rotate(-90 40 260)">8 m</text>
+<path d="M130 492L330 492" stroke="#16202e" stroke-width="2"/><path d="M130 492l9 -5v10zM330 492l-9 -5v10z"/><text x="230" y="484">4 m</text>
+<path d="M330 492L530 492" stroke="#16202e" stroke-width="2"/><path d="M330 492l9 -5v10zM530 492l-9 -5v10z"/><text x="430" y="484">4 m</text>
+<path d="M530 492L655 492" stroke="#16202e" stroke-width="2"/><path d="M530 492l9 -5v10zM655 492l-9 -5v10z"/><text x="592.5" y="484">2,5 m</text>
+<path d="M655 492L730 492" stroke="#16202e" stroke-width="2"/><path d="M655 492l9 -5v10zM730 492l-9 -5v10z"/><text x="692.5" y="484">1,5 m</text>
+<path d="M130 534L730 534" stroke="#16202e" stroke-width="2"/><path d="M130 534l9 -5v10zM730 534l-9 -5v10z"/><text x="430" y="526">12 m</text>
+<g font-weight="700" font-size="21"><text x="305" y="167">Séjour</text><text x="605" y="167">Cuisine</text><text x="430" y="292">Dégagement</text><text x="230" y="392">Chambre 1</text><text x="430" y="392">Chambre 2</text><text x="592.5" y="379.5">Salle de</text><text x="592.5" y="404.5">bains</text><text x="692.5" y="392">WC</text></g>
+</g>
+</svg>
