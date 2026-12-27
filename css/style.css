@@ -49,11 +49,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Accueil */
 .accueil h1{font-size:48px;padding:10px 40px 22px}
 .classes{display:flex;flex-wrap:wrap}
-.classes button{flex:1 1 180px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:26px 20px 12px 24px;border:0;text-align:left;background-color:var(--classe);color:var(--classe-texte)}
+.classes button{flex:1 1 180px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:18px 20px 10px 24px;line-height:1.35;border:0;text-align:left;background-color:var(--classe);color:var(--classe-texte)}
 .classes button:first-child{padding-left:40px}
 .classes button[aria-pressed=true]{flex-grow:1.6}
+/* Classe choisie : une coche dans un rond, à côté de son nom */
+.classes button[aria-pressed=true] .titre::after{content:"✓";content:"✓" / "";display:inline-block;width:1.5em;margin-left:.6em;border-radius:50%;background:var(--classe-texte);color:var(--classe);font:700 .42em/1.5 "Andika",sans-serif;text-align:center;vertical-align:.32em}
 .classes .titre{display:block;font-size:52px;margin-bottom:8px}
-.classes svg{width:100%;max-height:210px}
+.classes svg{width:100%;max-height:140px}
 .bas{display:flex;flex-wrap:wrap;gap:36px 64px;padding:34px 40px 44px}
 .bas section{flex:1 1 400px}
 .bas h2{font-size:32px;margin-bottom:14px}
@@ -239,9 +241,9 @@ sub{font-size:.7em;line-height:0}
   .haut .titre{font-size:25px}
   .adresse-bouton{min-height:40px;padding:3px 14px}
   .accueil h1{padding:4px 40px 12px;font-size:38px}
-  .classes button{min-height:228px;padding-top:14px}
-  .classes .titre{margin-bottom:4px;font-size:44px}
-  .classes svg{max-height:100px}
+  .classes button{min-height:176px;gap:6px;padding-top:8px;padding-bottom:8px}
+  .classes .titre{margin-bottom:0;font-size:42px}
+  .classes svg{max-height:74px}
   .bas{padding-top:22px}
   main.seance{padding-top:14px}
   main.seance h1{font-size:36px}

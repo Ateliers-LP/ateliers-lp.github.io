@@ -17,7 +17,7 @@ function afficherDernieres(liste) {
       const date = document.createElement('time');
       date.dateTime = lien.dataset.date;
       const moisSeul = lien.dataset.date.length === 7; // 2026-09 : séance faite en classe ce mois-là
-      date.textContent = moisSeul ? 'Fait en ' + new Date(lien.dataset.date + '-01T12:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+      date.textContent = moisSeul ? 'Vu en ' + new Date(lien.dataset.date + '-01T12:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
         : 'En ligne le ' + new Date(lien.dataset.date + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ');
       texte.append(date);
     }
