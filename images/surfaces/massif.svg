@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e" text-anchor="middle">
+<title>Rectangle entre deux demi-disques</title>
+<path d="M100 50H300A50 50 0 0 1 300 150H100A50 50 0 0 1 100 50Z" fill="#dbe5f4" stroke="#16202e" stroke-width="3"/><path d="M100 50V150M300 50V150" stroke="#16202e" stroke-width="2" stroke-dasharray="7 6"/><path d="M100 150V190M300 150V190" stroke="#8a929e" stroke-width="1.5"/><path d="M108.0 182.0L292.0 182.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M100 182L113.0 187.0L113.0 177.0zM300 182L287.0 187.0L287.0 177.0z" fill="#1f5fa8"/>
+<text x="200" y="204" fill="#1f5fa8" font-weight="700">5 m</text>
+<path d="M200.0 60.0L200.0 140.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M200 52L195.0 65.0L205.0 65.0zM200 148L195.0 135.0L205.0 135.0z" fill="#1f5fa8"/>
+<text x="226" y="106" fill="#1f5fa8" font-weight="700">2 m</text>
+<text x="200" y="32" fill="#16202e" font-weight="700">Massif de fleurs</text>
+</svg>

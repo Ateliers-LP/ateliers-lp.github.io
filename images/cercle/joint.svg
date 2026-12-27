@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" width="540" height="500" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e" text-anchor="middle">
+<title>Joint plat circulaire</title>
+<circle cx="230" cy="250" r="160" fill="#dbe5f4" stroke="#16202e" stroke-width="3" />
+<circle cx="230" cy="250" r="120" fill="none" stroke="#c00000" stroke-width="3" stroke-dasharray="11 8"/>
+<circle cx="230" cy="250" r="80" fill="#fff" stroke="#16202e" stroke-width="3" />
+<circle cx="230" cy="250" r="5"/><text x="246" y="240" fill="#16202e" font-weight="700">O</text>
+<path d="M70 250V462M390 250V462M150 250V42M310 250V42" stroke="#8a929e" stroke-width="1.5"/>
+<path d="M78.0 452.0L382.0 452.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M70 452L83.0 457.0L83.0 447.0zM390 452L377.0 457.0L377.0 447.0z" fill="#1f5fa8"/>
+<text x="230" y="482" fill="#1f5fa8" font-weight="700">Diamètre extérieur : 80 mm</text>
+<path d="M158.0 52.0L302.0 52.0" stroke="#16202e" stroke-width="2.5"/><path d="M150 52L163.0 57.0L163.0 47.0zM310 52L297.0 57.0L297.0 47.0z" fill="#16202e"/>
+<text x="230" y="36" fill="#16202e" font-weight="700">Diamètre intérieur : 40 mm</text>
+<path d="M448 128L330 173" stroke="#c00000" stroke-width="2.5"/><path d="M319 177l12 -11l4 11z" fill="#c00000"/><text x="470" y="118" fill="#c00000" font-weight="700">Cercle médian</text>
+</svg>

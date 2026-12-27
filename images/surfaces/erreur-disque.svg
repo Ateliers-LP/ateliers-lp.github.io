@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e" text-anchor="middle">
+<title>Disque de rayon 2,3 m</title>
+<circle cx="110" cy="100" r="85" fill="#dbe5f4" stroke="#16202e" stroke-width="3" />
+<path d="M110 100L173.2 52.6" stroke="#c00000" stroke-width="3"/><path d="M178.0 49.0l-15.4 4.4l6.6 8.8z" fill="#c00000"/><circle cx="110" cy="100" r="5"/>
+<text x="110" y="130" fill="#c00000" font-weight="700">2,3 m</text>
+</svg>

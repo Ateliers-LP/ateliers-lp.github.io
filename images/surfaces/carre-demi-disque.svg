@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 250" width="330" height="250" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e" text-anchor="middle">
+<title>Carré prolongé par un demi-disque</title>
+<path d="M40 55H220A90 90 0 0 1 220 235H40Z" fill="#dbe5f4" stroke="#16202e" stroke-width="3"/><path d="M220 55V235" stroke="#16202e" stroke-width="2" stroke-dasharray="7 6"/><path d="M40 69h14v-14M206 55v14h14M40 221h14v14M206 235v-14h14M130 48v14M130 228v14M33 145h14M213 145h14" fill="none" stroke="#16202e" stroke-width="2"/><path d="M48.0 36.0L212.0 36.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M40 36L53.0 41.0L53.0 31.0zM220 36L207.0 41.0L207.0 31.0z" fill="#1f5fa8"/>
+<text x="130" y="26" fill="#1f5fa8" font-weight="700">6 cm</text>
+</svg>

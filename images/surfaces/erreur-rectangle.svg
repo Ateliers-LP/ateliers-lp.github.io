@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" width="300" height="170" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e" text-anchor="middle">
+<title>Rectangle de 4,5 m sur 1,8 m</title>
+<rect x="80" y="55" width="200" height="80" fill="#dbe5f4" stroke="#16202e" stroke-width="3" />
+<path d="M88.0 38.0L272.0 38.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M80 38L93.0 43.0L93.0 33.0zM280 38L267.0 43.0L267.0 33.0z" fill="#1f5fa8"/>
+<text x="180" y="28" fill="#1f5fa8" font-weight="700">4,5 m</text>
+<path d="M64.0 63.0L64.0 127.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M64 55L59.0 68.0L69.0 68.0zM64 135L59.0 122.0L69.0 122.0z" fill="#1f5fa8"/>
+<text x="32" y="101" fill="#1f5fa8" font-weight="700">1,8 m</text>
+</svg>

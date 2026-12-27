@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#16202e" text-anchor="middle">
+<title>Rectangle, carré et disque</title>
+<rect x="60" y="60" width="230" height="120" fill="#dbe5f4" stroke="#16202e" stroke-width="3" />
+<path d="M68.0 42.0L282.0 42.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M60 42L73.0 47.0L73.0 37.0zM290 42L277.0 47.0L277.0 37.0z" fill="#1f5fa8"/>
+<text x="175" y="32" fill="#1f5fa8" font-weight="700">L</text>
+<path d="M40.0 68.0L40.0 172.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M40 60L35.0 73.0L45.0 73.0zM40 180L35.0 167.0L45.0 167.0z" fill="#1f5fa8"/>
+<text x="22" y="126" fill="#1f5fa8" font-weight="700" font-style="italic">l</text>
+<rect x="370" y="60" width="120" height="120" fill="#dbe5f4" stroke="#16202e" stroke-width="3" />
+<path d="M378.0 42.0L482.0 42.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M370 42L383.0 47.0L383.0 37.0zM490 42L477.0 47.0L477.0 37.0z" fill="#1f5fa8"/>
+<text x="430" y="32" fill="#1f5fa8" font-weight="700">c</text>
+<path d="M350.0 68.0L350.0 172.0" stroke="#1f5fa8" stroke-width="2.5"/><path d="M350 60L345.0 73.0L355.0 73.0zM350 180L345.0 167.0L355.0 167.0z" fill="#1f5fa8"/>
+<text x="334" y="126" fill="#1f5fa8" font-weight="700">c</text>
+<circle cx="630" cy="120" r="70" fill="#dbe5f4" stroke="#16202e" stroke-width="3" />
+<path d="M630 120L682.1 80.9" stroke="#c00000" stroke-width="3"/><path d="M686.0 78.0l-15.4 4.4l6.6 8.8z" fill="#c00000"/><circle cx="630" cy="120" r="5"/>
+<text x="630" y="150" fill="#c00000" font-weight="700">R</text>
+<text x="175" y="225" fill="#16202e" font-weight="700">A = L × <tspan font-style="italic">l</tspan></text>
+<text x="430" y="225" fill="#16202e" font-weight="700">A = c × c</text>
+<text x="630" y="225" fill="#16202e" font-weight="700">A = π × R²</text>
+</svg>
