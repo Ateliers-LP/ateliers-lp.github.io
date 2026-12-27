@@ -1,0 +1,62 @@
+/* Tableau périodique des 2MTNE : onglet au bord de l'écran et panneau par-dessus la page (js/classification.js) */
+.cp-onglet{position:fixed;z-index:9;left:0;top:50%;transform:translateY(-50%);width:40px;padding:18px 0;border:3px solid var(--encre);border-left:0;border-radius:0 8px 8px 0;background:var(--encre);color:#fff;font-size:17px;font-weight:700;line-height:34px;writing-mode:vertical-rl}
+.cp{--calc:0px;position:fixed;z-index:8;left:44px;right:44px;top:50%;transform:translateY(-50%);max-width:1500px;max-height:100vh;margin:auto;overflow-y:auto;padding:8px 12px;border:3px solid var(--encre);border-radius:6px;background:#fff;color:var(--encre);box-shadow:0 6px 24px rgba(22,32,46,.4)}
+.cp[hidden]{display:none}
+/* Réservé aux 2MTNE : sur l'accueil, l'onglet disparaît quand une autre classe est choisie */
+body:not(.c-2mtne) .cp-onglet,body:not(.c-2mtne) .cp{display:none}
+/* Calculatrice à gauche : l'onglet passe à droite. Calculatrice ouverte : le tableau se resserre à côté d'elle. */
+.calc-a-gauche .cp-onglet{left:auto;right:0;border:3px solid var(--encre);border-right:0;border-radius:8px 0 0 8px}
+@media(min-width:601px){
+  .calc-ouverte .cp{--calc:calc((min(100vh,724px) - 20px)*.5424 + 14px);right:calc(44px + var(--calc))}
+  .calc-ouverte.calc-a-gauche .cp{right:44px;left:calc(44px + var(--calc))}
+}
+.cp-cadre{container-type:inline-size}
+.cp-haut{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.cp-haut .titre{margin:0;font-size:26px}
+.cp-haut button{min-height:42px;padding:4px 20px;border:3px solid var(--encre);border-radius:4px;background:var(--encre);color:#fff;font-size:17px;font-weight:700}
+.cp-cadre{overflow-x:auto}
+.cp-grille{--h:clamp(36px,calc((100vh - 112px)/9.8),74px);display:grid;grid-template-columns:22px repeat(18,minmax(32px,1fr));grid-template-rows:20px repeat(7,var(--h)) 8px repeat(2,var(--h));gap:2px;}
+.cp-tete{display:flex;align-items:center;justify-content:center;background:#e3e6ea;font-size:13px;font-weight:700}
+.cp-case{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;overflow:hidden;border:1.5px solid var(--encre);border-radius:2px;background:#fff;line-height:1.1}
+.cp-case.courant{background:#ffe39a}
+.cp-case:hover,.cp-case[aria-pressed=true]{background:#d9cbe9;outline:3px solid #5b2a91;z-index:1}
+.cp-case b{font-size:19px}
+.cp-case .cp-z{position:absolute;left:3px;top:2px;font-size:11px}
+.cp-case small{font-size:9.5px;white-space:nowrap}
+.cp-renvoi{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--encre);font-size:12px;text-align:center}
+.cp-serie{display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:14px;font-weight:700}
+.cp-fiche{grid-area:2/4/5/14;display:flex;align-items:center;gap:18px;padding:0 10px 4px 24px}
+.cp-fiche ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.35}
+.cp-grande{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:min(112px,100%);border:3px solid var(--encre);background:#fff;font-size:14px;line-height:1.15}
+.cp-grande b{font-size:34px;line-height:1}
+.cp-grande .cp-a{position:absolute;left:6px;top:2px}
+.cp-grande .cp-z{position:absolute;left:6px;top:42%;font-weight:700}
+@media(max-height:700px){.cp-case b{font-size:16px}.cp-fiche ul{font-size:13px;line-height:1.25}.cp-haut{margin-bottom:2px}.cp-haut button{min-height:36px}}
+.cp-case.long .cp-z{left:2px;top:1px;font-size:9.5px}
+.cp-case.long small{font-size:8.8px}
+@media(max-height:700px){.cp-case.long b{padding-left:9px;font-size:15px}}
+@media(min-width:1700px){.cp-case b{font-size:22px}.cp-case small{font-size:11px}.cp-case.long small{font-size:10px}}
+/* Place réduite (calculatrice ouverte, tablette) : numéro et symbole seulement, le nom se lit dans la grande case */
+@container (max-width:1090px){
+  .cp-case small{display:none}
+  .cp-case b,.cp-case.long b{padding:7px 0 0;font-size:16px}
+  .cp-case .cp-z{font-size:10px}
+  .cp-renvoi{font-size:10px}
+  .cp-serie{font-size:12px;padding-right:4px}
+  .cp-fiche{padding:0 4px 4px 8px;gap:10px}
+  .cp-fiche ul{font-size:12px;line-height:1.2}
+  .cp-grande{width:92px;font-size:12px}
+  .cp-grande b{font-size:28px}
+}
+@media(max-width:600px){
+  .cp-onglet,.calc-a-gauche .cp-onglet{left:12px;right:auto;top:auto;bottom:8px;transform:none;width:auto;padding:8px 14px;border:3px solid #fff;border-radius:8px;writing-mode:horizontal-tb}
+  .cp{left:4px;right:4px;top:8px;transform:none;max-height:calc(100vh - 80px);padding:6px}
+  .cp-haut .titre{font-size:19px}
+  .cp-cadre{overflow-x:auto;container-type:normal}
+  .cp-grille{min-width:680px}
+  .cp-case small{display:none}
+  .cp-case b{font-size:16px}
+  .cp-grille{--h:42px}
+  .cp-fiche ul{font-size:12px;line-height:1.2}
+}
+@media print{.cp,.cp-onglet{display:none}}

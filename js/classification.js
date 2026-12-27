@@ -1,5 +1,6 @@
-// Classification périodique des éléments, ouverte par-dessus la page.
-// Dans une séance : <button type="button" class="bouton" data-classification>Ouvrir la classification périodique</button>
+// Tableau périodique des 2MTNE : un onglet l'ouvre par-dessus la page, un autre clic le ferme, comme la calculatrice.
+// Chargé tout seul par js/calculatrice.js sur les pages des 2MTNE : ne pas l'ajouter dans les pages.
+// Pour un bouton en plus dans une séance : <button type="button" class="bouton" data-classification>Ouvrir la classification périodique</button>
 // Une ligne par élément, dans l'ordre de Z : symbole, nom, A (isotope le plus abondant, ou le plus stable), masse molaire M en g/mol.
 (function () {
   const ELEMENTS = `H Hydrogène 1 1,0|He Hélium 4 4,0|Li Lithium 7 6,9|Be Béryllium 9 9,0|B Bore 11 10,8|C Carbone 12 12,0|N Azote 14 14,0|O Oxygène 16 16,0|F Fluor 19 19,0|Ne Néon 20 20,2
@@ -24,7 +25,8 @@ Rg Roentgenium 282 282|Cn Copernicium 285 285|Nh Nihonium 286 286|Fl Flérovium 
     return [p, rang <= 2 && !(Z === 2) ? rang : 18 - reste];
   }
   const courants = (Z) => Z <= 20 || Z === 35 || Z === 36; // cases jaunes, comme sur la feuille
-  let fenetre;
+  let fenetre, onglet, origine;
+  const feuille = new URL('../css/classification.css', document.currentScript.src).href;
 
   function fiche(e) {
     const f = fenetre.querySelector('.cp-fiche');
@@ -33,9 +35,11 @@ Rg Roentgenium 282 282|Cn Copernicium 285 285|Nh Nihonium 286 286|Fl Flérovium 
     fenetre.querySelectorAll('[data-z]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.z === e.Z));
   }
   function creer() {
-    fenetre = document.createElement('dialog');
+    fenetre = document.createElement('section');
     fenetre.className = 'cp';
-    fenetre.setAttribute('aria-label', 'Classification périodique des éléments');
+    fenetre.id = 'tableau-periodique';
+    fenetre.hidden = true;
+    fenetre.setAttribute('aria-label', 'Tableau périodique des éléments');
     fenetre.innerHTML = '<div class="cp-haut"><p class="titre">Classification périodique des éléments</p><button type="button" class="cp-fermer">Fermer</button></div>' +
       '<div class="cp-cadre"><div class="cp-grille"><div class="cp-fiche"></div></div></div>';
     const g = fenetre.querySelector('.cp-grille');
@@ -54,12 +58,33 @@ Rg Roentgenium 282 282|Cn Copernicium 285 285|Nh Nihonium 286 286|Fl Flérovium 
       b.type = 'button'; b.dataset.z = e.Z;
       b.addEventListener('click', () => fiche(e));
     });
-    fenetre.querySelector('.cp-fermer').addEventListener('click', () => fenetre.close());
+    fenetre.querySelector('.cp-fermer').addEventListener('click', () => basculer(false));
     document.body.append(fenetre);
     fiche(ELEMENTS[29]); // le zinc, exemple de la séance B
   }
-  document.querySelectorAll('[data-classification]').forEach((b) => b.addEventListener('click', () => {
-    if (!fenetre) creer();
-    fenetre.showModal();
-  }));
+  function basculer(ouvrir, bouton) {
+    if (!fenetre) creer(); // construit au premier clic, puis gardé
+    if (ouvrir) origine = bouton;
+    fenetre.hidden = !ouvrir;
+    onglet.setAttribute('aria-expanded', ouvrir);
+    if (ouvrir) fenetre.querySelector('.cp-fermer').focus({ preventScroll: true });
+    else (origine || onglet).focus({ preventScroll: true });
+  }
+  function installer() {
+    onglet = document.createElement('button');
+    onglet.type = 'button';
+    onglet.className = 'cp-onglet';
+    onglet.textContent = 'Tableau périodique';
+    onglet.setAttribute('aria-expanded', 'false');
+    onglet.setAttribute('aria-controls', 'tableau-periodique');
+    onglet.addEventListener('click', () => basculer(!fenetre || fenetre.hidden, onglet));
+    document.body.append(onglet);
+    document.querySelectorAll('[data-classification]').forEach((b) => b.addEventListener('click', () => basculer(true, b)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && fenetre && !fenetre.hidden) basculer(false); });
+  }
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = feuille;
+  style.addEventListener('load', installer);
+  document.head.append(style);
 })();

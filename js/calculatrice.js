@@ -3,6 +3,7 @@
 // Pour l'avoir sur une page : <script src="../js/calculatrice.js"></script>
 {
   const adresse = new URL('../outils/calculatrice.html#seule', document.currentScript.src).href;
+  const tableau = new URL('classification.js', document.currentScript.src).href;
   const creer = (balise, classe) => Object.assign(document.createElement(balise), { className: classe });
 
   const boite = creer('div', 'calc-flottante');
@@ -28,6 +29,7 @@
   try { gauche = localStorage.getItem('calc-cote') === 'gauche'; } catch (e) {}
   const placer = () => {
     boite.classList.toggle('a-gauche', gauche);
+    document.documentElement.classList.toggle('calc-a-gauche', gauche); // pour le tableau périodique
     cote.textContent = gauche ? 'Vers la droite' : 'Vers la gauche';
   };
   placer();
@@ -37,10 +39,17 @@
     if (!volet.src) volet.src = adresse; // chargée au premier clic, puis gardée : les calculs ne sont pas perdus
     volet.hidden = cote.hidden = !ouvrir;
     bouton.setAttribute('aria-expanded', ouvrir);
+    document.documentElement.classList.toggle('calc-ouverte', ouvrir);
   });
   cote.addEventListener('click', () => {
     gauche = !gauche;
     try { localStorage.setItem('calc-cote', gauche ? 'gauche' : 'droite'); } catch (e) {}
     placer();
   });
+
+  // Les 2MTNE ont aussi le tableau périodique (sur l'accueil, il apparaît quand leur classe est choisie).
+  const page = document.body;
+  if (page.matches('.c-2mtne, .accueil') || (page.dataset.classes || '').includes('2mtne')) {
+    page.append(Object.assign(document.createElement('script'), { src: tableau }));
+  }
 }
