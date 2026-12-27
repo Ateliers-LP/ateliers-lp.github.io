@@ -1,0 +1,36 @@
+/* Chapitre 3 (2MTNE), chimie : classification périodique (js/classification.js) et schémas */
+.cp{width:min(98vw,1500px);max-width:none;max-height:98vh;padding:10px 14px;border:3px solid var(--encre);border-radius:6px;background:#fff;color:var(--encre)}
+.cp::backdrop{background:rgba(22,32,46,.6)}
+.cp-haut{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.cp-haut .titre{margin:0;font-size:26px}
+.cp-haut button{min-height:42px;padding:4px 20px;border:3px solid var(--encre);border-radius:4px;background:var(--encre);color:#fff;font-size:17px;font-weight:700}
+.cp-cadre{overflow-x:auto}
+.cp-grille{--h:clamp(38px,calc((97vh - 110px)/10.4),74px);display:grid;grid-template-columns:22px repeat(18,minmax(58px,1fr));grid-template-rows:20px repeat(7,var(--h)) 8px repeat(2,var(--h));gap:2px;min-width:1100px}
+.cp-tete{display:flex;align-items:center;justify-content:center;background:#e3e6ea;font-size:13px;font-weight:700}
+.cp-case{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;overflow:hidden;border:1.5px solid var(--encre);border-radius:2px;background:#fff;line-height:1.1}
+.cp-case.courant{background:#ffe39a}
+.cp-case:hover,.cp-case[aria-pressed=true]{background:#d9cbe9;outline:3px solid #5b2a91;z-index:1}
+.cp-case b{font-size:19px}
+.cp-case .cp-z{position:absolute;left:3px;top:2px;font-size:11px}
+.cp-case small{font-size:9.5px;white-space:nowrap}
+.cp-renvoi{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--encre);font-size:12px;text-align:center}
+.cp-serie{display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:14px;font-weight:700}
+.cp-fiche{grid-area:2/4/5/14;display:flex;align-items:center;gap:18px;padding:0 10px 4px 24px}
+.cp-fiche ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.35}
+.cp-grande{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:min(112px,100%);border:3px solid var(--encre);background:#fff;font-size:14px;line-height:1.15}
+.cp-grande b{font-size:34px;line-height:1}
+.cp-grande .cp-a{position:absolute;left:6px;top:2px}
+.cp-grande .cp-z{position:absolute;left:6px;top:42%;font-weight:700}
+@media(max-height:700px){.cp-case b{font-size:16px}.cp-fiche ul{font-size:13px;line-height:1.25}.cp-haut{margin-bottom:2px}.cp-haut button{min-height:36px}}
+@media(max-width:600px){.cp-haut .titre{font-size:19px}}
+/* Schémas */
+.schemas{display:flex;flex-wrap:wrap;gap:20px 36px;margin:0 0 16px}
+.schemas figure{flex:0 1 300px;text-align:center}
+.schemas img,.schema-large{display:block;width:100%;height:auto}
+.schemas figcaption{font-size:17px}
+.schema-large{max-width:760px;margin:0 0 16px}
+.demi{font-size:1.15em;font-weight:700}
+.cp-case.long .cp-z{left:2px;top:1px;font-size:9.5px}
+.cp-case.long small{font-size:8.8px}
+@media(max-height:700px){.cp-case.long b{padding-left:9px;font-size:15px}}
+.corps li .defile{margin-top:8px}
