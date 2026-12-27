@@ -8,7 +8,18 @@
   // La couleur passe par style : la feuille du site impose sinon l'encre à tous les textes des dessins.
   const texte = (x, y, t, taille = 14, couleur = ENCRE, plus = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${taille}" style="fill:${couleur}" ${plus}>${t}</text>`;
   const HALO = 'stroke="#fff" stroke-width="3" paint-order="stroke" font-weight="bold"';
-  const nomCourbe = (k) => `C<tspan dy="4" font-size="12">${k}</tspan>`;
+  const ITAL = 'font-family="Maths" font-style="italic"';
+  const nomCourbe = (k) => `<tspan ${ITAL} font-size="1.15em">C</tspan><tspan dy="4" ${ITAL} font-size="14">${k}</tspan>`;
+  const nomAxe = (k) => `<tspan ${ITAL} font-size="1.25em">${k}</tspan>`;
+  // Écriture mathématique : f, g, x… en italique, comme l'éditeur d'équations de Word (même règle que les séances A à C).
+  function ecrire() {
+    const noeuds = document.createTreeWalker($('main'), NodeFilter.SHOW_TEXT), textes = [];
+    while (noeuds.nextNode()) if (!noeuds.currentNode.parentNode.closest('.maths, svg, script, option')) textes.push(noeuds.currentNode);
+    for (const t of textes) {
+      const morceaux = t.data.split(t.nextSibling?.nodeName === 'SUB' ? /(?<![A-Za-zÀ-ÿ’'-])([fgxyC])(?![A-Za-zÀ-ÿ’'-])/ : /(?<![A-Za-zÀ-ÿ’'-])([fgxy])(?![A-Za-zÀ-ÿ’'-])/);
+      if (morceaux.length > 1) t.replaceWith(...morceaux.map((m, i) => (i % 2 ? Object.assign(document.createElement('i'), { className: 'maths', textContent: m }) : m)));
+    }
+  }
   const croix = (x, y, couleur) => ligne(x - 9, y, x + 9, y, couleur, 2.6) + ligne(x, y - 9, x, y + 9, couleur, 2.6);
   const position = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
 
@@ -62,7 +73,7 @@
       s += texte(X(j - 0.05), Y(-0.36), moins(j), 13);
       if (j) s += texte(X(-0.31), Y(j - 0.1), moins(j), 13);
     }
-    s += texte(X(5.3), Y(-0.25), 'x') + texte(X(0.3), Y(5.1), 'y');
+    s += texte(X(5.3), Y(-0.25), nomAxe('x')) + texte(X(0.3), Y(5.1), nomAxe('y'));
     for (const [k, trace, couleur] of [['f', r.traceF, BLEU], ['g', r.traceG, ORANGE]]) {
       const pts = r[k].slice().sort((a, b) => a[0] - b[0]);
       if (trace && pts.length > 1) {
@@ -93,16 +104,17 @@
     if (pas < 2) r.marques.forEach((m) => { m.n = ''; });
     if (pas < 1) r.marques = [];
     const etapes = [
-      ['Méthode', 'Les solutions sont les abscisses des points communs aux deux courbes sur l’intervalle étudié.'],
+      ['Méthode', 'Résoudre f(x) = g(x) graphiquement, c’est trouver les valeurs de x pour lesquelles f et g sont égales, en utilisant les graphiques, sans faire de calcul. Ce sont les abscisses des points communs aux deux courbes.'],
       ['Repérer', 'Placer un signe + à chaque intersection.'],
       ['Nommer', 'Nommer les deux points A et B.'],
       ['Projeter', 'Tracer les pointillés verticaux jusqu’à l’axe des abscisses.'],
       ['Lire', 'Entourer les abscisses lues sur cet axe.'],
-      ['Répondre', 'Les solutions de l’équation sont x₁ = −2 et x₂ = 2.'],
+      ['Répondre', 'Les solutions de l’équation f(x) = g(x) sont x<sub>1</sub> = −2 et x<sub>2</sub> = 2.'],
     ];
     $('#cours .corps').innerHTML = `<div class="grille"><div><p>Exemple sur [−4 ; 4]. Étape ${pas + 1} sur 6</p><h3>${etapes[pas][0]}</h3><p>${etapes[pas][1]}</p>
       <div class="rang"><button type="button" id="co-avant" ${pas ? '' : 'disabled'}>Précédent</button><button type="button" id="co-apres">${pas === 5 ? 'Revoir' : 'Étape suivante'}</button></div>
       <div class="rang"><button type="button" class="principal" data-vue="equations">Commencer l’entraînement</button></div></div><div class="plan">${construction(r)}</div></div>`;
+    ecrire();
     $('#co-avant').onclick = () => { pas--; lecon(); };
     $('#co-apres').onclick = () => { pas = (pas + 1) % 6; lecon(); };
   }
@@ -164,7 +176,7 @@
         s += texte(X(j) - (j ? 0 : 10), 279, moins(j)) + ligne(X(j), 257, X(j), 264, ENCRE);
         if (j) s += texte(244, Y(j) + 5, moins(j)) + ligne(257, Y(j), 263, Y(j), ENCRE);
       }
-      s += texte(502, 254, 'x') + texte(273, 24, 'y');
+      s += texte(502, 254, nomAxe('x')) + texte(273, 24, nomAxe('y'));
       if (etape >= 1) {
         let d = '';
         for (let j = -400; j <= 400; j += 2) d += `${j === -400 ? 'M' : 'L'}${X(j / 100)} ${Y(f(j / 100))} `;
@@ -191,9 +203,9 @@
     }
     function phrase(cases) {
       const t = cases.flatMap((v, i) => (v === '' ? [] : [`x<sub>${i + 1}</sub> = ${moins(Number(v))}`]));
-      if (!t.length) return 'L’équation n’a aucune solution sur l’intervalle [−4 ; 4].';
-      if (t.length === 1) return `La solution de l’équation est ${t[0]}.`;
-      return `Les solutions de l’équation sont ${t.slice(0, -1).join(', ')} et ${t.at(-1)}.`;
+      if (!t.length) return 'L’équation f(x) = g(x) n’a aucune solution sur l’intervalle [−4 ; 4].';
+      if (t.length === 1) return `La solution de l’équation f(x) = g(x) est ${t[0]}.`;
+      return `Les solutions de l’équation f(x) = g(x) sont ${t.slice(0, -1).join(', ')} et ${t.at(-1)}.`;
     }
     function repondre(e) {
       e.preventDefault();
@@ -228,9 +240,10 @@
       if (etape === 2 && attente === null) h = '<button type="button" id="eq-valider" class="principal">Valider ma recherche</button>';
       if (etape === 2 && attente !== null) h = '<form id="eq-nommer" class="rang"><label>Nom du point <input id="eq-lettre" maxlength="1" autocomplete="off" aria-label="Nom du point : une lettre"></label><button class="principal">Nommer</button></form>';
       if (etape === 3) h = `<p><b>Point à projeter : ${nommes[projetes].nom}</b></p>`;
-      if (etape === 4) h = '<form id="eq-reponse"><p>Les solutions de l’équation sont</p><div class="rang">' + [1, 2, 3].map((i) => `<label>x<sub>${i}</sub> = <input autocomplete="off" aria-label="Valeur de x ${i}"></label>`).join('') + '</div><div class="rang"><button class="principal">Valider ma réponse</button></div></form>';
+      if (etape === 4) h = '<form id="eq-reponse"><p>Les solutions de l’équation f(x) = g(x) sont</p><div class="rang">' + [1, 2, 3].map((i) => `<label>x<sub>${i}</sub> = <input autocomplete="off" aria-label="Valeur de x ${i}"></label>`).join('') + '</div><div class="rang"><button class="principal">Valider ma réponse</button></div></form>';
       if (etape === 5 && n < exercices.length - 1) h = '<button type="button" id="eq-suivant" class="principal">Exercice suivant</button>';
       $('#eq-action').innerHTML = h;
+      ecrire();
       dessiner();
       if ($('#eq-suivant')) $('#eq-suivant').onclick = () => { choix.value = ++n; recommencer(); };
       if ($('#eq-valider')) $('#eq-valider').onclick = () => {
@@ -332,7 +345,7 @@
         s += ligne(X(debut), Y(y), X(fin), Y(y), '#dde1e6');
         if (y || !centre) s += texte(X(0) - 20, Y(y) + 5, moins(y), 15);
       }
-      s += ligne(X(debut) - 8, axe, X(fin) + 14, axe, ENCRE, 2) + ligne(X(0), Y(bas) + 8, X(0), Y(haut) - 12, ENCRE, 2) + texte(X(fin) + 23, axe + 5, 'x', 15) + texte(X(0) + 10, Y(haut) - 12, 'y', 15);
+      s += ligne(X(debut) - 8, axe, X(fin) + 14, axe, ENCRE, 2) + ligne(X(0), Y(bas) + 8, X(0), Y(haut) - 12, ENCRE, 2) + texte(X(fin) + 23, axe + 5, nomAxe('x'), 15) + texte(X(0) + 10, Y(haut) - 12, nomAxe('y'), 15);
       for (const [h, couleur, k] of [[f, BLEU, 'f'], [g, ORANGE, 'g']]) {
         let d = '';
         for (let j = 0; j <= 400; j++) {
@@ -388,6 +401,7 @@
         h = `<p>${etapes[etape][2]}</p><button type="button" class="principal" id="in-valider">Valider cette étape</button>`;
       }
       $('#in-action').innerHTML = h;
+      ecrire();
       document.querySelectorAll('[data-reponse]').forEach((el, i) => { el.value = reponses[i]; el.oninput = () => { reponses[i] = el.value; }; });
       dessiner();
     }

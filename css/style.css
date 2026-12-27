@@ -145,6 +145,8 @@ td.inter{background:#3d5f99;color:#fff;font-weight:700}
 .correction text{fill:var(--cours)}
 .barre{border-top:2px solid currentColor;line-height:1;display:inline-block}
 sub{font-size:.7em;line-height:0}
+/* Écriture mathématique : f, g, x… comme dans l'éditeur d'équations de Word. */
+.maths{font-family:"Maths","Cambria Math",serif;font-style:italic;font-size:1.14em;line-height:1;margin:0 .05em 0 .1em}
 .fraction{display:inline-block;vertical-align:middle;text-align:center;line-height:1.2}
 .fraction>span{display:block}
 .fraction>span:last-child{border-top:2px solid currentColor}
