@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 400" width="690" height="400" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Activité préférée pendant la pause de midi</title>
+<path d="M340 200L340.0 40.0A160 160 0 0 1 434.0 329.4z" fill="#257de0" stroke="#fff" stroke-width="3"/>
+<text x="431.301" y="177.334" text-anchor="middle" font-weight="700" font-size="20">40 %</text>
+<text x="507.386" y="141.113" text-anchor="start">Discuter</text>
+<text x="507.386" y="162.113" text-anchor="start">avec des amis</text>
+<path d="M340 200L434.0 329.4A160 160 0 0 1 210.6 294.0z" fill="#f47230" stroke="#fff" stroke-width="3"/>
+<text x="324.982" y="301.818" text-anchor="middle" font-weight="700" font-size="20">25 %</text>
+<text x="312.468" y="369.333" text-anchor="end">Pratiquer</text>
+<text x="312.468" y="390.333" text-anchor="end">un sport</text>
+<path d="M340 200L210.6 294.0A160 160 0 0 1 210.6 106.0z" fill="#00b894" stroke="#fff" stroke-width="3"/>
+<text x="244" y="207" text-anchor="middle" font-weight="700" font-size="20">20 %</text>
+<text x="164" y="195.5" text-anchor="end">Utiliser</text>
+<text x="164" y="216.5" text-anchor="end">son téléphone</text>
+<path d="M340 200L210.6 106.0A160 160 0 0 1 290.6 47.8z" fill="#f2a600" stroke="#fff" stroke-width="3"/>
+<text x="283.573" y="129.334" text-anchor="middle" font-weight="700" font-size="20">10 %</text>
+<text x="236.55" y="63.613" text-anchor="end">Lire ou dessiner</text>
+<path d="M340 200L290.6 47.8A160 160 0 0 1 340.0 40.0z" fill="#ee7fac" stroke="#fff" stroke-width="3"/>
+<text x="320.477" y="83.7365" text-anchor="middle" font-weight="700" font-size="17">5 %</text>
+<text x="312.468" y="28.1669" text-anchor="end">Autre activité</text>
+</svg>

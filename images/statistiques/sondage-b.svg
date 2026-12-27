@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370" width="500" height="370" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Graphique B</title>
+<text x="260" y="32" text-anchor="middle" font-weight="700" font-size="22">Graphique B</text>
+<text x="22" y="200" text-anchor="middle" transform="rotate(-90 22 200)">Intentions de vote (%)</text>
+<path d="M78 330.0H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="336" text-anchor="end">25</text>
+<path d="M78 253.5H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="259.529" text-anchor="end">30</text>
+<path d="M78 177.1H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="183.059" text-anchor="end">35</text>
+<path d="M78 100.6H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="106.588" text-anchor="end">40</text>
+<path d="M116 330V131.2h76V330z" fill="#257de0"/>
+<text x="154" y="123.176" text-anchor="middle" font-weight="700">38 %</text>
+<text x="154" y="356" text-anchor="middle">A</text>
+<path d="M242 330V192.4h76V330z" fill="#257de0"/>
+<text x="280" y="184.353" text-anchor="middle" font-weight="700">34 %</text>
+<text x="280" y="356" text-anchor="middle">B</text>
+<path d="M368 330V284.1h76V330z" fill="#257de0"/>
+<text x="406" y="276.118" text-anchor="middle" font-weight="700">28 %</text>
+<text x="406" y="356" text-anchor="middle">C</text>
+<path d="M78 60V330H480" stroke="#16202e" stroke-width="2" fill="none"/>
+</svg>

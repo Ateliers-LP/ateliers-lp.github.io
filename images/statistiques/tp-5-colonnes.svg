@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 350" width="570" height="350" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Postes préférés des 20 élèves</title>
+<text x="285" y="30" text-anchor="middle" font-weight="700" font-size="20">Postes préférés des 20 élèves</text>
+<text x="22" y="190" text-anchor="middle" transform="rotate(-90 22 190)">Effectif</text>
+<path d="M70 300.0H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="306" text-anchor="end">0</text>
+<path d="M70 231.5H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="237.548" text-anchor="end">2</text>
+<path d="M70 163.1H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="169.095" text-anchor="end">4</text>
+<path d="M70 94.6H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="100.643" text-anchor="end">6</text>
+<path d="M92 300V197.3h76V300z" fill="#257de0"/>
+<text x="130" y="189.321" text-anchor="middle" font-weight="700">3</text>
+<text x="130" y="324" text-anchor="middle" font-size="16">Gardien</text>
+<path d="M212 300V128.9h76V300z" fill="#257de0"/>
+<text x="250" y="120.869" text-anchor="middle" font-weight="700">5</text>
+<text x="250" y="324" text-anchor="middle" font-size="16">Défenseur</text>
+<path d="M332 300V94.6h76V300z" fill="#257de0"/>
+<text x="370" y="86.6429" text-anchor="middle" font-weight="700">6</text>
+<text x="370" y="324" text-anchor="middle" font-size="16">Milieu</text>
+<path d="M452 300V94.6h76V300z" fill="#257de0"/>
+<text x="490" y="86.6429" text-anchor="middle" font-weight="700">6</text>
+<text x="490" y="324" text-anchor="middle" font-size="16">Attaquant</text>
+<path d="M70 60V300H560" stroke="#16202e" stroke-width="2" fill="none"/>
+</svg>

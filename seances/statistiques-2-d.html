@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance D – TD : boîtes à moustaches, statistiques – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="c-2mtne">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#2mtne"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre">2MTNE</span>
+</header>
+<main class="seance">
+<h1>Chapitre 4 : Statistiques (partie 2)</h1>
+<p><b>Séance D – TD : boîtes à moustaches</b><br>Objectif : construire, lire et comparer des boîtes à moustaches.</p>
+<nav class="seances" aria-label="Séances du chapitre"><a href="statistiques-a.html">Partie 1 : séance A</a><a href="statistiques-tp-tableur.html">TP tableur</a><a href="statistiques-2-a.html">Partie 2 : séance A</a><a href="statistiques-2-b.html">Séance B</a><a href="statistiques-2-exercice-note.html">Exercice noté</a><a href="statistiques-2-c.html">Séance C</a><a href="statistiques-2-d.html" aria-current="page">Séance D</a><a href="statistiques-2-e.html">Séance E</a></nav>
+
+<section class="bloc activite"><div class="cadre"><h2>I – Activité : construire une boîte à moustaches</h2><div class="corps">
+<section class="exercice"><h3>Un entraînement en atelier</h3>
+<p>En atelier, Sami réalise huit fois le même montage. Son professeur relève les durées pour voir si Sami met à peu près le même temps à chaque essai.</p>
+<p>Durées en minutes : 40, 32, 44, 35, 31, 40, 37, 32.</p>
+<ol>
+<li>Ranger les huit durées de la plus courte à la plus longue.</li>
+<li>Déterminer les cinq valeurs et les écrire dans le tableau.</li>
+</ol>
+<div class="defile"><table>
+<tr><th scope="col">Minimum</th><th scope="col">Premier quartile Q<sub>1</sub></th><th scope="col">Médiane</th><th scope="col">Troisième quartile Q<sub>3</sub></th><th scope="col">Maximum</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<p><b>Méthode.</b> Tracer un rectangle de Q<sub>1</sub> à Q<sub>3</sub>. Tracer un trait vertical à la médiane. Relier la boîte au minimum et au maximum par deux segments horizontaux.</p>
+<ol start="3">
+<li>Construire la boîte à moustaches sur l’axe ci-dessous.</li>
+</ol>
+<img class="axe" src="../images/statistiques/boite-montage.svg" alt="Axe des durées gradué de 30 à 46 minutes, à compléter">
+<p><b>Vérifier sur Casio Graph 35+E II</b></p>
+<ol>
+<li>Dans MENU → STAT, vider la liste List1, puis saisir les huit durées.</li>
+<li>Dans SET UP (SHIFT puis MENU), régler Q1Q3 Type sur OnData, puis faire EXIT.</li>
+<li>Choisir GRPH (F1), puis SET (F6). Régler StatGraph1 sur MedBox (touche Box).</li>
+<li>Régler XList sur List1, Frequency sur 1 et Outliers sur Off.</li>
+<li>Revenir avec EXIT, puis choisir GPH1 (F1). Appuyer sur 1VAR pour lire les valeurs.</li>
+</ol>
+<p><small>Source de la méthode : manuel Casio Graph 35+E II, chapitre 6.</small></p>
+<ol start="4">
+<li>Comparer les cinq valeurs affichées avec celles du tableau.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>31 ; 32 ; 32 ; 35 ; 37 ; 40 ; 40 ; 44</li>
+<li>Rang de Q<sub>1</sub> = 8 ÷ 4 = 2 : Q<sub>1</sub> = 32 min.<br>Médiane : (35 + 37) ÷ 2 = 36 min.<br>Rang de Q<sub>3</sub> = (3 × 8) ÷ 4 = 6 : Q<sub>3</sub> = 40 min.
+<div class="defile"><table>
+<tr><th scope="col">Minimum</th><th scope="col">Premier quartile Q<sub>1</sub></th><th scope="col">Médiane</th><th scope="col">Troisième quartile Q<sub>3</sub></th><th scope="col">Maximum</th></tr>
+<tr><td>31</td><td>32</td><td>36</td><td>40</td><td>44</td></tr>
+</table></div></li>
+<li><img class="axe" src="../images/statistiques/boite-montage-corrige.svg" alt="Boîte à moustaches : minimum 31, premier quartile 32, médiane 36, troisième quartile 40, maximum 44"></li>
+<li>La calculatrice affiche les mêmes valeurs : minX = 31, Q1 = 32, Med = 36, Q3 = 40 et maxX = 44.</li>
+</ol>
+</details></section>
+</div></div></section>
+
+<section class="bloc activite"><div class="cadre"><h2>II – Activité : lire et comparer des boîtes à moustaches</h2><div class="corps">
+<section class="exercice"><h3>Exercice 1 : deux équipes de basket</h3>
+<p>Les diagrammes indiquent les points marqués par match par deux équipes.</p>
+<img class="axe" src="../images/statistiques/boites-basket.svg" alt="Deux boîtes à moustaches, équipe A et équipe B, sur un axe gradué de 30 à 70 points par match">
+<ol>
+<li>Lire les cinq valeurs pour chacune des équipes.</li>
+<li>Calculer l’écart interquartile de chaque équipe.</li>
+<li>Indiquer l’équipe dont la boîte est la plus courte.</li>
+<li>Expliquer ce que cela indique sur ses scores entre Q<sub>1</sub> et Q<sub>3</sub>.</li>
+</ol>
+<div class="defile"><table>
+<tr><th scope="row">Équipe</th><th scope="col">Minimum</th><th scope="col">Q<sub>1</sub></th><th scope="col">Médiane</th><th scope="col">Q<sub>3</sub></th><th scope="col">Maximum</th></tr>
+<tr><th scope="row">A</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">B</th><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li><div class="defile"><table>
+<tr><th scope="row">Équipe</th><th scope="col">Minimum</th><th scope="col">Q<sub>1</sub></th><th scope="col">Médiane</th><th scope="col">Q<sub>3</sub></th><th scope="col">Maximum</th></tr>
+<tr><th scope="row">A</th><td>35</td><td>45</td><td>50</td><td>55</td><td>65</td></tr>
+<tr><th scope="row">B</th><td>30</td><td>40</td><td>55</td><td>60</td><td>70</td></tr>
+</table></div></li>
+<li>Équipe A : 55 − 45 = 10 points<br>Équipe B : 60 − 40 = 20 points</li>
+<li>L’équipe A a la boîte la plus courte.</li>
+<li>Entre Q<sub>1</sub> et Q<sub>3</sub>, les scores de l’équipe A sont plus regroupés que ceux de l’équipe B : l’équipe A est plus régulière.</li>
+</ol>
+</details></section>
+
+<section class="exercice"><h3>Exercice 2 : des parcours à vélo</h3>
+<p>Une cycliste note le temps mis pour réaliser huit fois le même parcours.</p>
+<p>Durées en minutes : 26, 22, 30, 25, 28, 20, 27, 24.</p>
+<ol>
+<li>Ranger les durées de la plus courte à la plus longue.</li>
+<li>Déterminer le minimum, Q<sub>1</sub>, la médiane, Q<sub>3</sub> et le maximum.</li>
+<li>Construire la boîte à moustaches sur l’axe.</li>
+<li>Vérifier la construction avec la Casio.</li>
+</ol>
+<img class="axe" src="../images/statistiques/boite-velo.svg" alt="Axe des durées gradué de 19 à 31 minutes, à compléter">
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>20 ; 22 ; 24 ; 25 ; 26 ; 27 ; 28 ; 30</li>
+<li>Rang de Q<sub>1</sub> = 8 ÷ 4 = 2 : Q<sub>1</sub> = 22 min.<br>Médiane : (25 + 26) ÷ 2 = 25,5 min.<br>Rang de Q<sub>3</sub> = (3 × 8) ÷ 4 = 6 : Q<sub>3</sub> = 27 min.
+<div class="defile"><table>
+<tr><th scope="col">Minimum</th><th scope="col">Premier quartile Q<sub>1</sub></th><th scope="col">Médiane</th><th scope="col">Troisième quartile Q<sub>3</sub></th><th scope="col">Maximum</th></tr>
+<tr><td>20</td><td>22</td><td>25,5</td><td>27</td><td>30</td></tr>
+</table></div></li>
+<li><img class="axe" src="../images/statistiques/boite-velo-corrige.svg" alt="Boîte à moustaches : minimum 20, premier quartile 22, médiane 25,5, troisième quartile 27, maximum 30"></li>
+<li>Avec le réglage OnData, la calculatrice affiche les mêmes valeurs.</li>
+</ol>
+</details></section>
+</div></div></section>
+</main>
+<script src="../js/calculatrice.js"></script>
+<script src="../js/adresse.js"></script>
+<script src="../js/minuteur.js"></script>
+</body>
+</html>

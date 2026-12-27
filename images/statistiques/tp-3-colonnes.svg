@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 350" width="570" height="350" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Compétitions préférées des 50 amateurs</title>
+<text x="285" y="30" text-anchor="middle" font-weight="700" font-size="20">Compétitions préférées des 50 amateurs</text>
+<text x="22" y="190" text-anchor="middle" transform="rotate(-90 22 190)">Effectif</text>
+<path d="M70 300.0H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="306" text-anchor="end">0</text>
+<path d="M70 248.7H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="254.661" text-anchor="end">5</text>
+<path d="M70 197.3H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="203.321" text-anchor="end">10</text>
+<path d="M70 146.0H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="151.982" text-anchor="end">15</text>
+<path d="M70 94.6H560" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="100.643" text-anchor="end">20</text>
+<path d="M92 300V94.6h76V300z" fill="#257de0"/>
+<text x="130" y="86.6429" text-anchor="middle" font-weight="700">20</text>
+<text x="130" y="324" text-anchor="middle" font-size="16">Coupe du</text>
+<text x="130" y="342" text-anchor="middle" font-size="16">monde</text>
+<path d="M212 300V146.0h76V300z" fill="#257de0"/>
+<text x="250" y="137.982" text-anchor="middle" font-weight="700">15</text>
+<text x="250" y="324" text-anchor="middle" font-size="16">Ligue des</text>
+<text x="250" y="342" text-anchor="middle" font-size="16">champions</text>
+<path d="M332 300V197.3h76V300z" fill="#257de0"/>
+<text x="370" y="189.321" text-anchor="middle" font-weight="700">10</text>
+<text x="370" y="324" text-anchor="middle" font-size="16">Championnat</text>
+<text x="370" y="342" text-anchor="middle" font-size="16">national</text>
+<path d="M452 300V248.7h76V300z" fill="#257de0"/>
+<text x="490" y="240.661" text-anchor="middle" font-weight="700">5</text>
+<text x="490" y="324" text-anchor="middle" font-size="16">Euro</text>
+<path d="M70 60V300H560" stroke="#16202e" stroke-width="2" fill="none"/>
+</svg>

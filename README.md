@@ -12,6 +12,7 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `seances/lumiere-couleurs.html` : atelier « Lumière et couleurs » (2MTNE), avec une page par partie dans `seances/lumiere-couleurs/` ; onglets dans `js/lumiere-couleurs.js`
 - `seances/securite.html` : chapitre 2 (2MTNE), sécurité en chimie ; association des pictogrammes dans `js/securite.js`, textes pris dans le tableau de la correction. Pictogrammes de `images/securite/` : signalisation normalisée (SGH et ISO 7010), fichiers venant de Wikimedia Commons, fauteuil roulant de Bootstrap Icons (licence MIT), hotte dessinée pour le site
 - `js/classification.js` : classification périodique ouverte par-dessus la page, avec `<button type="button" class="bouton" data-classification>` et `css/chimie.css` ; utilisée par `seances/chimie-a.html` à `-c.html`
+- `seances/statistiques-*.html` : chapitre 4 (2MTNE), pages et graphiques fabriqués par un script gardé hors du dépôt ; son TP ouvre `outils/tableur-statistiques.html`, tableur vide avec six feuilles nommées (`window.nomsFeuilles`, lu par `js/excel.js`)
 - `js/retour.js` : bandeau de retour des outils, et enregistrement automatique du travail dans les tableurs
 - `js/adresse.js` : bouton « Adresse du site », affichée en plein écran pour la projeter
 - `js/calculatrice.js` : calculatrice qui flotte par-dessus la page, à droite ou à gauche

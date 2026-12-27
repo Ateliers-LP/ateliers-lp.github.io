@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 462" width="540" height="462" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="17" fill="#16202e">
+<title>Durée du trajet domicile–lycée</title>
+<path d="M80 390.0V70M100 390.0V70M120 390.0V70M140 390.0V70M160 390.0V70M180 390.0V70M200 390.0V70M220 390.0V70M240 390.0V70M260 390.0V70M280 390.0V70M300 390.0V70M320 390.0V70M340 390.0V70M360 390.0V70M380 390.0V70M400 390.0V70M420 390.0V70M440 390.0V70M460 390.0V70M480 390.0V70M80 390H480M80 370H480M80 350H480M80 330H480M80 310H480M80 290H480M80 270H480M80 250H480M80 230H480M80 210H480M80 190H480M80 170H480M80 150H480M80 130H480M80 110H480M80 90H480M80 70H480" stroke="#cdd2d9" stroke-width="1" fill="none"/>
+<path d="M80 390.0V310h80V390.0z" fill="#f6cfcf" stroke="#c00000" stroke-width="3"/>
+<text x="120" y="302" text-anchor="middle" fill="#c00000" font-weight="700">4</text>
+<path d="M160 390.0V190h80V390.0z" fill="#f6cfcf" stroke="#c00000" stroke-width="3"/>
+<text x="200" y="182" text-anchor="middle" fill="#c00000" font-weight="700">10</text>
+<path d="M240 390.0V110h80V390.0z" fill="#f6cfcf" stroke="#c00000" stroke-width="3"/>
+<text x="280" y="102" text-anchor="middle" fill="#c00000" font-weight="700">14</text>
+<path d="M320 390.0V230h80V390.0z" fill="#f6cfcf" stroke="#c00000" stroke-width="3"/>
+<text x="360" y="222" text-anchor="middle" fill="#c00000" font-weight="700">8</text>
+<path d="M400 390.0V310h80V390.0z" fill="#f6cfcf" stroke="#c00000" stroke-width="3"/>
+<text x="440" y="302" text-anchor="middle" fill="#c00000" font-weight="700">4</text>
+<path d="M80 390.0v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="80" y="417" text-anchor="middle">0</text>
+<path d="M160 390.0v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="160" y="417" text-anchor="middle">10</text>
+<path d="M240 390.0v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="240" y="417" text-anchor="middle">20</text>
+<path d="M320 390.0v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="320" y="417" text-anchor="middle">30</text>
+<path d="M400 390.0v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="400" y="417" text-anchor="middle">40</text>
+<path d="M480 390.0v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="480" y="417" text-anchor="middle">50</text>
+<path d="M74 390h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="396" text-anchor="end">0</text>
+<path d="M74 350h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="356" text-anchor="end">2</text>
+<path d="M74 310h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="316" text-anchor="end">4</text>
+<path d="M74 270h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="276" text-anchor="end">6</text>
+<path d="M74 230h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="236" text-anchor="end">8</text>
+<path d="M74 190h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="196" text-anchor="end">10</text>
+<path d="M74 150h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="156" text-anchor="end">12</text>
+<path d="M74 110h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="116" text-anchor="end">14</text>
+<path d="M74 70h6" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="68" y="76" text-anchor="end">16</text>
+<path d="M80 390.0H500M80 390.0V56" stroke="#16202e" stroke-width="2" fill="none"/>
+<path d="M510 390.0l-13 -6v12zM80 46l-6 13h12z"/>
+<text x="280" y="446" text-anchor="middle">Durée (min)</text>
+<text x="24" y="230" text-anchor="middle" transform="rotate(-90 24 230)">Effectif (nombre d’élèves)</text>
+<text x="270" y="24" text-anchor="middle" font-weight="700" fill="#c00000" font-size="19">Durée du trajet domicile–lycée</text>
+</svg>

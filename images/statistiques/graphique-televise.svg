@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 440" width="950" height="440" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Intentions de vote, graphique télévisé reproduit</title>
+<text x="20" y="30" text-anchor="start" font-weight="700" font-size="21">Présidentielle 2027 : intentions de vote au premier tour</text>
+<path d="M25 390V376.4h50V390z" fill="#257de0"/>
+<text x="50" y="368.4" text-anchor="middle" font-weight="700" font-size="17">1 %</text>
+<text x="50" y="412" text-anchor="middle" font-size="15">Arthaud</text>
+<path d="M109 390V359.6h50V390z" fill="#257de0"/>
+<text x="134" y="351.6" text-anchor="middle" font-weight="700" font-size="17">3 %</text>
+<text x="134" y="412" text-anchor="middle" font-size="15">Roussel</text>
+<path d="M193 390V277.2h50V390z" fill="#257de0"/>
+<text x="218" y="269.2" text-anchor="middle" font-weight="700" font-size="17">12 %</text>
+<text x="218" y="412" text-anchor="middle" font-size="15">Mélenchon</text>
+<path d="M277 390V339.6h50V390z" fill="#257de0"/>
+<text x="302" y="331.6" text-anchor="middle" font-weight="700" font-size="17">5,5 %</text>
+<text x="302" y="412" text-anchor="middle" font-size="15">Tondelier</text>
+<path d="M361 390V277.2h50V390z" fill="#257de0"/>
+<text x="386" y="269.2" text-anchor="middle" font-weight="700" font-size="17">6,5 %</text>
+<text x="386" y="412" text-anchor="middle" font-size="15">Hollande</text>
+<path d="M445 390V238.8h50V390z" fill="#257de0"/>
+<text x="470" y="230.8" text-anchor="middle" font-weight="700" font-size="17">19 %</text>
+<text x="470" y="412" text-anchor="middle" font-size="15">Philippe</text>
+<path d="M529 390V339.6h50V390z" fill="#257de0"/>
+<text x="554" y="331.6" text-anchor="middle" font-weight="700" font-size="17">4 %</text>
+<text x="554" y="412" text-anchor="middle" font-size="15">de Villepin</text>
+<path d="M613 390V305.2h50V390z" fill="#257de0"/>
+<text x="638" y="297.2" text-anchor="middle" font-weight="700" font-size="17">5,5 %</text>
+<text x="638" y="412" text-anchor="middle" font-size="15">Bertrand</text>
+<path d="M697 390V365.2h50V390z" fill="#257de0"/>
+<text x="722" y="357.2" text-anchor="middle" font-weight="700" font-size="17">2,5 %</text>
+<text x="722" y="412" text-anchor="middle" font-size="15">Dupont-</text>
+<text x="722" y="429" text-anchor="middle" font-size="15">Aignan</text>
+<path d="M781 390V81.2h50V390z" fill="#257de0"/>
+<text x="806" y="73.2" text-anchor="middle" font-weight="700" font-size="17">35 %</text>
+<text x="806" y="412" text-anchor="middle" font-size="15">Bardella</text>
+<path d="M865 390V333.2h50V390z" fill="#257de0"/>
+<text x="890" y="325.2" text-anchor="middle" font-weight="700" font-size="17">6 %</text>
+<text x="890" y="412" text-anchor="middle" font-size="15">Zemmour</text>
+<path d="M12 390H938" stroke="#16202e" stroke-width="2" fill="none"/>
+</svg>

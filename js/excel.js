@@ -19,6 +19,7 @@
   const FRANCAIS = { 'STDEV.S': 'ECARTYPE', 'STDEV.P': 'ECARTYPEP', 'FORECAST.LINEAR': 'PREVISION' };
   for (const [fr, [en]] of Object.entries(FONCTIONS)) FRANCAIS[en] = fr;
   const NMAX = 6; // nombre de feuilles que le tableur accepte
+  const nomFeuille = (i) => window.nomsFeuilles?.[i] || 'Feuil' + (i + 1); // noms choisis par la page (TP), sinon Feuil1, Feuil2…
   const INVISIBLE = '\u200b'; // devant un texte à ne pas prendre pour un nombre ou une formule
 
   // ───────── Formules
@@ -302,7 +303,7 @@
     const extensions = new Set();
 
     for (const [i, s] of feuilles.entries()) {
-      const nom = 'Feuil' + (i + 1), liens = [];
+      const nom = nomFeuille(i), liens = [];
       // Cellules
       const cellules = surFeuille(s, () => {
         const lignes = [];
@@ -401,7 +402,7 @@
       + bloc('fonts', polices.l) + bloc('fills', fonds.l) + bloc('borders', bords.l) + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
       + bloc('cellXfs', cellXfs.l) + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' + bloc('dxfs', dxfs.l) + '</styleSheet>']);
     types.push(['/xl/styles.xml', 'spreadsheetml.styles']);
-    fichiers.push(['xl/workbook.xml', `${ENTETE}<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${REL}"><bookViews><workbookView activeTab="${ai}"/></bookViews><sheets>${feuilles.map((_, i) => `<sheet name="Feuil${i + 1}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`]);
+    fichiers.push(['xl/workbook.xml', `${ENTETE}<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${REL}"><bookViews><workbookView activeTab="${ai}"/></bookViews><sheets>${feuilles.map((_, i) => `<sheet name="${nomFeuille(i)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`]);
     fichiers.push(['xl/_rels/workbook.xml.rels', relations([...feuilles.map((_, i) => ['worksheet', `worksheets/sheet${i + 1}.xml`]), ['styles', 'styles.xml']])]);
     fichiers.push(['_rels/.rels', relations([['officeDocument', 'xl/workbook.xml']])]);
     const TYPE = 'application/vnd.openxmlformats-officedocument.';
@@ -764,7 +765,7 @@
       if (r?.type !== 'worksheet') { noter('Feuilles qui ne contiennent qu’un graphique', nom); continue; }
       if (SH.length >= NMAX) { noter(`Feuilles au-delà de la ${NMAX}e`, nom); continue; }
       if (n === actif) actif = SH.length;
-      const ici = 'Feuil' + (SH.length + 1);
+      const ici = nomFeuille(SH.length);
       if (nom !== ici) renommees.push(`« ${nom} » devient ${ici}`);
       SH.push(await lireFeuille(nom, r.cible, ici));
     }

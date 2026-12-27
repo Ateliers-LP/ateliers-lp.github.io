@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 370" width="500" height="370" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Graphique A</title>
+<text x="260" y="32" text-anchor="middle" font-weight="700" font-size="22">Graphique A</text>
+<text x="22" y="200" text-anchor="middle" transform="rotate(-90 22 200)">Intentions de vote (%)</text>
+<path d="M78 330.0H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="336" text-anchor="end">0</text>
+<path d="M78 299.0H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="305.048" text-anchor="end">5</text>
+<path d="M78 268.1H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="274.095" text-anchor="end">10</text>
+<path d="M78 237.1H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="243.143" text-anchor="end">15</text>
+<path d="M78 206.2H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="212.19" text-anchor="end">20</text>
+<path d="M78 175.2H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="181.238" text-anchor="end">25</text>
+<path d="M78 144.3H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="150.286" text-anchor="end">30</text>
+<path d="M78 113.3H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="119.333" text-anchor="end">35</text>
+<path d="M78 82.4H480" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="68" y="88.381" text-anchor="end">40</text>
+<path d="M116 330V94.8h76V330z" fill="#257de0"/>
+<text x="154" y="86.7619" text-anchor="middle" font-weight="700">38 %</text>
+<text x="154" y="356" text-anchor="middle">A</text>
+<path d="M242 330V119.5h76V330z" fill="#257de0"/>
+<text x="280" y="111.524" text-anchor="middle" font-weight="700">34 %</text>
+<text x="280" y="356" text-anchor="middle">B</text>
+<path d="M368 330V156.7h76V330z" fill="#257de0"/>
+<text x="406" y="148.667" text-anchor="middle" font-weight="700">28 %</text>
+<text x="406" y="356" text-anchor="middle">C</text>
+<path d="M78 60V330H480" stroke="#16202e" stroke-width="2" fill="none"/>
+</svg>

@@ -124,6 +124,9 @@ svg text{fill:var(--encre)}
 figure{flex:0 1 auto;max-width:min(100%,340px);margin:0}
 figcaption{font-size:15px}
 .defile{position:relative;overflow-x:auto;margin:0 0 18px}
+.corps li>.defile{margin-top:8px}
+.c-2mtne .corps>h3,.c-2mtne .cours h3{margin:18px 0 8px;font-size:21px}
+.c-2mtne .cours .corps h3:first-child{margin-top:0}
 table{border-collapse:collapse}
 th,td{min-width:92px;height:44px;padding:6px 16px;border:2px solid var(--encre);text-align:center}
 th{background:#eef0f3}

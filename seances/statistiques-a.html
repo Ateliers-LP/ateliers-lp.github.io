@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance A – Découvrir et organiser, statistiques – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="c-2mtne">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#2mtne"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre">2MTNE</span>
+</header>
+<main class="seance">
+<h1>Chapitre 4 : Statistiques à une variable</h1>
+<p><b>Séance A – Découvrir et organiser</b><br>Objectif : organiser des données, calculer des fréquences, lire et construire des graphiques.</p>
+<nav class="seances" aria-label="Séances du chapitre"><a href="statistiques-a.html" aria-current="page">Partie 1 : séance A</a><a href="statistiques-tp-tableur.html">TP tableur</a><a href="statistiques-2-a.html">Partie 2 : séance A</a><a href="statistiques-2-b.html">Séance B</a><a href="statistiques-2-exercice-note.html">Exercice noté</a><a href="statistiques-2-c.html">Séance C</a><a href="statistiques-2-d.html">Séance D</a><a href="statistiques-2-e.html">Séance E</a></nav>
+
+<section class="bloc activite"><div class="cadre"><h2>I – Activité 1 : deux graphiques pour un même sondage</h2><div class="corps">
+<p>Niveau intermédiaire, 15 min</p>
+<p>Un sondage fictif présente les intentions de vote pour trois candidats. Les deux graphiques représentent les mêmes résultats.</p>
+<div class="graphes">
+<img src="../images/statistiques/sondage-a.svg" width="500" height="370" alt="Graphique A : diagramme en barres, axe vertical gradué de 0 à 40. A : 38 %, B : 34 %, C : 28 %">
+<img src="../images/statistiques/sondage-b.svg" width="500" height="370" alt="Graphique B : diagramme en barres, axe vertical gradué de 25 à 40. A : 38 %, B : 34 %, C : 28 %">
+</div>
+<ol>
+<li>Relever le pourcentage de chaque candidat.</li>
+<li>Calculer l’écart, en points de pourcentage, entre A et B.</li>
+<li>Comparer les origines des axes verticaux.</li>
+<li>Expliquer pourquoi le graphique B accentue visuellement les écarts.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>A : 38 % ; B : 34 % ; C : 28 %.</li>
+<li>38 − 34 = 4<br>L’écart entre A et B est de 4 points de pourcentage.</li>
+<li>L’axe vertical du graphique A commence à 0. Celui du graphique B commence à 25.</li>
+<li>Dans le graphique B, le bas des barres est coupé : on ne voit que la partie au-dessus de 25 %. Les écarts entre les barres paraissent donc plus grands, alors que les résultats sont les mêmes.</li>
+</ol>
+</details>
+</div></div></section>
+
+<section class="bloc cours"><h2>II – Cours : lire un graphique</h2><div class="corps">
+<p><b>Propriété.</b> La présentation d’un graphique peut influencer sa lecture. Vérifier les valeurs, les unités et les graduations des axes.</p>
+</div></section>
+
+<section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<p>Graphique diffusé à la télévision par Franceinfo en novembre 2025 : intentions de vote pour l’élection présidentielle.</p>
+<img class="graphe-large" src="../images/statistiques/graphique-televise.svg" width="950" height="440" alt="Diagramme en barres. Arthaud 1 %, Roussel 3 %, Mélenchon 12 %, Tondelier 5,5 %, Hollande 6,5 %, Philippe 19 %, de Villepin 4 %, Bertrand 5,5 %, Dupont-Aignan 2,5 %, Bardella 35 %, Zemmour 6 %. Les barres de 12 % et de 6,5 % ont la même hauteur.">
+<p><small>Graphique redessiné avec les hauteurs de barres vues à l’écran. Source affichée : sondage Elabe pour La Tribune et BFMTV, échantillon de 1 501 personnes.</small></p>
+<p>Comparer les hauteurs des barres avec les pourcentages écrits au-dessus.</p>
+<details class="correction"><summary>Correction</summary>
+<p>Certaines hauteurs ne correspondent pas aux pourcentages :</p>
+<ul>
+<li>les barres de 12 % et de 6,5 % ont la même hauteur ;</li>
+<li>les deux barres de 5,5 % n’ont pas la même hauteur ;</li>
+<li>les barres de 5,5 % et de 4 % (Tondelier et de Villepin) ont la même hauteur.</li>
+</ul>
+<p>Il n’y a pas d’axe gradué : il faut lire les valeurs, pas seulement regarder les barres.</p>
+</details>
+</div></section>
+
+<section class="bloc activite"><div class="cadre"><h2>III – Activité 2 : les déplacements vers le lycée</h2><div class="corps">
+<p>Niveau novice, 20 min</p>
+<div class="avec-image"><div>
+<p>On interroge 25 élèves sur leur moyen de transport principal pour venir au lycée. Chaque élève donne une seule réponse.</p>
+<p>Bus ; marche ; voiture ; tramway ; bus ; vélo ; bus ; marche ; tramway ; voiture ; bus ; vélo ; marche ; bus ; tramway ; voiture ; bus ; marche ; vélo ; bus ; tramway ; voiture ; bus ; marche ; bus.</p>
+<ol>
+<li>Indiquer le nombre d’élèves interrogés.</li>
+<li>Indiquer ce qui est étudié auprès de chaque élève.</li>
+<li>Compter les réponses et compléter la ligne des effectifs.</li>
+<li>Vérifier que la somme des effectifs est égale à 25.</li>
+</ol>
+</div><img class="moyenne" src="../images/statistiques/transports.webp" width="442" height="226" alt="Devant un lycée : une personne à pied, un tramway, un vélo, une voiture et un bus"></div>
+<div class="defile"><table>
+<tr><th scope="col">Transport</th><th scope="col">Marche</th><th scope="col">Vélo</th><th scope="col">Bus</th><th scope="col">Tramway</th><th scope="col">Voiture</th><th scope="col">Total</th></tr>
+<tr><th scope="row">Effectif</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Fréquence</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Fréquence en %</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>25 élèves sont interrogés.</li>
+<li>On étudie le moyen de transport principal pour venir au lycée.</li>
+<li>Marche : 5 ; vélo : 3 ; bus : 9 ; tramway : 4 ; voiture : 4.</li>
+<li>5 + 3 + 9 + 4 + 4 = 25<br>La somme des effectifs est bien égale à 25.</li>
+</ol>
+</details>
+</div></div></section>
+
+<section class="bloc cours"><h2>IV – Cours : vocabulaire</h2><div class="corps">
+<p><b>Définitions.</b></p>
+<ul>
+<li>La <b>population</b> est l’ensemble des personnes ou des objets étudiés. Ici, ce sont les 25 élèves interrogés.</li>
+<li>Le <b>caractère</b> est ce que l’on étudie. Ici, c’est le moyen de transport principal.</li>
+<li>Les <b>modalités</b> sont les différentes réponses possibles. Ici : marche, vélo, bus, tramway et voiture.</li>
+<li>L’<b>effectif</b> d’une modalité est le nombre de réponses correspondantes. L’<b>effectif total</b> est le nombre total de réponses.</li>
+</ul>
+</div></section>
+
+<section class="bloc activite"><div class="cadre"><h2>V – Suite de l’activité 2 : les déplacements vers le lycée</h2><div class="corps">
+<p>Niveau novice, 10 min</p>
+<ol start="5">
+<li>Diviser le nombre d’élèves venant en bus par le nombre total d’élèves.</li>
+<li>Exprimer en pourcentage la fréquence des élèves venant en bus.</li>
+<li>Compléter les deux lignes des fréquences dans le tableau de l’activité 2.</li>
+<li>Vérifier les totaux des fréquences et des pourcentages.</li>
+<li>Rédiger une phrase pour interpréter le pourcentage associé au vélo.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol start="5">
+<li>9 ÷ 25 = 0,36</li>
+<li>0,36 × 100 = 36<br>La fréquence des élèves venant en bus est de 36 %.</li>
+<li><div class="defile"><table>
+<tr><th scope="col">Transport</th><th scope="col">Marche</th><th scope="col">Vélo</th><th scope="col">Bus</th><th scope="col">Tramway</th><th scope="col">Voiture</th><th scope="col">Total</th></tr>
+<tr><th scope="row">Effectif</th><td>5</td><td>3</td><td>9</td><td>4</td><td>4</td><td>25</td></tr>
+<tr><th scope="row">Fréquence</th><td>0,20</td><td>0,12</td><td>0,36</td><td>0,16</td><td>0,16</td><td>1,00</td></tr>
+<tr><th scope="row">Fréquence en %</th><td>20 %</td><td>12 %</td><td>36 %</td><td>16 %</td><td>16 %</td><td>100 %</td></tr>
+</table></div></li>
+<li>0,20 + 0,12 + 0,36 + 0,16 + 0,16 = 1,00<br>20 + 12 + 36 + 16 + 16 = 100<br>La somme des fréquences est égale à 1, soit 100 %.</li>
+<li>12 % des élèves interrogés viennent au lycée à vélo.</li>
+</ol>
+</details>
+</div></div></section>
+
+<section class="bloc cours"><h2>VI – Cours : fréquence et échantillon</h2><div class="corps">
+<p><b>Définition.</b> La <b>fréquence</b> indique la part d’une réponse dans l’ensemble des réponses.</p>
+<p><b>Formule.</b> Fréquence = effectif de la modalité ÷ effectif total</p>
+<p><b>Formule.</b> Fréquence en pourcentage = fréquence × 100</p>
+<p><b>Propriété.</b> La somme des fréquences est égale à 1, soit 100 % (à l’arrondi près).</p>
+<p><b>Définition.</b> Un <b>échantillon</b> est une partie de la population étudiée. Un sondage interroge un échantillon pour recueillir des informations sur cette population.</p>
+<p>Pour apprécier un sondage, connaître notamment sa date, le nombre de personnes interrogées et la question posée. Les résultats comportent une incertitude et peuvent évoluer.</p>
+</div></section>
+
+<section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<p>Sur 20 élèves, 5 viennent à pied.<br>5 ÷ 20 = 0,25<br>La fréquence est de 0,25, soit 25 %. Un quart des élèves viennent à pied.</p>
+</div></section>
+
+<section class="bloc activite"><div class="cadre"><h2>VII – Exercices : caractères et fréquences</h2><div class="corps">
+
+<section class="exercice"><h3>Exercice 1 : identifier le vocabulaire statistique</h3>
+<p>Niveau novice, 8 min</p>
+<p><b>A.</b> On relève la marque du téléphone de chacun des 30 élèves d’une classe.<br>
+<b>B.</b> On compte les prises électriques dans chacune des 20 salles d’un bâtiment.<br>
+<b>C.</b> On mesure la longueur de chacun des 40 câbles produits dans un atelier.</p>
+<p>Pour chaque situation :</p>
+<ol>
+<li>Identifier la population étudiée.</li>
+<li>Indiquer l’effectif total.</li>
+<li>Indiquer le caractère étudié.</li>
+<li>Préciser si le caractère est qualitatif, quantitatif discret ou quantitatif continu.</li>
+</ol>
+<p><b>Rappel :</b> un caractère qualitatif indique une catégorie. Un caractère quantitatif indique une quantité ; il est discret pour des valeurs isolées, continu pour des mesures pouvant prendre toute valeur dans un intervalle.</p>
+<details class="correction"><summary>Correction</summary>
+<div class="defile"><table>
+<tr><th scope="col">Situation</th><th scope="col">1. Population</th><th scope="col">2. Effectif total</th><th scope="col">3. Caractère</th><th scope="col">4. Nature</th></tr>
+<tr><th scope="row">A</th><td>Les élèves de la classe</td><td>30</td><td>La marque du téléphone</td><td>Qualitatif</td></tr>
+<tr><th scope="row">B</th><td>Les salles du bâtiment</td><td>20</td><td>Le nombre de prises électriques</td><td>Quantitatif discret</td></tr>
+<tr><th scope="row">C</th><td>Les câbles produits dans l’atelier</td><td>40</td><td>La longueur du câble</td><td>Quantitatif continu</td></tr>
+</table></div>
+</details>
+</section>
+
+<section class="exercice"><h3>Exercice 2 : contrôler des pièces dans un atelier</h3>
+<p>Niveau intermédiaire, 15 min</p>
+<p>Un technicien relève le nombre de défauts présents sur chacune de 25 pièces :</p>
+<p>0 ; 1 ; 0 ; 2 ; 1 ; 0 ; 3 ; 1 ; 0 ; 2 ; 0 ; 1 ; 2 ; 0 ; 1 ; 0 ; 2 ; 1 ; 0 ; 1 ; 0 ; 2 ; 1 ; 0 ; 3.</p>
+<ol>
+<li>Indiquer le caractère étudié.</li>
+<li>Préciser la nature du caractère.</li>
+<li>Compléter le tableau.</li>
+<li>Vérifier les trois totaux.</li>
+<li>Indiquer le pourcentage de pièces sans défaut.</li>
+<li>Déterminer le pourcentage de pièces présentant au moins deux défauts.</li>
+</ol>
+<div class="defile"><table>
+<tr><th scope="col">Nombre de défauts</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">Total</th></tr>
+<tr><th scope="row">Effectif</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Fréquence</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Fréquence en %</th><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>Le caractère étudié est le nombre de défauts d’une pièce.</li>
+<li>C’est un caractère quantitatif discret : 0, 1, 2 et 3 sont des valeurs isolées.</li>
+<li><div class="defile"><table>
+<tr><th scope="col">Nombre de défauts</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">Total</th></tr>
+<tr><th scope="row">Effectif</th><td>10</td><td>8</td><td>5</td><td>2</td><td>25</td></tr>
+<tr><th scope="row">Fréquence</th><td>0,40</td><td>0,32</td><td>0,20</td><td>0,08</td><td>1,00</td></tr>
+<tr><th scope="row">Fréquence en %</th><td>40 %</td><td>32 %</td><td>20 %</td><td>8 %</td><td>100 %</td></tr>
+</table></div></li>
+<li>10 + 8 + 5 + 2 = 25<br>0,40 + 0,32 + 0,20 + 0,08 = 1,00<br>40 + 32 + 20 + 8 = 100<br>Les totaux sont corrects.</li>
+<li>40 % des pièces sont sans défaut.</li>
+<li>« Au moins deux défauts » veut dire 2 ou 3 défauts.<br>20 + 8 = 28<br>28 % des pièces présentent au moins deux défauts.</li>
+</ol>
+</details>
+</section>
+
+<section class="exercice"><h3>Exercice 3 : retrouver des données manquantes</h3>
+<p>Niveau intermédiaire, 10 min</p>
+<p>On interroge 50 utilisateurs d’une salle informatique sur leur activité principale. Chaque personne choisit une seule réponse.</p>
+<ol>
+<li>Compléter le tableau.</li>
+<li>Vérifier les totaux.</li>
+<li>Interpréter le pourcentage associé à la recherche d’informations.</li>
+</ol>
+<div class="defile"><table>
+<tr><th scope="col">Activité</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">Travail scolaire</th><td>20</td><td></td><td></td></tr>
+<tr><th scope="row">Recherche d’informations</th><td></td><td>0,30</td><td></td></tr>
+<tr><th scope="row">Vidéo</th><td></td><td></td><td>20 %</td></tr>
+<tr><th scope="row">Jeu</th><td>5</td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td>50</td><td></td><td></td></tr>
+</table></div>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>Travail scolaire : 20 ÷ 50 = 0,40, soit 40 %.<br>Recherche d’informations : 0,30 × 50 = 15 personnes, soit 30 %.<br>Vidéo : 20 ÷ 100 = 0,20 et 0,20 × 50 = 10 personnes.<br>Jeu : 5 ÷ 50 = 0,10, soit 10 %.
+<div class="defile"><table>
+<tr><th scope="col">Activité</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">Travail scolaire</th><td>20</td><td>0,40</td><td>40 %</td></tr>
+<tr><th scope="row">Recherche d’informations</th><td>15</td><td>0,30</td><td>30 %</td></tr>
+<tr><th scope="row">Vidéo</th><td>10</td><td>0,20</td><td>20 %</td></tr>
+<tr><th scope="row">Jeu</th><td>5</td><td>0,10</td><td>10 %</td></tr>
+<tr><th scope="row">Total</th><td>50</td><td>1,00</td><td>100 %</td></tr>
+</table></div></li>
+<li>20 + 15 + 10 + 5 = 50<br>0,40 + 0,30 + 0,20 + 0,10 = 1,00<br>40 + 30 + 20 + 10 = 100<br>Les totaux sont corrects.</li>
+<li>30 % des utilisateurs interrogés recherchent principalement des informations.</li>
+</ol>
+</details>
+</section>
+
+<section class="exercice"><h3>Exercice 4 : passer d’un diagramme circulaire à un tableau</h3>
+<p>Niveau intermédiaire, 15 min</p>
+<p>Une enquête auprès de 120 élèves porte sur leur activité préférée pendant la pause de midi. Chaque élève choisit une seule réponse.</p>
+<img class="graphe-large" style="max-width:620px" src="../images/statistiques/pause-midi.svg" width="690" height="400" alt="Diagramme circulaire : discuter avec des amis 40 %, pratiquer un sport 25 %, utiliser son téléphone 20 %, lire ou dessiner 10 %, autre activité 5 %">
+<ol>
+<li>Identifier la population et son effectif total.</li>
+<li>Indiquer le caractère étudié.</li>
+<li>Préciser la nature du caractère.</li>
+<li>Compléter le tableau à partir du graphique. Retrouver les effectifs en utilisant les fréquences.</li>
+<li>Vérifier les totaux.</li>
+<li>Calculer combien d’élèves supplémentaires préfèrent discuter plutôt que pratiquer un sport.</li>
+<li>Vérifier l’affirmation : « La moitié des élèves préfère discuter, ou lire ou dessiner. »</li>
+<li>Justifier la réponse à la question précédente.</li>
+</ol>
+<div class="defile"><table>
+<tr><th scope="col">Activité</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">Discuter avec des amis</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Pratiquer un sport</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Utiliser son téléphone</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Lire ou dessiner</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Autre activité</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td></td><td></td><td></td></tr>
+</table></div>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>La population est l’ensemble des élèves interrogés. L’effectif total est de 120 élèves.</li>
+<li>Le caractère étudié est l’activité préférée pendant la pause de midi.</li>
+<li>C’est un caractère qualitatif : les réponses sont des catégories.</li>
+<li>Effectif = fréquence × effectif total. Pour « Discuter avec des amis » : 0,40 × 120 = 48.
+<div class="defile"><table>
+<tr><th scope="col">Activité</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">Discuter avec des amis</th><td>48</td><td>0,40</td><td>40 %</td></tr>
+<tr><th scope="row">Pratiquer un sport</th><td>30</td><td>0,25</td><td>25 %</td></tr>
+<tr><th scope="row">Utiliser son téléphone</th><td>24</td><td>0,20</td><td>20 %</td></tr>
+<tr><th scope="row">Lire ou dessiner</th><td>12</td><td>0,10</td><td>10 %</td></tr>
+<tr><th scope="row">Autre activité</th><td>6</td><td>0,05</td><td>5 %</td></tr>
+<tr><th scope="row">Total</th><td>120</td><td>1,00</td><td>100 %</td></tr>
+</table></div></li>
+<li>48 + 30 + 24 + 12 + 6 = 120<br>0,40 + 0,25 + 0,20 + 0,10 + 0,05 = 1,00<br>40 + 25 + 20 + 10 + 5 = 100<br>Les totaux sont corrects.</li>
+<li>48 − 30 = 18<br>18 élèves de plus préfèrent discuter plutôt que pratiquer un sport.</li>
+<li>L’affirmation est vraie.</li>
+<li>40 + 10 = 50<br>50 % des élèves préfèrent discuter, ou lire ou dessiner : c’est bien la moitié (48 + 12 = 60 élèves sur 120).</li>
+</ol>
+</details>
+</section>
+
+<section class="exercice"><h3>Exercice 5 : étudier des temps de trajet regroupés en classes</h3>
+<p>Niveau intermédiaire, 20 min</p>
+<p>On mesure la durée du trajet domicile–lycée de 40 élèves. Les données sont regroupées en classes de même amplitude.</p>
+<p>La classe [10 ; 20[ contient les durées supérieures ou égales à 10 minutes et strictement inférieures à 20 minutes. Son amplitude est 20 − 10 = 10 minutes.</p>
+<div class="defile"><table>
+<tr><th scope="col">Durée du trajet (min)</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">[0 ; 10[</th><td>4</td><td></td><td></td></tr>
+<tr><th scope="row">[10 ; 20[</th><td>10</td><td></td><td></td></tr>
+<tr><th scope="row">[20 ; 30[</th><td>14</td><td></td><td></td></tr>
+<tr><th scope="row">[30 ; 40[</th><td>8</td><td></td><td></td></tr>
+<tr><th scope="row">[40 ; 50[</th><td>4</td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td>40</td><td></td><td></td></tr>
+</table></div>
+<ol>
+<li>Indiquer le caractère étudié.</li>
+<li>Préciser la nature du caractère.</li>
+<li>Indiquer la classe contenant une durée de 17 minutes, puis celle contenant 20 minutes.</li>
+<li>Expliquer quelles durées sont regroupées dans [30 ; 40[.</li>
+<li>Calculer l’amplitude des classes.</li>
+<li>Compléter les fréquences et les fréquences en pourcentage dans le tableau.</li>
+<li>Vérifier les totaux.</li>
+<li>Indiquer la classe ayant l’effectif le plus élevé.</li>
+<li>Déterminer le pourcentage d’élèves dont le trajet dure moins de 20 minutes.</li>
+<li>Déterminer le pourcentage d’élèves dont le trajet dure au moins 30 minutes.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>Le caractère étudié est la durée du trajet domicile–lycée.</li>
+<li>C’est un caractère quantitatif continu : une durée peut prendre toute valeur dans un intervalle.</li>
+<li>17 minutes est dans la classe [10 ; 20[.<br>20 minutes est dans la classe [20 ; 30[, car 20 n’est pas compris dans [10 ; 20[.</li>
+<li>La classe [30 ; 40[ regroupe les durées supérieures ou égales à 30 minutes et strictement inférieures à 40 minutes.</li>
+<li>40 − 30 = 10<br>L’amplitude des classes est de 10 minutes.</li>
+<li>Pour la classe [0 ; 10[ : 4 ÷ 40 = 0,10, soit 10 %.
+<div class="defile"><table>
+<tr><th scope="col">Durée du trajet (min)</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">[0 ; 10[</th><td>4</td><td>0,10</td><td>10 %</td></tr>
+<tr><th scope="row">[10 ; 20[</th><td>10</td><td>0,25</td><td>25 %</td></tr>
+<tr><th scope="row">[20 ; 30[</th><td>14</td><td>0,35</td><td>35 %</td></tr>
+<tr><th scope="row">[30 ; 40[</th><td>8</td><td>0,20</td><td>20 %</td></tr>
+<tr><th scope="row">[40 ; 50[</th><td>4</td><td>0,10</td><td>10 %</td></tr>
+<tr><th scope="row">Total</th><td>40</td><td>1,00</td><td>100 %</td></tr>
+</table></div></li>
+<li>4 + 10 + 14 + 8 + 4 = 40<br>0,10 + 0,25 + 0,35 + 0,20 + 0,10 = 1,00<br>10 + 25 + 35 + 20 + 10 = 100<br>Les totaux sont corrects.</li>
+<li>La classe [20 ; 30[ a l’effectif le plus élevé : 14 élèves.</li>
+<li>10 + 25 = 35<br>Le trajet dure moins de 20 minutes pour 35 % des élèves.</li>
+<li>20 + 10 = 30<br>Le trajet dure au moins 30 minutes pour 30 % des élèves.</li>
+</ol>
+</details>
+</section>
+
+<section class="exercice"><h3>Exercice 6 : construire deux représentations</h3>
+<p>Niveau intermédiaire, 25 min</p>
+<p><b>A.</b> Reprendre le tableau de l’exercice 2 sur le nombre de défauts des pièces.</p>
+<ol>
+<li>Construire un diagramme en bâtons des effectifs. Placer le nombre de défauts sur l’axe horizontal et les effectifs sur l’axe vertical. Nommer les axes et donner un titre.<br>Prendre 2 cm par défaut sur l’axe horizontal et 0,5 cm par pièce sur l’axe vertical.</li>
+</ol>
+<p><b>B.</b> Reprendre le tableau de l’exercice 5 sur les durées de trajet.</p>
+<ol start="2">
+<li>Construire un histogramme des effectifs, avec des rectangles accolés. Placer les durées sur l’axe horizontal et les effectifs sur l’axe vertical. Nommer les axes et donner un titre.<br>Prendre 2 cm pour 10 minutes sur l’axe horizontal et 1 cm pour 2 élèves sur l’axe vertical.<br>Les classes ont la même amplitude : la hauteur de chaque rectangle peut représenter l’effectif de la classe.</li>
+<li>Expliquer pourquoi les rectangles sont accolés dans l’histogramme.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<div class="graphes">
+<div><p>1. Diagramme en bâtons</p><img src="../images/statistiques/defauts-batons-corrige.svg" alt="Diagramme en bâtons : 10 pièces sans défaut, 8 avec 1 défaut, 5 avec 2 défauts, 2 avec 3 défauts"></div>
+<div><p>2. Histogramme</p><img src="../images/statistiques/trajets-histogramme-corrige.svg" alt="Histogramme : 4 élèves de 0 à 10 min, 10 de 10 à 20, 14 de 20 à 30, 8 de 30 à 40, 4 de 40 à 50"></div>
+</div>
+<p>3. La durée est un caractère continu et les classes se suivent sans trou : la fin d’une classe est le début de la suivante. Les rectangles sont donc accolés.</p>
+</details>
+</section>
+
+<section class="exercice"><h3>Exercice 7 : réaliser une étude en autonomie</h3>
+<p>Niveau expert, 20 min</p>
+<p>Dans un centre de formation, on relève la durée d’utilisation quotidienne de 20 postes informatiques. Toutes les durées sont strictement inférieures à 8 heures.</p>
+<div class="defile"><table>
+<tr><th scope="col">Durée d’utilisation (h)</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">[0 ; 2[</th><td>3</td><td></td><td></td></tr>
+<tr><th scope="row">[2 ; 4[</th><td>7</td><td></td><td></td></tr>
+<tr><th scope="row">[4 ; 6[</th><td>6</td><td></td><td></td></tr>
+<tr><th scope="row">[6 ; 8[</th><td>4</td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td></td><td></td><td></td></tr>
+</table></div>
+<ol>
+<li>Identifier la population et le caractère étudié.</li>
+<li>Préciser la nature du caractère.</li>
+<li>Calculer l’amplitude des classes.</li>
+<li>Compléter le tableau.</li>
+<li>Vérifier les totaux.</li>
+<li>Déterminer le pourcentage de postes utilisés au moins 4 heures.</li>
+<li>Vérifier l’affirmation : « Plus de la moitié des postes sont utilisés moins de 4 heures. »</li>
+<li>Justifier la réponse à la question précédente.</li>
+<li>Choisir les échelles d’un histogramme des effectifs.</li>
+<li>Construire cet histogramme. Donner un titre et nommer les axes.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>La population est l’ensemble des 20 postes informatiques. Le caractère étudié est la durée d’utilisation quotidienne.</li>
+<li>C’est un caractère quantitatif continu.</li>
+<li>2 − 0 = 2<br>L’amplitude des classes est de 2 heures.</li>
+<li>Pour la classe [0 ; 2[ : 3 ÷ 20 = 0,15, soit 15 %.
+<div class="defile"><table>
+<tr><th scope="col">Durée d’utilisation (h)</th><th scope="col">Effectif</th><th scope="col">Fréquence</th><th scope="col">Fréquence en %</th></tr>
+<tr><th scope="row">[0 ; 2[</th><td>3</td><td>0,15</td><td>15 %</td></tr>
+<tr><th scope="row">[2 ; 4[</th><td>7</td><td>0,35</td><td>35 %</td></tr>
+<tr><th scope="row">[4 ; 6[</th><td>6</td><td>0,30</td><td>30 %</td></tr>
+<tr><th scope="row">[6 ; 8[</th><td>4</td><td>0,20</td><td>20 %</td></tr>
+<tr><th scope="row">Total</th><td>20</td><td>1,00</td><td>100 %</td></tr>
+</table></div></li>
+<li>3 + 7 + 6 + 4 = 20<br>0,15 + 0,35 + 0,30 + 0,20 = 1,00<br>15 + 35 + 30 + 20 = 100<br>Les totaux sont corrects.</li>
+<li>30 + 20 = 50<br>50 % des postes sont utilisés au moins 4 heures.</li>
+<li>L’affirmation est fausse.</li>
+<li>15 + 35 = 50<br>50 % des postes sont utilisés moins de 4 heures : c’est exactement la moitié, pas plus de la moitié.</li>
+<li>Par exemple : 2 cm pour 2 heures sur l’axe horizontal et 1 cm par poste sur l’axe vertical.</li>
+<li><img class="graphe-large" style="max-width:420px" src="../images/statistiques/postes-histogramme-corrige.svg" alt="Histogramme : 3 postes de 0 à 2 h, 7 de 2 à 4 h, 6 de 4 à 6 h, 4 de 6 à 8 h"></li>
+</ol>
+</details>
+</section>
+
+</div></div></section>
+</main>
+<script src="../js/calculatrice.js"></script>
+<script src="../js/adresse.js"></script>
+<script src="../js/minuteur.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 350" width="690" height="350" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Sports préférés de 80 élèves</title>
+<text x="345" y="30" text-anchor="middle" font-weight="700" font-size="20">Sports préférés de 80 élèves</text>
+<text x="22" y="190" text-anchor="middle" transform="rotate(-90 22 190)">Effectif</text>
+<path d="M70 300.0H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="306" text-anchor="end">0</text>
+<path d="M70 226.7H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="232.658" text-anchor="end">10</text>
+<path d="M70 153.3H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="159.316" text-anchor="end">20</text>
+<path d="M70 80.0H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="85.9745" text-anchor="end">30</text>
+<path d="M92 300V94.6h76V300z" fill="#257de0"/>
+<text x="130" y="86.6429" text-anchor="middle" font-weight="700">28</text>
+<text x="130" y="324" text-anchor="middle" font-size="16">Football</text>
+<path d="M212 300V153.3h76V300z" fill="#257de0"/>
+<text x="250" y="145.316" text-anchor="middle" font-weight="700">20</text>
+<text x="250" y="324" text-anchor="middle" font-size="16">Basket</text>
+<path d="M332 300V182.7h76V300z" fill="#257de0"/>
+<text x="370" y="174.653" text-anchor="middle" font-weight="700">16</text>
+<text x="370" y="324" text-anchor="middle" font-size="16">Musculation</text>
+<path d="M452 300V212.0h76V300z" fill="#257de0"/>
+<text x="490" y="203.99" text-anchor="middle" font-weight="700">12</text>
+<text x="490" y="324" text-anchor="middle" font-size="16">Natation</text>
+<path d="M572 300V270.7h76V300z" fill="#257de0"/>
+<text x="610" y="262.663" text-anchor="middle" font-weight="700">4</text>
+<text x="610" y="324" text-anchor="middle" font-size="16">Autres</text>
+<text x="610" y="342" text-anchor="middle" font-size="16">sports</text>
+<path d="M70 60V300H680" stroke="#16202e" stroke-width="2" fill="none"/>
+</svg>

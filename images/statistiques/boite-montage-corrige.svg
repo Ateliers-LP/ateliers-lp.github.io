@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 150" width="860" height="150" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Boîte à moustaches</title>
+<path d="M60.0 92V14M106.9 92V14M153.8 92V14M200.6 92V14M247.5 92V14M294.4 92V14M341.2 92V14M388.1 92V14M435.0 92V14M481.9 92V14M528.8 92V14M575.6 92V14M622.5 92V14M669.4 92V14M716.2 92V14M763.1 92V14M810.0 92V14" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<path d="M106.9 50H153.8M528.8 50H716.2M106.9 39v22M716.2 39v22" stroke="#c00000" stroke-width="3" fill="none"/>
+<rect x="153.8" y="30" width="375.0" height="40" fill="#f6cfcf" stroke="#c00000" stroke-width="3"/>
+<path d="M341.2 30v40" stroke="#c00000" stroke-width="4" fill="none"/>
+<path d="M54 92H838" stroke="#16202e" stroke-width="2" fill="none"/>
+<path d="M850 92l-14 -6v12z"/>
+<path d="M60.0 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="60" y="119" text-anchor="middle">30</text>
+<path d="M153.8 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="153.75" y="119" text-anchor="middle">32</text>
+<path d="M247.5 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="247.5" y="119" text-anchor="middle">34</text>
+<path d="M341.2 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="341.25" y="119" text-anchor="middle">36</text>
+<path d="M435.0 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="435" y="119" text-anchor="middle">38</text>
+<path d="M528.8 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="528.75" y="119" text-anchor="middle">40</text>
+<path d="M622.5 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="622.5" y="119" text-anchor="middle">42</text>
+<path d="M716.2 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="716.25" y="119" text-anchor="middle">44</text>
+<path d="M810.0 92v7" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="810" y="119" text-anchor="middle">46</text>
+<text x="848" y="144" text-anchor="end">Durée (min)</text>
+</svg>

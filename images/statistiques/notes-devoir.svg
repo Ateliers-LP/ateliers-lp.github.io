@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Diagramme en bâtons des notes</title>
+<text x="24" y="24" text-anchor="start">Effectif</text>
+<path d="M50 250H690" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="40" y="256" text-anchor="end">0</text>
+<path d="M50 210H690" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="40" y="216" text-anchor="end">1</text>
+<path d="M50 170H690" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="40" y="176" text-anchor="end">2</text>
+<path d="M50 130H690" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="40" y="136" text-anchor="end">3</text>
+<path d="M50 90H690" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="40" y="96" text-anchor="end">4</text>
+<path d="M50 50H690" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="40" y="56" text-anchor="end">5</text>
+<path d="M90 250V170" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="90" y="276" text-anchor="middle">8</text>
+<path d="M150 250V130" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="150" y="276" text-anchor="middle">9</text>
+<path d="M210 250V210" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="210" y="276" text-anchor="middle">10</text>
+<path d="M270 250V130" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="270" y="276" text-anchor="middle">11</text>
+<path d="M330 250V50" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="330" y="276" text-anchor="middle">12</text>
+<path d="M390 250V90" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="390" y="276" text-anchor="middle">13</text>
+<path d="M450 250V210" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="450" y="276" text-anchor="middle">14</text>
+<path d="M510 250V130" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="510" y="276" text-anchor="middle">15</text>
+<path d="M570 250V170" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="570" y="276" text-anchor="middle">16</text>
+<path d="M630 250V210" stroke="#257de0" stroke-width="12" fill="none"/>
+<text x="630" y="276" text-anchor="middle">17</text>
+<path d="M50 34V250H690" stroke="#16202e" stroke-width="2" fill="none"/>
+<text x="690" y="302" text-anchor="end">Note sur 20</text>
+</svg>

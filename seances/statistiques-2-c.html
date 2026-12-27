@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance C – Étendue et quartiles, statistiques – Mathématiques Physique-Chimie</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="c-2mtne">
+<header class="haut classe quadrille">
+<a class="marque" href="../index.html#2mtne"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--point)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
+<span class="titre">2MTNE</span>
+</header>
+<main class="seance">
+<h1>Chapitre 4 : Statistiques (partie 2)</h1>
+<p><b>Séance C – Étendue et quartiles</b><br>Objectif : calculer une étendue, déterminer les quartiles et comparer deux séries.</p>
+<nav class="seances" aria-label="Séances du chapitre"><a href="statistiques-a.html">Partie 1 : séance A</a><a href="statistiques-tp-tableur.html">TP tableur</a><a href="statistiques-2-a.html">Partie 2 : séance A</a><a href="statistiques-2-b.html">Séance B</a><a href="statistiques-2-exercice-note.html">Exercice noté</a><a href="statistiques-2-c.html" aria-current="page">Séance C</a><a href="statistiques-2-d.html">Séance D</a><a href="statistiques-2-e.html">Séance E</a></nav>
+
+<section class="bloc activite"><div class="cadre"><h2>I – Activité : choisir une machine</h2><div class="corps">
+<div class="avec-image"><div>
+<p>Deux machines découpent des câbles de longueur attendue 100 cm. Les huit mesures de chaque machine sont rangées dans l’ordre croissant.</p>
+<p><b>Problématique :</b> quelle machine choisir pour obtenir les longueurs les plus régulières ?</p>
+</div><img style="width:150px" src="../images/statistiques/machine.webp" width="242" height="253" alt="Machine qui découpe un câble en morceaux"></div>
+<div class="defile"><table>
+<tr><th scope="row">Rang</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr>
+<tr><th scope="row">Machine A (cm)</th><td>90</td><td>99</td><td>99</td><td>100</td><td>100</td><td>101</td><td>101</td><td>110</td></tr>
+<tr><th scope="row">Machine B (cm)</th><td>90</td><td>94</td><td>96</td><td>98</td><td>102</td><td>104</td><td>106</td><td>110</td></tr>
+</table></div>
+<ol>
+<li>Relever les valeurs minimale et maximale de chaque série.</li>
+<li>Pour chaque machine, entourer les longueurs aux rangs 2 et 6.</li>
+<li>Calculer l’écart entre ces deux longueurs pour chaque machine.</li>
+<li>Répondre à la problématique en une phrase.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>Machine A : minimum 90 cm, maximum 110 cm.<br>Machine B : minimum 90 cm, maximum 110 cm.</li>
+<li>Machine A : 99 cm (rang 2) et 101 cm (rang 6).<br>Machine B : 94 cm (rang 2) et 104 cm (rang 6).</li>
+<li>Machine A : 101 − 99 = 2 cm<br>Machine B : 104 − 94 = 10 cm</li>
+<li>Il faut choisir la machine A : ses longueurs sont plus regroupées autour de 100 cm, donc plus régulières.</li>
+</ol>
+</details>
+</div></div></section>
+
+<section class="bloc cours"><h2>II – Cours</h2><div class="corps">
+<h3>L’étendue</h3>
+<p><b>Définition.</b> L’étendue est l’écart entre la plus grande et la plus petite valeur d’une série.</p>
+<p><b>Formule.</b> <span class="maths">e</span> = valeur maximale − valeur minimale</p>
+</div></section>
+<section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<p>Durées de quatre interventions : 10 min, 15 min, 8 min et 12 min.<br><span class="maths">e</span> = valeur maximale − valeur minimale = 15 − 8 = 7<br>L’étendue est de 7 min.</p>
+</div></section>
+<section class="bloc cours"><div class="corps">
+<h3>Les quartiles Q<sub>1</sub> et Q<sub>3</sub></h3>
+<p><b>Définition.</b> Dans la série rangée dans l’ordre croissant, les quartiles sont les plus petites valeurs telles qu’au moins 25 % des valeurs sont inférieures ou égales à Q<sub>1</sub>, et au moins 75 % sont inférieures ou égales à Q<sub>3</sub>.</p>
+<p><b>Formules.</b> Rang de Q<sub>1</sub> = <span class="maths">n</span> ÷ 4<br>Rang de Q<sub>3</sub> = (3 × <span class="maths">n</span>) ÷ 4</p>
+<p><span class="maths">n</span> est l’effectif total. Si le résultat est décimal, prendre l’entier immédiatement supérieur.</p>
+</div></section>
+<section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<p>Voici cinq durées rangées dans l’ordre croissant.</p>
+<div class="defile"><table>
+<tr><th scope="row">Rang</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr>
+<tr><th scope="row">Durée (min)</th><td>8</td><td>10</td><td>12</td><td>15</td><td>20</td></tr>
+</table></div>
+<p>Rang de Q<sub>1</sub> = <span class="maths">n</span> ÷ 4 = 5 ÷ 4 = 1,25. Prendre le rang 2.<br>Q<sub>1</sub> = 10 min</p>
+<p>Rang de Q<sub>3</sub> = (3 × <span class="maths">n</span>) ÷ 4 = 15 ÷ 4 = 3,75. Prendre le rang 4.<br>Q<sub>3</sub> = 15 min</p>
+</div></section>
+<section class="bloc cours"><div class="corps">
+<div class="avec-image"><div>
+<h3>L’écart interquartile</h3>
+<p><b>Définition.</b> L’écart interquartile est la différence entre Q<sub>3</sub> et Q<sub>1</sub>. Plus il est petit, plus les valeurs de la partie centrale sont regroupées.</p>
+<p><b>Formule.</b> Écart interquartile = Q<sub>3</sub> − Q<sub>1</sub></p>
+</div><img style="width:130px" src="../images/statistiques/calculatrice.webp" width="217" height="185" alt=""></div>
+</div></section>
+<section class="bloc exemple"><h2>Exemple</h2><div class="corps">
+<p>Reprendre les quartiles des durées précédentes.<br>Écart interquartile = Q<sub>3</sub> − Q<sub>1</sub> = 15 − 10 = 5<br>L’écart interquartile est de 5 min.</p>
+</div></section>
+
+<section class="bloc activite"><div class="cadre"><h2>III – Exercices</h2><div class="corps">
+<section class="exercice"><h3>Exercice 1 : lire des valeurs rangées</h3>
+<p>Voici les longueurs de huit pièces métalliques.</p>
+<div class="defile"><table>
+<tr><th scope="row">Rang</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr>
+<tr><th scope="row">Longueur (mm)</th><td>48</td><td>49</td><td>49</td><td>50</td><td>50</td><td>51</td><td>52</td><td>54</td></tr>
+</table></div>
+<ol>
+<li>Relever les longueurs minimale et maximale, puis calculer l’étendue.</li>
+<li>Calculer les rangs de Q<sub>1</sub> et de Q<sub>3</sub>.</li>
+<li>Lire les valeurs de Q<sub>1</sub> et de Q<sub>3</sub>, puis calculer l’écart interquartile.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>Minimum : 48 mm. Maximum : 54 mm.<br>54 − 48 = 6<br>L’étendue est de 6 mm.</li>
+<li>Rang de Q<sub>1</sub> = 8 ÷ 4 = 2<br>Rang de Q<sub>3</sub> = (3 × 8) ÷ 4 = 6</li>
+<li>Q<sub>1</sub> = 49 mm et Q<sub>3</sub> = 51 mm<br>51 − 49 = 2<br>L’écart interquartile est de 2 mm.</li>
+</ol>
+</details></section>
+
+<section class="exercice"><h3>Exercice 2 : ranger les données</h3>
+<p>Voici les durées de dix réparations.</p>
+<div class="defile"><table>
+<tr><th scope="row">Réparation</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th></tr>
+<tr><th scope="row">Durée (min)</th><td>25</td><td>18</td><td>30</td><td>22</td><td>15</td><td>28</td><td>20</td><td>35</td><td>24</td><td>23</td></tr>
+</table></div>
+<ol>
+<li>Ranger les durées dans l’ordre croissant.</li>
+<li>Calculer l’étendue.</li>
+<li>Déterminer Q<sub>1</sub> et Q<sub>3</sub>. Faire apparaître les calculs des rangs.</li>
+<li>Calculer l’écart interquartile.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>15 ; 18 ; <b>20</b> ; 22 ; 23 ; 24 ; 25 ; <b>28</b> ; 30 ; 35</li>
+<li>35 − 15 = 20<br>L’étendue est de 20 min.</li>
+<li>Rang de Q<sub>1</sub> = 10 ÷ 4 = 2,5. Prendre le rang 3 : Q<sub>1</sub> = 20 min.<br>Rang de Q<sub>3</sub> = (3 × 10) ÷ 4 = 7,5. Prendre le rang 8 : Q<sub>3</sub> = 28 min.</li>
+<li>28 − 20 = 8<br>L’écart interquartile est de 8 min.</li>
+</ol>
+</details></section>
+
+<section class="exercice"><h3>Exercice 3 : utiliser la calculatrice Casio</h3>
+<p>Voici neuf températures relevées dans un atelier.</p>
+<div class="defile"><table>
+<tr><th scope="row">Relevé</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th></tr>
+<tr><th scope="row">Température (°C)</th><td>14</td><td>10</td><td>12</td><td>8</td><td>16</td><td>10</td><td>13</td><td>14</td><td>11</td></tr>
+</table></div>
+<p><b>Méthode Casio</b></p>
+<ul>
+<li><b>Ouvrir :</b> MENU → STAT → EXE.</li>
+<li><b>Saisir :</b> entrer les températures dans List1. Valider chaque valeur avec EXE.</li>
+<li><b>Régler :</b> CALC → SET. Régler XList sur List1 et Freq sur 1.</li>
+<li><b>Calculer :</b> revenir à CALC, puis sélectionner 1VAR.</li>
+<li><b>Lire :</b> faire défiler pour lire minX, Q1, Q3 et maxX.</li>
+</ul>
+<ol>
+<li>Saisir les températures, puis relever le minimum, Q<sub>1</sub>, Q<sub>3</sub> et le maximum.</li>
+<li>Calculer l’étendue et l’écart interquartile.</li>
+<li>Vérifier Q<sub>1</sub> et Q<sub>3</sub> à la main.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>minX = 8 ; Q<sub>1</sub> = 10 ; Q<sub>3</sub> = 14 ; maxX = 16</li>
+<li>Étendue : 16 − 8 = 8 °C<br>Écart interquartile : 14 − 10 = 4 °C</li>
+<li>8 ; 10 ; <b>10</b> ; 11 ; 12 ; 13 ; <b>14</b> ; 14 ; 16<br>Rang de Q<sub>1</sub> = 9 ÷ 4 = 2,25. Prendre le rang 3 : Q<sub>1</sub> = 10 °C.<br>Rang de Q<sub>3</sub> = (3 × 9) ÷ 4 = 6,75. Prendre le rang 7 : Q<sub>3</sub> = 14 °C.</li>
+</ol>
+</details></section>
+
+<section class="exercice"><h3>Exercice 4 : comparer deux équipes</h3>
+<p>Durées de huit montages par équipe, déjà rangées dans l’ordre croissant.</p>
+<div class="defile"><table>
+<tr><th scope="row">Rang</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr>
+<tr><th scope="row">Équipe A (min)</th><td>10</td><td>18</td><td>19</td><td>20</td><td>20</td><td>21</td><td>22</td><td>30</td></tr>
+<tr><th scope="row">Équipe B (min)</th><td>10</td><td>12</td><td>15</td><td>18</td><td>22</td><td>25</td><td>28</td><td>30</td></tr>
+</table></div>
+<ol>
+<li>Calculer l’étendue et l’écart interquartile de chaque série.</li>
+<li>Choisir l’équipe dont les durées centrales sont les plus regroupées. Justifier.</li>
+</ol>
+<details class="correction"><summary>Correction</summary>
+<ol>
+<li>Rang de Q<sub>1</sub> = 8 ÷ 4 = 2 et rang de Q<sub>3</sub> = (3 × 8) ÷ 4 = 6.<br>
+<b>Équipe A :</b> étendue 30 − 10 = 20 min ; Q<sub>1</sub> = 18 min et Q<sub>3</sub> = 21 min ; écart interquartile 21 − 18 = 3 min.<br>
+<b>Équipe B :</b> étendue 30 − 10 = 20 min ; Q<sub>1</sub> = 12 min et Q<sub>3</sub> = 25 min ; écart interquartile 25 − 12 = 13 min.</li>
+<li>Il faut choisir l’équipe A : 3 min &lt; 13 min. Les étendues sont égales, mais l’écart interquartile de l’équipe A est le plus petit.</li>
+</ol>
+</details></section>
+</div></div></section>
+</main>
+<script src="../js/calculatrice.js"></script>
+<script src="../js/adresse.js"></script>
+<script src="../js/minuteur.js"></script>
+</body>
+</html>

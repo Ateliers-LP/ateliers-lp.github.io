@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 350" width="690" height="350" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Choix des 40 journalistes anglais</title>
+<text x="345" y="30" text-anchor="middle" font-weight="700" font-size="20">Choix des 40 journalistes anglais</text>
+<text x="22" y="190" text-anchor="middle" transform="rotate(-90 22 190)">Effectif</text>
+<path d="M70 300.0H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="306" text-anchor="end">0</text>
+<path d="M70 235.8H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="241.826" text-anchor="end">5</text>
+<path d="M70 171.7H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="177.652" text-anchor="end">10</text>
+<path d="M70 107.5H680" stroke="#cdd2d9" stroke-width="1.5" fill="none"/>
+<text x="60" y="113.478" text-anchor="end">15</text>
+<path d="M92 300V94.6h76V300z" fill="#257de0"/>
+<text x="130" y="86.6429" text-anchor="middle" font-weight="700">16</text>
+<text x="130" y="324" text-anchor="middle" font-size="16">Kane</text>
+<path d="M212 300V171.7h76V300z" fill="#257de0"/>
+<text x="250" y="163.652" text-anchor="middle" font-weight="700">10</text>
+<text x="250" y="324" text-anchor="middle" font-size="16">Mbappé</text>
+<path d="M332 300V197.3h76V300z" fill="#257de0"/>
+<text x="370" y="189.321" text-anchor="middle" font-weight="700">8</text>
+<text x="370" y="324" text-anchor="middle" font-size="16">Yamal</text>
+<path d="M452 300V248.7h76V300z" fill="#257de0"/>
+<text x="490" y="240.661" text-anchor="middle" font-weight="700">4</text>
+<text x="490" y="324" text-anchor="middle" font-size="16">Dembélé</text>
+<path d="M572 300V274.3h76V300z" fill="#257de0"/>
+<text x="610" y="266.33" text-anchor="middle" font-weight="700">2</text>
+<text x="610" y="324" text-anchor="middle" font-size="16">Haaland</text>
+<path d="M70 60V300H680" stroke="#16202e" stroke-width="2" fill="none"/>
+</svg>

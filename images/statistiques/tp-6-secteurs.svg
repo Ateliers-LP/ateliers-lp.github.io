@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 408" width="580" height="408" font-family="'Trebuchet MS',Arial,Helvetica,sans-serif" font-size="18" fill="#16202e">
+<title>Sports choisis par les 30 élèves</title>
+<text x="290" y="28" text-anchor="middle" font-weight="700" font-size="20">Sports choisis par les 30 élèves</text>
+<path d="M290 232L290.0 87.0A145 145 0 0 1 375.2 349.3z" fill="#257de0" stroke="#fff" stroke-width="3"/>
+<text x="375.5" y="211.219" text-anchor="middle" font-weight="700" font-size="17">40,0 %</text>
+<text x="441.218" y="188.866" text-anchor="start" font-size="17">Football</text>
+<path d="M290 232L375.2 349.3A145 145 0 0 1 164.4 304.5z" fill="#f47230" stroke="#fff" stroke-width="3"/>
+<text x="271.309" y="326.935" text-anchor="middle" font-weight="700" font-size="17">26,7 %</text>
+<text x="256.942" y="393.525" text-anchor="end" font-size="17">Basket</text>
+<path d="M290 232L164.4 304.5A145 145 0 0 1 182.2 135.0z" fill="#00b894" stroke="#fff" stroke-width="3"/>
+<text x="200.592" y="229.603" text-anchor="middle" font-weight="700" font-size="17">20,0 %</text>
+<text x="131.871" y="221.38" text-anchor="end" font-size="17">Badminton</text>
+<path d="M290 232L182.2 135.0A145 145 0 0 1 290.0 87.0z" fill="#f2a600" stroke="#fff" stroke-width="3"/>
+<text x="253.434" y="156.872" text-anchor="middle" font-weight="700" font-size="17">13,3 %</text>
+<text x="225.329" y="92.7463" text-anchor="end" font-size="17">Handball</text>
+</svg>
