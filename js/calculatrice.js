@@ -1,9 +1,10 @@
 // Bouton « Calculatrice » au bord de l'écran : un clic l'ouvre par-dessus la page, un autre la ferme.
 // Un second bouton la fait passer à gauche ou à droite de l'écran.
-// Pour l'avoir sur une page : <script src="../js/calculatrice.js"></script>
+// Pour l'avoir sur une page : <script src="../js/calculatrice.js?v=2"></script>
+// Après une modification de ce fichier, augmenter ce numéro dans toutes les pages : sinon le navigateur garde l'ancien pendant dix minutes.
 {
   const adresse = new URL('../outils/calculatrice.html#seule', document.currentScript.src).href;
-  const tableau = new URL('classification.js', document.currentScript.src).href;
+  const tableau = new URL('classification.js?v=2', document.currentScript.src).href;
   const creer = (balise, classe) => Object.assign(document.createElement(balise), { className: classe });
 
   const boite = creer('div', 'calc-flottante');

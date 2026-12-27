@@ -26,7 +26,7 @@ Rg Roentgenium 282 282|Cn Copernicium 285 285|Nh Nihonium 286 286|Fl Flérovium 
   }
   const courants = (Z) => Z <= 20 || Z === 35 || Z === 36; // cases jaunes, comme sur la feuille
   let fenetre, onglet, origine;
-  const feuille = new URL('../css/classification.css', document.currentScript.src).href;
+  const feuille = new URL('../css/classification.css?v=2', document.currentScript.src).href;
 
   function fiche(e) {
     const f = fenetre.querySelector('.cp-fiche');
@@ -86,5 +86,6 @@ Rg Roentgenium 282 282|Cn Copernicium 285 285|Nh Nihonium 286 286|Fl Flérovium 
   style.rel = 'stylesheet';
   style.href = feuille;
   style.addEventListener('load', installer);
+  style.addEventListener('error', installer);
   document.head.append(style);
 })();
