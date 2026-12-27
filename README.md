@@ -13,6 +13,7 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `seances/securite.html` : chapitre 2 (2MTNE), sécurité en chimie ; association des pictogrammes dans `js/securite.js`, textes pris dans le tableau de la correction. Pictogrammes de `images/securite/` : signalisation normalisée (SGH et ISO 7010), fichiers venant de Wikimedia Commons, fauteuil roulant de Bootstrap Icons (licence MIT), hotte dessinée pour le site
 - `js/classification.js` : tableau périodique des 2MTNE, onglet au bord de l’écran, du côté opposé à la calculatrice ; chargé tout seul par `js/calculatrice.js` sur les pages 2MTNE (et l’accueil de cette classe). Bouton en plus dans une séance : `<button type="button" class="bouton" data-classification>`
 - `seances/statistiques-*.html` : chapitre 4 (2MTNE), pages et graphiques fabriqués par un script gardé hors du dépôt ; son TP ouvre `outils/tableur-statistiques.html`, tableur vide avec six feuilles nommées (`window.nomsFeuilles`, lu par `js/excel.js`)
+- `seances/co-intervention-*.html` : co-intervention des 2MTNE (rubrique à part sur l’accueil), pages et schémas fabriqués par un script gardé hors du dépôt
 - `js/retour.js` : bandeau de retour des outils, et enregistrement automatique du travail dans les tableurs
 - `js/adresse.js` : bouton « Adresse du site », affichée en plein écran pour la projeter
 - `js/calculatrice.js` : calculatrice qui flotte par-dessus la page, à droite ou à gauche

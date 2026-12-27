@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 325" width="370" height="325" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#16202e" text-anchor="middle">
+<title>Cylindre de rayon R et de hauteur h</title>
+<path d="M60 70V270A110 34 0 0 0 280 270V70" fill="#dbe5f4" stroke="#16202e" stroke-width="3"/>
+<path d="M60 270A110 34 0 0 1 280 270" fill="none" stroke="#16202e" stroke-width="2" stroke-dasharray="8 7"/>
+<ellipse cx="170" cy="70" rx="110" ry="34" fill="#eef3fa" stroke="#16202e" stroke-width="3"/>
+<circle cx="170" cy="70" r="5"/>
+<path d="M170.0 70.0L270.0 70.0" fill="none" stroke="#c00000" stroke-width="2"/><path d="M280.0 70.0L267.0 75.0L267.0 65.0z" fill="#c00000"/>
+<text x="222" y="60" fill="#c00000" font-weight="700">R</text>
+<path d="M284 70H330M284 270H330" fill="none" stroke="#8a929e" stroke-width="1.5"/>
+<path d="M318.0 80.0L318.0 260.0" fill="none" stroke="#1f5fa8" stroke-width="2"/><path d="M318.0 270.0L313.0 257.0L323.0 257.0zM318.0 70.0L313.0 83.0L323.0 83.0z" fill="#1f5fa8"/>
+<text x="342" y="178" fill="#1f5fa8" font-weight="700">h</text>
+</svg>

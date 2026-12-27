@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#16202e" text-anchor="middle">
+<title>Plan de réalisation de la pièce, cotes en millimètres</title>
+<path d="M150 60V265A145 145 0 0 0 295 410H750" fill="none" stroke="#16202e" stroke-width="34"/>
+<path d="M150 60V265A145 145 0 0 0 295 410H750" fill="none" stroke="#dfa27c" stroke-width="28"/>
+<path d="M150 60V265A145 145 0 0 0 295 410H750" fill="none" stroke="#16202e" stroke-width="1.5" stroke-dasharray="16 5 3 5"/>
+<g transform="translate(150 82) rotate(0)"><path d="M-32 0h64v46h-64zM-32 46h64q0 22 -20 24h-24q-20 -2 -20 -24z" fill="#b8962e" stroke="#16202e" stroke-width="2.5"/><path d="M-13 0v46M13 0v46" stroke="#16202e" stroke-width="1.5"/></g>
+<g transform="translate(728 410) rotate(90)"><path d="M-32 0h64v46h-64zM-32 46h64q0 22 -20 24h-24q-20 -2 -20 -24z" fill="#b8962e" stroke="#16202e" stroke-width="2.5"/><path d="M-13 0v46M13 0v46" stroke="#16202e" stroke-width="1.5"/></g>
+<path d="M133.0 265h34" fill="none" stroke="#16202e" stroke-width="3"/>
+<path d="M295 393.0v34" fill="none" stroke="#16202e" stroke-width="3"/>
+<text x="186" y="68" fill="#16202e" font-weight="700" font-size="26">A</text>
+<text x="190" y="274" fill="#16202e" font-weight="700" font-size="26">B</text>
+<text x="295" y="378" fill="#16202e" font-weight="700" font-size="26">C</text>
+<text x="752" y="364" fill="#16202e" font-weight="700" font-size="26">D</text>
+<path d="M130 60H60M150 279V482M285 410H60M750 430V482" fill="none" stroke="#8a929e" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M72.0 70.0L72.0 400.0" fill="none" stroke="#16202e" stroke-width="2"/><path d="M72.0 410.0L67.0 397.0L77.0 397.0zM72.0 60.0L67.0 73.0L77.0 73.0z" fill="#16202e"/>
+<text x="44" y="235" fill="#16202e" font-weight="700" font-size="26">70</text>
+<path d="M160.0 472.0L740.0 472.0" fill="none" stroke="#16202e" stroke-width="2"/><path d="M750.0 472.0L737.0 477.0L737.0 467.0zM150.0 472.0L163.0 477.0L163.0 467.0z" fill="#16202e"/>
+<text x="450" y="504" fill="#16202e" font-weight="700" font-size="26">120</text>
+</svg>

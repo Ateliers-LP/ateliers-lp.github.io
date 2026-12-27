@@ -68,6 +68,9 @@ details{border-top:2px solid var(--encre)}
 summary{padding:12px 4px;font-size:20px;font-weight:700;cursor:pointer}
 details a{display:block;margin:0 0 10px 24px;padding:10px 14px;border-left:6px solid var(--classe);font-size:19px}
 details a:hover{background:#f1f2f4}
+/* Co-intervention : rubrique à part, entre les chapitres et les annexes */
+[data-liste] details:has(+.cointervention){border-bottom:2px solid var(--encre)}
+.cointervention{margin-top:22px}
 .annexes{margin-top:22px}
 .annexes h3{margin:0 0 4px;font-size:18px}
 .annexes a{display:block;width:fit-content;padding:8px 4px;font-size:18px}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#16202e" text-anchor="middle">
+<title>Zoom sur la partie ABC</title>
+<path d="M60 330H417A203 203 0 0 0 620 127V60" fill="none" stroke="#16202e" stroke-width="60"/>
+<path d="M60 330H417A203 203 0 0 0 620 127V60" fill="none" stroke="#dfa27c" stroke-width="54"/>
+<path d="M60 286h70l18 14v60l-18 14h-70z" fill="#dfa27c" stroke="#16202e" stroke-width="3"/>
+<path d="M60 330H417A203 203 0 0 0 620 127V60" fill="none" stroke="#16202e" stroke-width="1.5" stroke-dasharray="16 5 3 5"/>
+<path d="M417 300.0v60" fill="none" stroke="#16202e" stroke-width="3"/>
+<path d="M590.0 127h60" fill="none" stroke="#16202e" stroke-width="3"/>
+<text x="60" y="272" fill="#16202e" font-weight="700" font-size="26">A</text>
+<text x="395" y="288" fill="#16202e" font-weight="700" font-size="26">B</text>
+<text x="670" y="136" fill="#16202e" font-weight="700" font-size="26">C</text>
+<path d="M417 330V127H620" fill="none" stroke="#c00000" stroke-width="2.5" stroke-dasharray="10 8"/>
+<circle cx="417" cy="127" r="8" fill="#c00000"/>
+<text x="401" y="113" fill="#c00000" text-anchor="end">centre du cercle</text>
+<path d="M417.0 127.0L553.5 263.5" fill="none" stroke="#1f5fa8" stroke-width="2"/><path d="M560.5 270.5L547.8 264.9L554.9 257.8z" fill="#1f5fa8"/>
+<text x="487" y="161" fill="#1f5fa8" font-weight="700" font-size="26">R</text>
+<text x="190" y="180" fill="#1f5fa8">R : rayon de cintrage</text>
+<path d="M60 378V422M620 137V422" fill="none" stroke="#8a929e" stroke-width="1.5"/>
+<path d="M70.0 412.0L610.0 412.0" fill="none" stroke="#16202e" stroke-width="2"/><path d="M620.0 412.0L607.0 417.0L607.0 407.0zM60.0 412.0L73.0 417.0L73.0 407.0z" fill="#16202e"/>
+<text x="340" y="444" fill="#16202e" font-weight="700" font-size="26">80</text>
+</svg>

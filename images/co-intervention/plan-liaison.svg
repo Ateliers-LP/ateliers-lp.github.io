@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1052 680" width="1052" height="680" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#16202e" text-anchor="middle">
+<title>Plan de la liaison frigorifique, cotes en millimètres</title>
+<path d="M50 560H254A116 116 0 0 0 370 444V236A116 116 0 0 1 602 236V444A116 116 0 0 0 718 560H1002" fill="none" stroke="#16202e" stroke-width="40"/>
+<path d="M50 560H254A116 116 0 0 0 370 444V236A116 116 0 0 1 602 236V444A116 116 0 0 0 718 560H1002" fill="none" stroke="#dfa27c" stroke-width="34"/>
+<path d="M50 528h50l14 12v40l-14 12h-50z" fill="#dfa27c" stroke="#16202e" stroke-width="3"/>
+<path d="M1002 528h-50l-14 12v40l14 12h50z" fill="#dfa27c" stroke="#16202e" stroke-width="3"/>
+<path d="M50 560H254A116 116 0 0 0 370 444V236A116 116 0 0 1 602 236V444A116 116 0 0 0 718 560H1002" fill="none" stroke="#16202e" stroke-width="1.5" stroke-dasharray="16 5 3 5"/>
+<path d="M254 540.0v40" fill="none" stroke="#16202e" stroke-width="3"/>
+<path d="M350.0 444h40" fill="none" stroke="#16202e" stroke-width="3"/>
+<path d="M350.0 236h40" fill="none" stroke="#16202e" stroke-width="3"/>
+<path d="M582.0 236h40" fill="none" stroke="#16202e" stroke-width="3"/>
+<path d="M582.0 444h40" fill="none" stroke="#16202e" stroke-width="3"/>
+<path d="M718 540.0v40" fill="none" stroke="#16202e" stroke-width="3"/>
+<text x="50" y="516" fill="#16202e" font-weight="700" font-size="26">A</text>
+<text x="254" y="528" fill="#16202e" font-weight="700" font-size="26">B</text>
+<text x="332" y="453" fill="#16202e" font-weight="700" font-size="26">C</text>
+<text x="332" y="245" fill="#16202e" font-weight="700" font-size="26">D</text>
+<text x="640" y="245" fill="#16202e" font-weight="700" font-size="26">E</text>
+<text x="640" y="453" fill="#16202e" font-weight="700" font-size="26">F</text>
+<text x="718" y="528" fill="#16202e" font-weight="700" font-size="26">G</text>
+<text x="1002" y="516" fill="#16202e" font-weight="700" font-size="26">H</text>
+<path d="M370 454V632M602 454V632M50 596V632M1002 596V632M486 120H788" fill="none" stroke="#8a929e" stroke-width="1.5"/>
+<path d="M60.0 622.0L360.0 622.0" fill="none" stroke="#16202e" stroke-width="2"/><path d="M370.0 622.0L357.0 627.0L357.0 617.0zM50.0 622.0L63.0 627.0L63.0 617.0z" fill="#16202e"/>
+<text x="210" y="654" fill="#16202e" font-weight="700" font-size="26">80</text>
+<path d="M612.0 622.0L992.0 622.0" fill="none" stroke="#16202e" stroke-width="2"/><path d="M1002.0 622.0L989.0 627.0L989.0 617.0zM602.0 622.0L615.0 627.0L615.0 617.0z" fill="#16202e"/>
+<text x="802" y="654" fill="#16202e" font-weight="700" font-size="26">100</text>
+<path d="M768.0 130.0L768.0 550.0" fill="none" stroke="#16202e" stroke-width="2"/><path d="M768.0 560.0L763.0 547.0L773.0 547.0zM768.0 120.0L763.0 133.0L773.0 133.0z" fill="#16202e"/>
+<text x="802" y="340" fill="#16202e" font-weight="700" font-size="26">110</text>
+<path d="M486.0 236.0L486.0 130.0" fill="none" stroke="#c00000" stroke-width="2"/><path d="M486.0 120.0L491.0 133.0L481.0 133.0z" fill="#c00000"/>
+<circle cx="486" cy="236" r="5" fill="#c00000"/>
+<text x="486" y="266" fill="#c00000">R cintreuse</text>
+<path d="M718.0 444.0L643.0 519.0" fill="none" stroke="#c00000" stroke-width="2"/><path d="M636.0 526.0L641.6 513.3L648.7 520.4z" fill="#c00000"/>
+<circle cx="718" cy="444" r="5" fill="#c00000"/>
+<text x="710" y="430" fill="#c00000">R cintreuse</text>
+<text x="942" y="450" fill="#16202e">Évasement</text>
+<path d="M952 460L978 524" fill="none" stroke="#16202e" stroke-width="1.5"/>
+</svg>

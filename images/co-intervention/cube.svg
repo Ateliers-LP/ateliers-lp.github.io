@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 325" width="345" height="325" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#16202e" text-anchor="middle">
+<title>Cube de 1 cm de côté</title>
+<path d="M40 100H200V260H40zM40 100L100 40H260L200 100zM200 100L260 40V200L200 260z" fill="#dbe5f4" stroke="#16202e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M40 260L100 200H260M100 200V40" fill="none" stroke="#16202e" stroke-width="1.5" stroke-dasharray="8 7"/>
+<path d="M50.0 282.0L190.0 282.0" fill="none" stroke="#c00000" stroke-width="2"/><path d="M200.0 282.0L187.0 287.0L187.0 277.0zM40.0 282.0L53.0 287.0L53.0 277.0z" fill="#c00000"/>
+<text x="120" y="310" fill="#c00000" font-weight="700">1 cm</text>
+<path d="M224.1 267.9L269.9 222.1" fill="none" stroke="#c00000" stroke-width="2"/><path d="M277.0 215.0L271.3 227.7L264.3 220.7zM217.0 275.0L229.7 269.3L222.7 262.3z" fill="#c00000"/>
+<text x="284" y="262" fill="#c00000" font-weight="700">1 cm</text>
+<path d="M282.0 50.0L282.0 190.0" fill="none" stroke="#c00000" stroke-width="2"/><path d="M282.0 200.0L277.0 187.0L287.0 187.0zM282.0 40.0L277.0 53.0L287.0 53.0z" fill="#c00000"/>
+<text x="312" y="127" fill="#c00000" font-weight="700">1 cm</text>
+</svg>
