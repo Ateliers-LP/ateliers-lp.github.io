@@ -10,7 +10,13 @@
     const ajuster = () => { if (corps.offsetHeight) cadre.style.height = Math.ceil(corps.offsetHeight) + 'px'; };
     new cadre.contentWindow.ResizeObserver(ajuster).observe(corps);
     ajuster();
+    donnerHauteur();
   }));
+  // Hauteur de la fenêtre, pour que les simulations n'y soient pas plus hautes que l'écran.
+  function donnerHauteur() {
+    cadres.forEach((c) => c.contentDocument?.documentElement?.style.setProperty('--vue', innerHeight + 'px'));
+  }
+  addEventListener('resize', donnerHauteur);
 
   function ouvrir(partie) {
     const actif = onglets.find((o) => nom(o) === partie) || onglets[0];

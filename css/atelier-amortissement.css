@@ -99,7 +99,7 @@ table.sheet { border-collapse: collapse; width: 100%; min-width: 480px; table-la
 .sheet th, .sheet td { border: 1px solid var(--grid); padding: 0; height: 36px; }
 .sheet thead th { background: var(--hdr); color: var(--muted); font-weight: 700; text-align: center; height: 26px; }
 .sheet th.rn { background: var(--hdr); color: var(--muted); font-weight: 400; text-align: center; }
-.sheet td.ttl { background: var(--tint); color: var(--accent-ink); font-weight: 700; font-size: 13px; padding: 4px 6px; line-height: 1.2; vertical-align: middle; }
+.sheet td.ttl { background: var(--tint); color: var(--accent-ink); font-weight: 700; font-size: 15px; padding: 4px 6px; line-height: 1.2; vertical-align: middle; }
 .sheet td.lab { text-align: left; padding: 0 8px; white-space: nowrap; font-weight: 700; color: var(--fg); background: var(--cell); }
 .sheet tr.tot td.lab { background: var(--hdr); }
 .sheet td.c input, .sheet td.c .mc { display: block; width: 100%; height: 100%; min-height: 35px; border: 0; background: transparent; font: inherit; text-align: right; padding: 0 8px; color: var(--fg); border-radius: 0; }
@@ -137,4 +137,9 @@ table.sheet { border-collapse: collapse; width: 100%; min-width: 480px; table-la
   .btn { padding: 8px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-
+@media (max-height: 800px) and (min-width: 601px) {
+  .counters { margin: 10px 0; }
+  .counter { padding: 4px 14px; }
+  .chips { margin: 10px 0; }
+  .exo { gap: 12px; }
+}

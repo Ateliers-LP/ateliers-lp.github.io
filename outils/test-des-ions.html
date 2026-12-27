@@ -40,6 +40,14 @@ select.bad{border-color:#d33;background:#fdeaea}
 .res{font-weight:700}
 .sol{display:none;background:#eef6fb;border-radius:6px;padding:6px 10px;margin-top:6px}
 .show .sol{display:block}
+/* Ordinateur : la paillasse à côté des consignes, pour tout voir sans défiler */
+@media(min-width:1000px){
+main{max-width:1180px}
+#act:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-rows:auto auto auto 1fr;column-gap:24px;align-items:start}
+#act>*{grid-column:1}
+#act>#st{grid-column:2;grid-row:1/5;width:min(620px,(100vh - 40px)*4/3);max-width:none}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
 #notes{display:none;border:2px dashed #c99a00;background:#fffbe8}
 </style>
 </head>

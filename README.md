@@ -19,3 +19,9 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `polices/` : Andika et Barlow Semi Condensed, avec leur licence libre (OFL)
 
 Pour créer une séance, copier une page de `seances/`, changer son contenu, puis ajouter une ligne dans son chapitre, dans `index.html` (le mode d’emploi est écrit au-dessus des listes).
+
+## Écrans à vérifier avant de publier
+
+Ordinateurs des élèves : Unowhy Y13 (13,3 pouces, 1920 × 1080) et Asus Chromebook CM14 (14 pouces, 1920 × 1200). Résolutions à essayer : 1920 × 1200, 1920 × 1080, 1536 × 864, 1366 × 768, 1280 × 720, 768 × 1024 et 390 × 844.
+
+Référence minimale sur ordinateur : 1280 × 720, soit environ 590 pixels de haut une fois les barres du navigateur déduites. Pas de défilement horizontal de la page ; un tableau trop large défile dans son cadre (`<div class="defile">`). Les réglages par taille d’écran sont à la fin de `css/style.css`.

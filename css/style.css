@@ -71,7 +71,6 @@ details a:hover{background:#f1f2f4}
 .annexes a{display:block;width:fit-content;padding:8px 4px;font-size:18px}
 .outils{flex:1 1 100%;margin:0;padding-top:4px}
 .outils a{display:inline-block;padding:8px 10px;font-weight:700}
-@media(max-height:760px) and (min-width:601px){.classes button{min-height:290px;padding-top:20px}.classes svg{max-height:130px}}
 
 /* Séance */
 main.seance{max-width:1240px;margin:0 auto;padding:26px 40px 48px;font-size:20px}
@@ -122,7 +121,7 @@ svg text{fill:var(--encre)}
 .avec-image img.large{max-width:min(100%,460px)}
 figure{flex:0 1 auto;max-width:min(100%,340px);margin:0}
 figcaption{font-size:15px}
-.defile{overflow-x:auto;margin:0 0 18px}
+.defile{position:relative;overflow-x:auto;margin:0 0 18px}
 table{border-collapse:collapse}
 th,td{min-width:92px;height:44px;padding:6px 16px;border:2px solid var(--encre);text-align:center}
 th{background:#eef0f3}
@@ -226,3 +225,69 @@ sub{font-size:.7em;line-height:0}
 .minuteur.ecoule{background:var(--encre);color:#fff}
 .minuteur.ecoule button{border-color:#fff}
 @media print{.minuteur{display:none}}
+
+/* Adaptation aux écrans des élèves (Unowhy Y13, Asus CM14, vidéoprojecteur, tablette, téléphone).
+   Référence minimale sur ordinateur : 1280 × 720, soit environ 590 pixels de haut une fois les barres du navigateur déduites. */
+/* Place pour l'onglet Calculatrice, qui cachait le bord du dessin de la dernière classe */
+@media(min-width:601px){.classes button:last-child{padding-right:52px}}
+/* Écran bas : en-têtes moins hauts, pour laisser la place aux exercices */
+@media(max-height:800px) and (min-width:601px){
+  .haut{padding-top:4px;padding-bottom:4px}
+  .marque svg{width:36px;height:36px}
+  .haut .titre{font-size:25px}
+  .adresse-bouton{min-height:40px;padding:3px 14px}
+  .accueil h1{padding:4px 40px 12px;font-size:38px}
+  .classes button{min-height:228px;padding-top:14px}
+  .classes .titre{margin-bottom:4px;font-size:44px}
+  .classes svg{max-height:100px}
+  .bas{padding-top:22px}
+  main.seance{padding-top:14px}
+  main.seance h1{font-size:36px}
+  .seance>p{margin:4px 0 18px}
+  .seances{margin:-6px 0 18px}
+  .bloc{margin-bottom:26px}
+}
+/* Grand écran sans mise à l'échelle : page plus large et texte plus grand */
+@media(min-width:1700px) and (min-height:801px){
+  main.seance{max-width:1480px;font-size:23px}
+  .bloc h2{font-size:27px}
+  .exercice h3{font-size:24px}
+  .capacites,.seances a,.correction summary{font-size:20px}
+  .avec-image img{max-width:min(100%,290px)}
+  .avec-image img.moyenne{max-width:min(100%,400px)}
+  .avec-image img.large{max-width:min(100%,540px)}
+  .avec-image img.graphe{flex-basis:480px;max-width:min(100%,480px)}
+  .graphes img{max-width:480px}
+  .graphe-large{max-width:980px}
+  .axe{max-width:900px}
+}
+/* Tablette : le bandeau tient sur une ligne */
+@media(min-width:601px) and (max-width:900px){
+  .haut{gap:6px 14px;padding-left:20px;padding-right:20px}
+  .haut .titre{font-size:23px}
+  .adresse-bouton{padding-left:10px;padding-right:10px;font-size:16px}
+  .accueil .haut nav a,.accueil .haut nav .adresse-bouton{margin-left:14px}
+  .haut nav a{font-size:16px}
+}
+/* Téléphone : bandeau sur deux lignes, titres et tableaux plus petits */
+@media(max-width:600px){
+  .haut{gap:6px 12px;padding-top:8px;padding-bottom:8px}
+  .marque{gap:8px;min-height:40px}
+  .marque svg{width:32px;height:32px}
+  .haut .titre{font-size:21px}
+  .haut>.titre{order:-1;margin-left:auto}
+  .haut .marque{order:-2}
+  .adresse-bouton{min-height:44px;margin-left:0;padding:4px 14px;font-size:16px}
+  .haut nav{display:flex;flex-wrap:wrap;gap:0 18px}
+  .haut nav a,.haut nav .adresse-bouton,.haut nav .minuteur-bouton{margin-left:0}
+  .accueil h1{padding:6px 16px 14px;font-size:34px}
+  .classes button:first-child{padding-left:16px}
+  .classes .titre{font-size:44px}
+  main.seance{padding-bottom:90px;font-size:18px} /* le bouton Calculatrice ne cache pas la dernière ligne */
+  .bas{padding-bottom:90px}
+  main.seance h1{font-size:32px}
+  .bloc h2{font-size:21px}
+  .seances{gap:8px}
+  .seances a{padding:7px 12px;font-size:17px}
+  th,td{min-width:56px;padding:5px 8px;font-size:16px}
+}

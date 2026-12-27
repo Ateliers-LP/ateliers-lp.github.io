@@ -41,6 +41,7 @@ figcaption{color:var(--mut);font-size:14px;text-align:center;margin-top:4px}
 .todo{margin:0 0 14px;padding-left:22px}
 .todo li{margin:2px 0}
 .stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#05070e}
+.stage:has(#cv){max-width:max(480px,calc((var(--vue,2000px) - 110px)*1.5));margin-left:auto;margin-right:auto} /* --vue : hauteur de la fenêtre, donnée par js/lumiere-couleurs.js */
 #cv{display:block;width:100%;aspect-ratio:960/640;touch-action:none;cursor:grab}
 #cv:active{cursor:grabbing}
 .caption{margin:12px 0;padding:10px 14px;background:#0f121a;border-left:4px solid var(--acc);border-radius:6px;min-height:3.2em;font-weight:700}
