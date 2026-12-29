@@ -37,6 +37,9 @@ function choisir(classe) {
   afficherDernieres(document.querySelector(`[data-liste="${classe}"]`));
   document.getElementById('nom-classe').textContent = classe.toUpperCase();
   document.body.className = 'accueil c-' + classe;
+  // Physique-chimie seulement chez les 2MTNE ; les autres classes ont « Mathématiques » tout court.
+  document.querySelector('.marque .lie').hidden = classe !== '2mtne';
+  document.title = classe === '2mtne' ? 'Mathématiques Physique-Chimie' : 'Mathématiques';
   try { sessionStorage.setItem('classe', classe); } catch (e) {} // pour le lien de retour des outils
 }
 boutons.forEach((b) => b.addEventListener('click', () => {

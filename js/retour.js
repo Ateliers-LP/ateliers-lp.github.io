@@ -10,6 +10,7 @@
   let classe = null;
   try { classe = sessionStorage.getItem('classe'); } catch (e) {}
   if (classe && lien.pathname.endsWith('/index.html')) lien.hash = classe;
+  if (classe && classe !== '2mtne') document.title = document.title.replace(' Physique-Chimie', '');
 
   const depart = window.travail();
   let garde = depart; // dernier état qu'on peut quitter sans rien perdre
