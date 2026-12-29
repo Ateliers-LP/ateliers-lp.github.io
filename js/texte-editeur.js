@@ -1,6 +1,7 @@
 // Traitement de texte du site : la page, le ruban, les tableaux, les images. Aucune bibliothèque extérieure.
 // Le document est une suite de paragraphes <p> et de tableaux <table>. Un paragraphe porte :
 //   data-s  style (titre, titre1…)        data-l / data-n  liste et niveau      data-m  puce ou numéro affiché (calculé)
+//   data-t  taquets de tabulation, en vingtièmes de point : l1937 (gauche), c (centré), r (droite), d (décimal) ; « . », « - » ou « _ » ajouté = suite
 //   data-sp saut de page avant            style=""         mise en forme du paragraphe
 // Le texte mis en forme est dans des <span style="">. Images : <img data-i> (photo) ou <img data-f> (forme dessinée).
 // js/texte-docx.js écrit et lit les fichiers, js/retour.js garde le travail dans le navigateur.
@@ -214,6 +215,64 @@ const Texte = (() => {
     return touche;
   };
 
+  // ═════════ Taquets de tabulation ═════════
+  // Chaque tabulation est seule dans un <span> dont le « tab-size » est réglé pour que la suite tombe sur son taquet.
+  const lireTaquets = (t) => [...(t || '').matchAll(/([lcrd])(\d+)([.\-_]?)/g)].map((m) => ({ type: m[1], x: +m[2] / 15, suite: m[3] })).sort((a, b) => a.x - b.x);
+  const ecrireTaquets = (l) => l.sort((a, b) => a.x - b.x).map((t) => t.type + Math.round(t.x * 15) + t.suite).join(' ');
+  let faits = new WeakMap(), saisie = false;
+  const tabuler = () => {
+    if (saisie) return;
+    const aCouper = [];
+    for (const p of doc.querySelectorAll('p')) {
+      if (!p.dataset.t) { p.querySelectorAll('span[style*="tab-size"]').forEach((e) => { e.style.tabSize = ''; e.removeAttribute('data-p'); if (!e.getAttribute('style')) e.replaceWith(...e.childNodes); }); continue; }
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) if (n.data.includes('\t') && (n.data !== '\t' || n.parentNode.nodeName !== 'SPAN' || n.parentNode.childNodes.length > 1)) aCouper.push(n);
+    }
+    if (aCouper.length) {
+      const avant = repere();
+      for (let n of aCouper) {
+        while (n && n.data.includes('\t')) {
+          const i = n.data.indexOf('\t');
+          if (i) n = n.splitText(i);
+          const reste = n.length > 1 ? n.splitText(1) : null;
+          isoler(n);
+          n = reste;
+        }
+      }
+      if (avant && dansDoc()) revenir(avant);
+    }
+    for (const p of doc.querySelectorAll('p[data-t]')) {
+      const spans = [...p.querySelectorAll('span')].filter((e) => e.textContent === '\t' && !e.closest('.eq'));
+      if (!spans.length) continue;
+      const cle = p.innerHTML + p.style.cssText + p.dataset.t + (p.dataset.s || '') + p.clientWidth;
+      if (faits.get(p) === cle) continue;
+      const taquets = lireTaquets(p.dataset.t), c = getComputedStyle(p);
+      const bord = p.getBoundingClientRect().left / zoom + parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft), colonne = p.getBoundingClientRect().left / zoom - parseFloat(c.marginLeft), marge = bord - colonne;
+      const centre = c.textAlign === 'center' || c.textAlign === 'right';
+      spans.forEach((e) => { e.style.tabSize = '1px'; });
+      spans.forEach((e, i) => {
+        const x = e.getClientRects()[0]; if (!x) return;
+        const ici = x.left / zoom - bord + marge;
+        let t = centre ? null : taquets.find((q) => q.x > ici + 1), cible;
+        if (ici < marge - 1 && (!t || t.x > marge)) { t = null; cible = marge; } else if (!t) cible = (Math.floor((ici + 1) / (709 / 15)) + 1) * (709 / 15); else {
+          cible = t.x;
+          if (t.type !== 'l') { // largeur du texte qui suit, jusqu'à la tabulation ou la ligne suivante
+            const r = document.createRange(), br = [...p.querySelectorAll('br')].find((b) => e.compareDocumentPosition(b) & 4), stop = [spans[i + 1], br].filter(Boolean).sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1))[0];
+            r.setStartAfter(e);
+            if (stop) r.setEndBefore(stop); else r.setEnd(p, p.childNodes.length);
+            if (t.type === 'd') { const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (r.comparePoint(n, 0) === 0 && /[,.]/.test(n.data) && r.comparePoint(n, n.data.search(/[,.]/)) === 0) { r.setEnd(n, n.data.search(/[,.]/)); break; } }
+            const l = r.getBoundingClientRect().width / zoom;
+            cible = Math.max(ici, cible - (t.type === 'c' ? l / 2 : l) - 0.5);
+          }
+        }
+        const v = cible - marge;
+        e.style.tabSize = (v > 0.1 ? v.toFixed(2) : v < -0.1 ? (-v).toFixed(2) : 2000) + 'px'; // avant le bord du texte, le navigateur compte en négatif
+        if (t?.suite) e.dataset.p = { '.': 'points', '-': 'tirets', _: 'trait' }[t.suite]; else e.removeAttribute('data-p');
+      });
+      faits.set(p, p.innerHTML + p.style.cssText + p.dataset.t + (p.dataset.s || '') + p.clientWidth);
+    }
+  };
+
   // ═════════ Mise en page ═════════
   let placement = []; // pour chaque bloc : page, haut et bas dans la page
   let nbPages = 1;
@@ -231,7 +290,8 @@ const Texte = (() => {
       }
     }
   };
-  const texteEntete = (e, i, n) => { const num = e.n === 'n' ? String(i + 1) : e.n === 'nt' ? `Page ${i + 1} sur ${n}` : ''; return e.t + (e.t && num ? '  –  ' : '') + num; };
+  const separateur = (t) => (/[\p{L}\p{N})]$/u.test(t) ? '  –  ' : ' '); // entre le texte et le numéro de page
+  const texteEntete = (e, i, n) => { const num = e.n === 'n' ? String(i + 1) : e.n === 'nt' ? `Page ${i + 1} sur ${n}` : ''; return e.t + (e.t && num ? separateur(e.t) : '') + num; };
   const decorPage = (el, i, n) => {
     const d = dims();
     if (page.cadre) { const c = document.createElement('div'); c.className = 'cadre'; c.style.border = page.cadre; el.append(c); }
@@ -248,6 +308,7 @@ const Texte = (() => {
     const d = dims(), pas = d.h + ECART;
     doc.style.left = d.mg + 'px'; doc.style.top = d.mh + 'px'; doc.style.width = d.larg + 'px'; doc.style.minHeight = '';
     pousses.textContent = '';
+    tabuler();
     const blocs = [...doc.children], base = doc.getBoundingClientRect().top;
     const mes = blocs.map((b) => { const r = b.getBoundingClientRect(); return [(r.top - base) / zoom, (r.bottom - base) / zoom]; });
     // Un tableau plus haut qu'une page commence là où il est, si sa première ligne tient.
@@ -336,6 +397,9 @@ const Texte = (() => {
     vue.scrollTop = y * zoom - v.height / 2;
   };
   const zoomLargeur = () => Math.floor(((vue.clientWidth - 16) / dims().l) * 100) / 100;
+  // Taquets du paragraphe où se trouve le curseur ; x : bord gauche de sa colonne dans la page
+  const origine = () => { if (!dansDoc()) return null; const p = position(sel().anchorNode, sel().anchorOffset)[0]; return p && { p, x: placeDe(p).x - parseFloat(getComputedStyle(p).marginLeft), l: lireTaquets(p.dataset.t) }; };
+  const cleRegle = (o) => (o ? Math.round(o.x) + '|' + (o.p.dataset.t || '') : '');
   const dessinerRegle = () => {
     const d = dims(), r = $('regle'), l = d.l * zoom;
     r.setAttribute('width', l); r.setAttribute('height', 18);
@@ -347,7 +411,13 @@ const Texte = (() => {
       s += c ? `<text x="${x}" y="12.5" text-anchor="middle">${Math.abs(c)}</text>` : '';
       s += `<path d="M${x + u / 2} 7v4" stroke="#6d8bb3"/>`;
     }
+    const o = origine();
+    if (o) for (const [i, t] of o.l.entries()) {
+      const x = (o.x + t.x) * zoom, trace = { l: 'M0 4v8h6', c: 'M0 4v8M-4 12h8', r: 'M0 4v8h-6', d: 'M0 4v8M-4 12h8M3 8h1' }[t.type];
+      s += `<g data-k="${i}" transform="translate(${x} 0)"><path d="M-7 0h14v18h-14z" fill="transparent"/><path d="${trace}" fill="none" stroke="#c00000" stroke-width="2"/></g>`;
+    }
     r.innerHTML = s;
+    r.dataset.cle = cleRegle(o);
   };
 
   // ═════════ Tableaux ═════════
@@ -1239,7 +1309,7 @@ const Texte = (() => {
   const ACTIONS = {
     nouveau, enregistrer, ouvrir: () => { $('f-doc').value = ''; $('f-doc').click(); }, annuler, retablir,
     coller: collerBouton, copier: () => { reprendreSel(); document.execCommand('copy'); }, couper: () => { reprendreSel(); document.execCommand('cut'); },
-    pinceau: () => { if (pinceau) { pinceau = null; boutons(); return; } reprendreSel(); const p = position(sel().anchorNode, sel().anchorOffset)[0]; pinceau = { a: allure(ici()), css: p.style.cssText, s: p.dataset.s, l: p.dataset.l, n: p.dataset.n }; boutons(); },
+    pinceau: () => { if (pinceau) { pinceau = null; boutons(); return; } reprendreSel(); const p = position(sel().anchorNode, sel().anchorOffset)[0]; pinceau = { a: allure(ici()), css: p.style.cssText, s: p.dataset.s, l: p.dataset.l, n: p.dataset.n, t: p.dataset.t }; boutons(); },
     gras: () => basculer('fontWeight', 'gras', '700', '400'), italique: () => basculer('fontStyle', 'italique', 'italic', 'normal'), souligne: () => basculer('underline', 'souligne', true, false), barre: () => basculer('line-through', 'barre', true, false),
     indice: () => basculer('verticalAlign', 'va', 'sub', ''), exposant: () => basculer('verticalAlign', 'va', 'super', ''),
     plusgrand: () => pas(1), pluspetit: () => pas(-1), effacerforme: effacerForme,
@@ -1250,6 +1320,7 @@ const Texte = (() => {
     toutselect: () => { doc.focus(); const l = paras(); choisir(l[0], 0, l[l.length - 1], longueur(l[l.length - 1])); },
     sautpage: () => { reprendreSel(); if (celDe(sel().anchorNode)) { avertir('Un saut de page ne peut pas être placé dans un tableau.'); return; } memoriser(); effacerSel(); natif('insertParagraph'); const p = position(sel().anchorNode, sel().anchorOffset)[0]; p.dataset.sp = '1'; soigner(); fini(); },
     image: () => { noterSel(); $('f-image').value = ''; $('f-image').click(); }, trait: () => changerParas((p) => { p.style.borderBottom = `${traitMenu.e}pt ${traitMenu.s} ${traitMenu.c}`; p.style.paddingBottom = '1pt'; }),
+    sanstaquets: () => changerParas((p) => { delete p.dataset.t; }),
     lien, entete: () => entete('tete'), pied: () => entete('pied'), equation: () => equation(), date: () => taper(new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ')),
     orthographe: () => { doc.spellcheck = !doc.spellcheck; doc.blur(); reprendreSel(); boutons(); },
     statistiques: () => { const t = paras().map(texteP).join('').replace(/[\u200b\n]/g, ''); avertir(`${nbPages} page${nbPages > 1 ? 's' : ''}, ${mots()} mots, ${t.length} caractères (${t.replace(/\s/g, '').length} sans les espaces).`); },
@@ -1284,6 +1355,7 @@ const Texte = (() => {
     for (const k of ['gauche', 'centrer', 'droite', 'justifier']) bouton(k, k === al);
     bouton('puces', PUCES[p.dataset.l]); bouton('numeros', NUMEROS[p.dataset.l]);
     $('styles').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.st === (p.dataset.s || '')));
+    if ($('regle').dataset.cle !== cleRegle(origine())) dessinerRegle();
     const champ = (id, v) => { if (document.activeElement !== $(id)) $(id).value = Math.round(v * 100) / 100; };
     champ('ret-g', (parseFloat(c.marginLeft) || 0) / CM); champ('ret-l', (parseFloat(c.textIndent) || 0) / CM);
     champ('esp-a', p.style.marginTop ? parseFloat(p.style.marginTop) : STYLES[p.dataset.s || '']?.avant || 0); champ('esp-b', p.style.marginBottom ? parseFloat(p.style.marginBottom) : STYLES[p.dataset.s || '']?.apres || 0);
@@ -1291,6 +1363,23 @@ const Texte = (() => {
     t.hidden = !dans;
     if (!dans && ongletCourant === 'tableau') onglet('accueil');
   };
+  // Règle : cliquer pour poser un taquet, glisser pour le déplacer, le sortir de la règle pour l'enlever.
+  $('regle').addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    e.preventDefault();
+    reprendreSel();
+    const o = origine(); if (!o) return;
+    const r = $('regle'), g = e.target.closest?.('[data-k]'), l = o.l, lieu = (ev) => Math.round(((ev.clientX - r.getBoundingClientRect().left) / zoom - o.x) / (CM / 4)) * (CM / 4);
+    memoriser();
+    let t;
+    if (g) t = l[+g.dataset.k]; else { t = { type: $('taq-type').value, x: lieu(e), suite: $('taq-suite').value }; if (t.x <= 0) return; l.push(t); }
+    const cibles = choisis(), poserT = () => { const v = ecrireTaquets([...l]); cibles.forEach((p) => { if (v) p.dataset.t = v; else delete p.dataset.t; }); miseEnPage(); dessinerRegle(); };
+    poserT();
+    let hors = false;
+    const m = (ev) => { const b = r.getBoundingClientRect(), dehors = ev.clientY > b.bottom + 25 || ev.clientY < b.top - 25, x = lieu(ev); if (dehors !== hors) { hors = dehors; if (hors) l.splice(l.indexOf(t), 1); else l.push(t); } if (x > 0) t.x = x; poserT(); };
+    const u = () => { removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); fini(); };
+    addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u);
+  });
   const choixListe = (s, v) => { if (![...s.options].some((o) => o.value === v)) { s.querySelector('[data-plus]')?.remove(); const o = new Option(v.replace('.', ','), v); o.dataset.plus = '1'; s.add(o, 0); } s.value = v; };
 
   // ═════════ Clavier et souris ═════════
@@ -1339,7 +1428,7 @@ const Texte = (() => {
       if (p.dataset.l || parseFloat(p.style.marginLeft) > 0) { stop(); if (p.dataset.l) { memoriser(); delete p.dataset.l; delete p.dataset.n; fini(); } else retrait(-1); return; }
       if (p.hasAttribute('data-sp')) { stop(); memoriser(); p.removeAttribute('data-sp'); fini(); return; }
       const a = p.previousElementSibling;
-      if (!a && cel) { stop(); return; }
+      if (!a && cel) { stop(); const t = cel.closest('table'); if (t.hasAttribute('data-sp') && cel === t.rows[0].cells[0]) { memoriser(); t.removeAttribute('data-sp'); fini(); } return; }
       if (a?.nodeName === 'TABLE') { stop(); const q = [...a.querySelectorAll('p')].pop(); if (vide(p) && p.nextElementSibling && p.nextElementSibling.nodeName !== 'TABLE') { memoriser(); p.remove(); } curseur(q, longueur(q)); fini(); }
     }
     if (e.key === 'Delete') {
@@ -1378,8 +1467,8 @@ const Texte = (() => {
     noterSel();
     bientot();
   };
-  doc.addEventListener('input', (e) => { if (!interne && !e.isComposing) apresSaisie(e.inputType); else if (e.isComposing) bientot(); });
-  doc.addEventListener('compositionend', () => setTimeout(apresSaisie));
+  doc.addEventListener('input', (e) => { if (!interne && !e.isComposing) apresSaisie(e.inputType); else if (e.isComposing) { saisie = true; bientot(); } });
+  doc.addEventListener('compositionend', () => { saisie = false; setTimeout(apresSaisie); });
   doc.addEventListener('copy', (e) => surCopie(e, false));
   doc.addEventListener('cut', (e) => surCopie(e, true));
   doc.addEventListener('paste', (e) => { e.preventDefault(); if (image) { const im = image; choisirImage(null); apres(im); } coller(e.clipboardData); });
@@ -1436,12 +1525,12 @@ const Texte = (() => {
     if (!pinceau) return;
     setTimeout(() => {
       if (!pinceau || !dansDoc() || sel().isCollapsed || document.activeElement !== doc) return;
-      const { a, css, s, l, n } = pinceau;
+      const { a, css, s, l, n, t: taq } = pinceau;
       memoriser();
       const avant = repere(), entiers = choisis().length > 1;
       textes().forEach((t) => { isoler(t).style.cssText = `font-family:${pile(a.police)};font-size:${a.taille * (a.va ? 0.65 : 1)}pt;font-weight:${a.gras ? 700 : 400};font-style:${a.italique ? 'italic' : 'normal'};color:${a.couleur};${a.souligne || a.barre ? `text-decoration:${a.souligne ? 'underline ' : ''}${a.barre ? 'line-through' : ''};` : ''}${a.fond ? `background-color:${a.fond};` : ''}${a.va ? `vertical-align:${a.va}` : ''}`; });
       for (const p of choisis()) {
-        if (entiers || (listeTextes(p).length && sel().toString().trim() === texteP(p).replace(/\u200b/g, '').trim())) { p.style.cssText = css; for (const [k, v] of [['s', s], ['l', l], ['n', n]]) if (v) p.dataset[k] = v; else delete p.dataset[k]; }
+        if (entiers || (listeTextes(p).length && sel().toString().trim() === texteP(p).replace(/\u200b/g, '').trim())) { p.style.cssText = css; for (const [k, v] of [['s', s], ['l', l], ['n', n], ['t', taq]]) if (v) p.dataset[k] = v; else delete p.dataset[k]; }
         recoller(p);
       }
       pinceau = null;
@@ -1534,8 +1623,8 @@ const Texte = (() => {
   doc.focus({ preventScroll: true });
   curseur(paras()[0], 0);
   document.fonts?.ready.then(miseEnPage);
-  document.fonts?.addEventListener('loadingdone', () => bientot());
+  document.fonts?.addEventListener('loadingdone', () => { faits = new WeakMap(); bientot(); });
   addEventListener('resize', () => { if (dims().l * zoom > vue.clientWidth && innerWidth < 900) regler(Math.max(0.3, zoomLargeur())); });
 
-  return { doc, STYLES, PUCES, NUMEROS, IMAGES, CM, PT, ZW, PAGE0, dims, pile, allure, hexa, vide, grille, creerEq, formeSvg, taille, nouvelleImage, preparerImage, nomPolice, marque, get page() { return page; }, get nom() { return nomFichier; } };
+  return { doc, STYLES, PUCES, NUMEROS, IMAGES, CM, PT, ZW, PAGE0, dims, pile, allure, hexa, vide, grille, creerEq, formeSvg, taille, nouvelleImage, preparerImage, nomPolice, marque, separateur, get page() { return page; }, get nom() { return nomFichier; } };
 })();

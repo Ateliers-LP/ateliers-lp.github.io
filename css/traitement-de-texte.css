@@ -66,7 +66,8 @@ button,input,select{font:inherit;color:inherit}
 
 .vue{flex:1;min-height:0;overflow:auto;background:#9fb4d0;position:relative}
 .regle{position:sticky;top:0;z-index:5;display:block;margin:0 auto;height:18px;background:#dbe6f5}
-.regle text{font:9px Arial,sans-serif;fill:#1e395b}
+.regle{cursor:pointer;touch-action:none;user-select:none}
+.regle text{pointer-events:none;font:9px Arial,sans-serif;fill:#1e395b}
 .zone{position:relative;margin:12px auto 24px}
 .feuilles{position:absolute;left:0;top:0;transform-origin:0 0}
 .feuille{position:absolute;left:0;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
@@ -92,13 +93,18 @@ button,input,select{font:inherit;color:inherit}
 .texte p[data-n="1"]{--n:1}.texte p[data-n="2"]{--n:2}.texte p[data-n="3"]{--n:3}.texte p[data-n="4"]{--n:4}.texte p[data-n="5"]{--n:5}
 .texte p[data-l]::before{content:attr(data-m);display:inline-block;width:.63cm;margin-left:-.63cm;text-indent:0;white-space:nowrap}
 .texte table{border-collapse:collapse;table-layout:fixed;margin:0}
-.texte td{border:0 solid #000;padding:0 .19cm;vertical-align:top;height:1.3em}
+.texte td{border:0 solid #000;padding:0 .19cm;vertical-align:top}
 .texte img{vertical-align:baseline;max-width:none}
 .texte img[data-h=gauche]{float:left;margin:0 .32cm 0 0}
 .texte img[data-h=droite]{float:right;margin:0 0 0 .32cm}
 .texte img[data-h=libre]{position:absolute;z-index:2}
 .texte .eq{display:inline-block;padding:1.5pt 1px;white-space:nowrap}
 .texte math{font-family:"Cambria Math","Maths page",math;font-size:1.06em}
+/* suite de points, tirets ou trait avant un taquet */
+.texte span[data-p]{background:0 calc(100% - .28em) repeat-x;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.texte span[data-p=points]{background-image:radial-gradient(circle at 1px 1px,currentColor .75px,transparent 1.1px);background-size:4px 2px}
+.texte span[data-p=tirets]{background-image:linear-gradient(90deg,currentColor 60%,transparent 60%);background-size:6px 1px}
+.texte span[data-p=trait]{background-image:linear-gradient(currentColor,currentColor);background-size:6px 1px}
 /* visibles seulement pendant l'écriture */
 #doc td:not([style*="border"]){outline:1px dashed #b9c7dc;outline-offset:-1px}
 #doc .eq{cursor:pointer}

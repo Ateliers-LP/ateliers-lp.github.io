@@ -140,14 +140,16 @@ window.TexteDocx = (() => {
       const lh = p.style.lineHeight, ligne = /pt$/.test(lh) ? ` w:line="${Math.round(parseFloat(lh) * 20)}" w:lineRule="exact"` : ` w:line="${lh ? Math.round((parseFloat(lh) / 1.22) * 240) : 240}" w:lineRule="auto"`;
       const gauche = tw(parseFloat(c.marginLeft)) + (l ? 720 * (n + 1) : 0), prem = l ? -357 : tw(parseFloat(c.textIndent));
       const al = { center: 'center', right: 'right', justify: 'both' }[c.textAlign] || 'left';
-      return `<w:p><w:pPr>${s ? `<w:pStyle w:val="${s}"/>` : ''}${suivre ? '<w:keepNext/>' : ''}<w:keepLines/>${p.hasAttribute('data-sp') ? '<w:pageBreakBefore/>' : ''}<w:widowControl w:val="0"/>${num ? `<w:numPr><w:ilvl w:val="${n}"/><w:numId w:val="${num}"/></w:numPr>` : ''}${bords ? `<w:pBdr>${bords}</w:pBdr>` : ''}${fond ? `<w:shd w:val="clear" w:color="auto" w:fill="${fond.slice(1).toUpperCase()}"/>` : ''}<w:spacing w:before="${tw(Math.max(0, mt - ptBas(avant)))}" w:after="${tw(parseFloat(c.marginBottom))}"${ligne}/><w:ind w:left="${gauche}" ${prem < 0 ? `w:hanging="${-prem}"` : `w:firstLine="${prem}"`}/><w:jc w:val="${al}"/><w:rPr>${rpr(T.allure(p.querySelector('span:not(.eq):last-of-type') && T.vide(p) ? p.querySelector('span') : p))}</w:rPr></w:pPr>${await contenu(p)}</w:p>`;
+      const taquets = p.dataset.t ? `<w:tabs>${p.dataset.t.split(' ').map((t) => /^([lcrd])(\d+)(.?)$/.exec(t)).filter(Boolean).sort((a, b) => a[2] - b[2]).map((t) => `<w:tab w:val="${{ l: 'left', c: 'center', r: 'right', d: 'decimal' }[t[1]]}"${t[3] ? ` w:leader="${{ '.': 'dot', '-': 'hyphen', _: 'underscore' }[t[3]]}"` : ''} w:pos="${t[2]}"/>`).join('')}</w:tabs>` : '';
+      return `<w:p><w:pPr>${s ? `<w:pStyle w:val="${s}"/>` : ''}${suivre ? '<w:keepNext/>' : ''}<w:keepLines/>${p.hasAttribute('data-sp') || p.matches('table[data-sp]>tbody>tr:first-child>td:first-child>p:first-child') ? '<w:pageBreakBefore/>' : ''}<w:widowControl w:val="0"/>${num ? `<w:numPr><w:ilvl w:val="${n}"/><w:numId w:val="${num}"/></w:numPr>` : ''}${bords ? `<w:pBdr>${bords}</w:pBdr>` : ''}${fond ? `<w:shd w:val="clear" w:color="auto" w:fill="${fond.slice(1).toUpperCase()}"/>` : ''}${taquets}<w:spacing w:before="${tw(Math.max(0, mt - ptBas(avant)))}" w:after="${tw(parseFloat(c.marginBottom))}"${ligne}/><w:ind w:left="${gauche}" ${prem < 0 ? `w:hanging="${-prem}"` : `w:firstLine="${prem}"`}/><w:jc w:val="${al}"/><w:rPr>${rpr(T.allure(p.querySelector('span:not(.eq):last-of-type') && T.vide(p) ? p.querySelector('span') : p))}</w:rPr></w:pPr>${await contenu(p)}</w:p>`;
     };
     const paragraphes = async (bloc, suivre) => { liste = {}; let s = ''; for (const p of bloc.children) if (p.nodeName === 'P') s += await para(p, p.previousElementSibling, suivre); return s; };
     const tableau = async (t) => {
       const g = T.grille(t), l = [...t.querySelectorAll('col')].map((c) => tw(parseFloat(c.style.width))), entier = t.getBoundingClientRect().height < d.haut * 0.98;
       let s = `<w:tbl><w:tblPr><w:tblW w:w="${l.reduce((a, b) => a + b, 0)}" w:type="dxa"/><w:tblInd w:w="0" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="108" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${l.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`;
       for (let r = 0; r < g.length; r++) {
-        s += '<w:tr><w:trPr><w:cantSplit/></w:trPr>';
+        const ht = parseFloat(t.rows[r].style.height);
+        s += `<w:tr><w:trPr><w:cantSplit/>${ht ? `<w:trHeight w:val="${tw(ht)}" w:hRule="atLeast"/>` : ''}</w:trPr>`;
         for (let c = 0; c < g[r].length;) {
           const x = g[r][c], debut = r === 0 || g[r - 1][c] !== x, st = getComputedStyle(x), b = lireBords(x), fond = T.hexa(st.backgroundColor);
           s += `<w:tc><w:tcPr><w:tcW w:w="${l.slice(c, c + x.colSpan).reduce((a, v) => a + v, 0)}" w:type="dxa"/>${x.colSpan > 1 ? `<w:gridSpan w:val="${x.colSpan}"/>` : ''}${x.rowSpan > 1 ? (debut ? '<w:vMerge w:val="restart"/>' : '<w:vMerge/>') : ''}<w:tcBorders>${bord('top', b, 'Top', 0)}${bord('left', b, 'Left', 0)}${bord('bottom', b, 'Bottom', 0)}${bord('right', b, 'Right', 0)}</w:tcBorders>${fond ? `<w:shd w:val="clear" w:color="auto" w:fill="${fond.slice(1).toUpperCase()}"/>` : ''}${st.verticalAlign === 'middle' ? '<w:vAlign w:val="center"/>' : st.verticalAlign === 'bottom' ? '<w:vAlign w:val="bottom"/>' : ''}</w:tcPr>${debut ? await paragraphes(x, entier && r < g.length - 1) : '<w:p/>'}</w:tc>`;
@@ -168,7 +170,7 @@ window.TexteDocx = (() => {
     for (const [e, nom, balise] of [[page.tete, 'header', 'hdr'], [page.pied, 'footer', 'ftr']]) {
       if (!e.t && !e.n) continue;
       const num = e.n === 'n' ? champ('PAGE') : e.n === 'nt' ? texte('Page ', base) + champ('PAGE') + texte(' sur ', base) + champ('NUMPAGES') : '';
-      fichiers.push([`word/${nom}1.xml`, `${ENTETE}<w:${balise} xmlns:w="${W}" xmlns:r="${R}"><w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="${e.a}"/></w:pPr>${texte(e.t + (e.t && num ? '  –  ' : ''), base)}${num}</w:p></w:${balise}>`]);
+      fichiers.push([`word/${nom}1.xml`, `${ENTETE}<w:${balise} xmlns:w="${W}" xmlns:r="${R}"><w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="${e.a}"/></w:pPr>${texte(e.t + (e.t && num ? T.separateur(e.t) : ''), base)}${num}</w:p></w:${balise}>`]);
       parties.push([`/word/${nom}1.xml`, TYPE + nom + '+xml']);
       refs += `<w:${nom}Reference w:type="default" r:id="${rel(nom, nom + '1.xml')}"/>`;
     }
@@ -240,14 +242,16 @@ window.TexteDocx = (() => {
       const f = coul(at(enfant(n, 'shd'), 'fill')); if (f !== undefined) a.fond = f;
       const b = enfant(n, 'pBdr'); if (b) { a.bords = {}; for (const [k, c] of [['top', 'borderTop'], ['bottom', 'borderBottom'], ['left', 'borderLeft'], ['right', 'borderRight']]) { const v = lireBord(enfant(b, k)); if (v) a.bords[c] = v; } }
       const sp = oui(n, 'pageBreakBefore'); if (sp !== undefined) a.sp = sp;
-      if (enfants(enfant(n, 'tabs'), 'tab').some((t) => at(t, 'val') !== 'clear')) notes.add('Les taquets de tabulation : les tabulations avancent de 1,25 cm en 1,25 cm.');
+      const tabs = enfants(enfant(n, 'tabs'), 'tab');
+      if (tabs.length) a.taquets = Object.fromEntries(tabs.map((t) => [Math.round(+at(t, 'pos')), { type: { clear: '', bar: '', center: 'c', right: 'r', end: 'r', decimal: 'd' }[at(t, 'val')] ?? 'l', suite: { dot: '.', middleDot: '.', hyphen: '-', underscore: '_', heavy: '_' }[at(t, 'leader')] || '' }]));
       return a;
     };
+    const cumul = (...l) => { const o = Object.assign({}, ...l); if (o.taquets) o.taquets = Object.assign({}, ...l.map((x) => x.taquets)); return o; }; // les taquets s'ajoutent d'un niveau à l'autre
     const styles = {};
     let defautP = '';
     for (const s of enfants(xStyles, 'style')) { const id = at(s, 'styleId'); styles[id] = s; if (at(s, 'type') === 'paragraph' && at(s, 'default') === '1') defautP = id; }
     const dd = enfant(xStyles, 'docDefaults'), base = { r: { police: 'Times New Roman', taille: 10, couleur: 'auto', ...lireR(enfant(dd, 'rPrDefault', 'rPr')) }, p: lireP(enfant(dd, 'pPrDefault', 'pPr')) }, cache = {};
-    const style = (id, vus = []) => { if (!id || !styles[id] || vus.includes(id)) return { r: {}, p: {} }; if (cache[id]) return cache[id]; const s = styles[id], b = style(val(s, 'basedOn'), [...vus, id]); return (cache[id] = { r: { ...b.r, ...lireR(enfant(s, 'rPr')) }, p: { ...b.p, ...lireP(enfant(s, 'pPr')) } }); };
+    const style = (id, vus = []) => { if (!id || !styles[id] || vus.includes(id)) return { r: {}, p: {} }; if (cache[id]) return cache[id]; const s = styles[id], b = style(val(s, 'basedOn'), [...vus, id]); return (cache[id] = { r: { ...b.r, ...lireR(enfant(s, 'rPr')) }, p: cumul(b.p, lireP(enfant(s, 'pPr'))) }); };
     const connu = (id) => { if (STYLES[id]) return id; const n = (val(styles[id], 'name') || '').toLowerCase(); return { title: 'titre', titre: 'titre', subtitle: 'soustitre', 'heading 1': 'titre1', 'heading 2': 'titre2' }[n] || ''; };
 
     // Listes
@@ -346,16 +350,21 @@ window.TexteDocx = (() => {
     const para = async (n) => {
       const pp = enfant(n, 'pPr'), id = val(pp, 'pStyle') || defautP, s = connu(id), st = style(id);
       const numStyle = st.p.num, direct = lireP(pp), num = direct.num ?? numStyle, niv = direct.niv ?? st.p.niv ?? 0, lv = num && num !== '0' ? listes[num]?.[niv] : null;
-      const P = { ...base.p, ...st.p, ...(lv ? lv.p : {}), ...direct }, S = STYLES[s];
+      const P = cumul(base.p, st.p, lv ? lv.p : {}, direct), S = STYLES[s];
       // Couleur « automatique » : blanche sur un fond foncé, noire sinon.
       const f = P.fond || fondCellule, fonce = f && [0.3, 0.59, 0.11].reduce((t, k, i) => t + k * parseInt(f.slice(1 + 2 * i, 3 + 2 * i), 16), 0) < 85;
-      const fixer = (a) => (a.couleur === 'auto' ? { ...a, couleur: fonce ? '#ffffff' : '#000000' } : a), r = fixer({ ...base.r, ...st.r });
+      const fixer = (a) => (a.couleur === 'auto' ? { ...a, couleur: fonce ? '#ffffff' : '#000000' } : a), r = { ...fixer({ ...base.r, ...st.r }) };
       const marqueR = fixer({ ...r, ...lireR(enfant(pp, 'rPr')) });
       const l = (await morceaux(n, { r, champ, lien: null })).map((m) => (m.a ? { ...m, a: fixer(m.a) } : m));
+      // Tout le texte a la même police ou la même taille : le paragraphe la prend, sinon ses lignes seraient trop hautes.
+      const as = l.filter((m) => m.a).map((m) => m.a);
+      for (const k of ['police', 'taille']) if (as.length && as.every((a) => a[k] === as[0][k])) r[k] = as[0][k];
       const rs = { ...S, gras: !!S.gras, italique: !!S.italique };
       const faire = () => {
         const p = document.createElement('p');
         if (s) p.dataset.s = s;
+        const taq = Object.entries(P.taquets || {}).filter(([x, t]) => t.type && +x > 0).map(([x, t]) => t.type + x + t.suite).join(' ');
+        if (taq && (direct.taquets || l.some((m) => m.t === '\t'))) p.dataset.t = taq;
         let c = css(r, rs);
         if (P.al) c += `;text-align:${P.al}`;
         if (P.fond) c += `;background-color:${P.fond}`;
@@ -405,6 +414,8 @@ window.TexteDocx = (() => {
     const champ = 0;
     let fondCellule = '';
     const tableau = async (n) => {
+      const sautTableau = sautAvant;
+      sautAvant = false;
       const pr = enfant(n, 'tblPr'), t = document.createElement('table'), tb = document.createElement('tbody'), cg = document.createElement('colgroup');
       const bordsStyle = (id, vus = []) => (!id || vus.includes(id) || !styles[id] ? null : enfant(styles[id], 'tblPr', 'tblBorders') || bordsStyle(val(styles[id], 'basedOn'), [...vus, id]));
       const idSt = val(pr, 'tblStyle');
@@ -417,7 +428,8 @@ window.TexteDocx = (() => {
       const nc = Math.max(l.length, 1), ouvertes = [];
       const lignes = [];
       for (const [r, tr] of rangs.entries()) {
-        const ligne = document.createElement('tr');
+        const ligne = document.createElement('tr'), ht = +val(tr, 'trPr', 'trHeight') || 0;
+        if (ht) ligne.style.height = (ht / 15).toFixed(1) + 'px';
         let c = +(val(tr, 'trPr', 'gridBefore') || 0);
         for (let i = 0; i < c; i++) { const v = document.createElement('td'), p = document.createElement('p'); p.append(document.createElement('br')); v.append(p); ligne.append(v); ouvertes[i] = null; }
         const tcs = [];
@@ -449,6 +461,8 @@ window.TexteDocx = (() => {
       for (const x of l) { const c = document.createElement('col'); c.style.width = x + 'px'; cg.append(c); }
       t.style.width = l.reduce((a, b) => a + b, 0) + 'px';
       t.append(cg, tb);
+      if (sautTableau || tb.querySelector('tr:first-child p[data-sp]')) t.dataset.sp = '1';
+      tb.querySelectorAll('p[data-sp]').forEach((p) => p.removeAttribute('data-sp'));
       if (['center', 'right'].includes(val(pr, 'jc')) && total < max * 0.97) notes.add('La position des tableaux centrés ou à droite : ils sont placés à gauche.');
       return t;
     };
@@ -499,7 +513,7 @@ window.TexteDocx = (() => {
           if (x.localName === 't' && !x.closest('fldSimple') && !(dansChamp && (!resultat || /\b(NUM)?PAGES?\b/.test(code)))) t += x.textContent;
           if (x.localName === 'tab' && x.parentNode.localName === 'r') t += '   ';
         }
-        if (h.getElementsByTagNameNS(W, 'drawing').length || h.getElementsByTagNameNS(W, 'tbl').length || h.getElementsByTagNameNS(W, 'pict').length || enfants(h, 'p').length > 1) notes.add('La présentation des en-têtes et pieds de page : seul leur texte est repris.');
+        if (h.getElementsByTagNameNS(W, 'drawing').length || h.getElementsByTagNameNS(W, 'tbl').length || h.getElementsByTagNameNS(W, 'pict').length || [...h.getElementsByTagNameNS(W, 'tab')].some((x) => x.parentNode.localName === 'r') || enfants(h, 'p').length > 1) notes.add('La présentation des en-têtes et pieds de page : seul leur texte est repris.');
         t = t.trim();
         let k, n = '';
         if ((k = /^(.*?)(?:\s+–\s+)?Page \u0001 sur \u0002$/s.exec(t))) { t = k[1]; n = 'nt'; } else if ((k = /^(.*?)(?:\s+–\s+)?\u0001$/s.exec(t))) { t = k[1]; n = 'n'; } else if (/[\u0001\u0002]/.test(t)) { t = t.replace(/[\u0001\u0002]/g, ''); n = 'n'; notes.add('La place du numéro de page : il est mis à la fin.'); }
