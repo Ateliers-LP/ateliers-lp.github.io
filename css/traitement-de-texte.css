@@ -73,6 +73,7 @@ button,input,select{font:inherit;color:inherit}
 .feuille{position:absolute;left:0;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
 .cadre{position:absolute;inset:24pt;pointer-events:none}
 .he,.pi{position:absolute;color:#595959;font:11pt Calibri,Carlito,sans-serif;white-space:pre-wrap;overflow:hidden}
+#doc,.imp .texte{isolation:isolate}
 #doc{position:absolute;outline:0}
 #calque{position:absolute;left:0;top:0;width:0;height:0}
 .status{flex:none;display:flex;justify-content:space-between;gap:10px;background:linear-gradient(#d9e5f5,#c3d6ee);border-top:1px solid #8ea9cf;padding:2px 10px;color:#1e395b;font-size:12.5px}
@@ -98,6 +99,10 @@ button,input,select{font:inherit;color:inherit}
 .texte img[data-h=gauche]{float:left;margin:0 .32cm 0 0}
 .texte img[data-h=droite]{float:right;margin:0 0 0 .32cm}
 .texte img[data-h=libre]{position:absolute;z-index:2}
+.texte img[data-r]{z-index:-1}
+.texte table[data-h=gauche]{float:left;margin-right:.32cm}
+.texte table[data-h=droite]{float:right;margin-left:.32cm}
+.texte p[data-v]{clear:both}
 .texte .eq{display:inline-block;padding:1.5pt 1px;white-space:nowrap}
 .texte math{font-family:"Cambria Math","Maths page",math;font-size:1.06em}
 /* suite de points, tirets ou trait avant un taquet */
@@ -111,7 +116,7 @@ button,input,select{font:inherit;color:inherit}
 #doc .eq:hover{background:#e3edf9}
 #doc img{cursor:pointer}
 .marques p::after{content:"¶";color:#3b6ea5}
-.marques p[data-sp]{box-shadow:0 -1px 0 #3b6ea5}
+.marques p[data-sp],.marques p[data-sec]{box-shadow:0 -1px 0 #3b6ea5}
 .poignee{position:absolute;width:11px;height:11px;background:#fff;border:1px solid #1f497d;z-index:4}
 .contour{position:absolute;border:1px dashed #1f497d;pointer-events:none;z-index:3}
 .selcel{position:absolute;background:rgba(59,110,165,.28);pointer-events:none}
@@ -157,7 +162,7 @@ dialog .err{color:#a00000;font-weight:700}
 html,body{height:auto;background:#fff}
 body>:not(#impression){display:none!important}
 #impression{display:block}
-.imp{position:relative;overflow:hidden;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp{position:relative;overflow:hidden;contain:strict;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .imp:last-child{break-after:auto}
 .imp .texte{position:absolute}
 }

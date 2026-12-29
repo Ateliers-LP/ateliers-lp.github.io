@@ -91,7 +91,7 @@ window.TexteDocx = (() => {
   };
 
   const ecrire = async () => {
-    const page = T.page, d = T.dims(), fichiers = [], rels = [], exts = new Set(), nums = [];
+    const S = T.sections(), page = S[0].c, fichiers = [], rels = [], exts = new Set(), nums = [];
     const rel = (type, cible, ext) => { rels.push(`<Relationship Id="rId${rels.length + 1}" Type="${R}/${type}" Target="${xml(cible)}"${ext ? ' TargetMode="External"' : ''}/>`); return `rId${rels.length}`; };
     rel('styles', 'styles.xml'); rel('numbering', 'numbering.xml'); rel('settings', 'settings.xml');
     let nImages = 0;
@@ -106,8 +106,8 @@ window.TexteDocx = (() => {
       const g = `<a:graphic xmlns:a="${NS}drawingml/2006/main"><a:graphicData uri="${NS}drawingml/2006/picture"><pic:pic xmlns:pic="${NS}drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${no}" name="Image ${no}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext ${ext}/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>`;
       const hab = im.dataset.h;
       if (!hab) return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent ${ext}/>${props}${g}</wp:inline></w:drawing></w:r>`;
-      const libre = hab === 'libre', p = im.closest('p'), x = libre ? (parseFloat(im.style.left) || 0) + parseFloat(getComputedStyle(p).marginLeft) : 0, y = libre ? parseFloat(im.style.top) || 0 : 0;
-      return `<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="115200" distR="115200" simplePos="0" relativeHeight="${1000 + no}" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="column">${libre ? `<wp:posOffset>${Math.round(x * EMU)}</wp:posOffset>` : `<wp:align>${hab === 'droite' ? 'right' : 'left'}</wp:align>`}</wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>${Math.round(y * EMU)}</wp:posOffset></wp:positionV><wp:extent ${ext}/>${libre ? '<wp:wrapNone/>' : '<wp:wrapSquare wrapText="bothSides"/>'}${props}${g}</wp:anchor></w:drawing></w:r>`;
+      const libre = hab === 'libre', p = im.closest('p'), a = T.placeDe(im), b = T.placeDe(p), cote = !libre && !im.style.marginLeft && !im.style.marginRight, x = a.x - b.x + parseFloat(getComputedStyle(p).marginLeft), y = libre || im.style.marginTop ? a.y - b.y : 0, seule = hab === 'gauche' && im.style.marginRight;
+      return `<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="115200" distR="115200" simplePos="0" relativeHeight="${1000 + no}" behindDoc="${im.dataset.r ? 1 : 0}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="column">${!cote ? `<wp:posOffset>${Math.round(x * EMU)}</wp:posOffset>` : `<wp:align>${hab === 'droite' ? 'right' : 'left'}</wp:align>`}</wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>${Math.round(y * EMU)}</wp:posOffset></wp:positionV><wp:extent ${ext}/>${libre ? '<wp:wrapNone/>' : seule ? '<wp:wrapTopAndBottom/>' : '<wp:wrapSquare wrapText="bothSides"/>'}${props}${g}</wp:anchor></w:drawing></w:r>`;
     };
     const texte = (t, a) => t.replaceAll(ZW, '').split(/(\t|\n)/).filter(Boolean).map((x) => `<w:r><w:rPr>${rpr(a)}</w:rPr>${x === '\t' ? '<w:tab/>' : x === '\n' ? '<w:br/>' : `<w:t xml:space="preserve">${xml(x)}</w:t>`}</w:r>`).join('');
     const contenu = async (n) => {
@@ -121,7 +121,7 @@ window.TexteDocx = (() => {
       return s;
     };
     let liste = {}; // listes numérotées en cours dans le bloc
-    const para = async (p, avant, suivre) => {
+    const para = async (p, avant, sect = '') => {
       const c = getComputedStyle(p), l = p.dataset.l, n = +p.dataset.n || 0, s = p.dataset.s || '';
       let num = '';
       if (!l) liste = {}; else {
@@ -141,18 +141,20 @@ window.TexteDocx = (() => {
       const gauche = tw(parseFloat(c.marginLeft)) + (l ? 720 * (n + 1) : 0), prem = l ? -357 : tw(parseFloat(c.textIndent));
       const al = { center: 'center', right: 'right', justify: 'both' }[c.textAlign] || 'left';
       const taquets = p.dataset.t ? `<w:tabs>${p.dataset.t.split(' ').map((t) => /^([lcrd])(\d+)(.?)$/.exec(t)).filter(Boolean).sort((a, b) => a[2] - b[2]).map((t) => `<w:tab w:val="${{ l: 'left', c: 'center', r: 'right', d: 'decimal' }[t[1]]}"${t[3] ? ` w:leader="${{ '.': 'dot', '-': 'hyphen', _: 'underscore' }[t[3]]}"` : ''} w:pos="${t[2]}"/>`).join('')}</w:tabs>` : '';
-      return `<w:p><w:pPr>${s ? `<w:pStyle w:val="${s}"/>` : ''}${suivre ? '<w:keepNext/>' : ''}<w:keepLines/>${p.hasAttribute('data-sp') || p.matches('table[data-sp]>tbody>tr:first-child>td:first-child>p:first-child') ? '<w:pageBreakBefore/>' : ''}<w:widowControl w:val="0"/>${num ? `<w:numPr><w:ilvl w:val="${n}"/><w:numId w:val="${num}"/></w:numPr>` : ''}${bords ? `<w:pBdr>${bords}</w:pBdr>` : ''}${fond ? `<w:shd w:val="clear" w:color="auto" w:fill="${fond.slice(1).toUpperCase()}"/>` : ''}${taquets}<w:spacing w:before="${tw(Math.max(0, mt - ptBas(avant)))}" w:after="${tw(parseFloat(c.marginBottom))}"${ligne}/><w:ind w:left="${gauche}" ${prem < 0 ? `w:hanging="${-prem}"` : `w:firstLine="${prem}"`}/><w:jc w:val="${al}"/><w:rPr>${rpr(T.allure(p.querySelector('span:not(.eq):last-of-type') && T.vide(p) ? p.querySelector('span') : p))}</w:rPr></w:pPr>${await contenu(p)}</w:p>`;
+      return `<w:p><w:pPr>${s ? `<w:pStyle w:val="${s}"/>` : ''}<w:keepLines/>${p.hasAttribute('data-sp') || p.matches('table[data-sp]>tbody>tr:first-child>td:first-child>p:first-child') ? '<w:pageBreakBefore/>' : ''}<w:widowControl w:val="0"/>${num ? `<w:numPr><w:ilvl w:val="${n}"/><w:numId w:val="${num}"/></w:numPr>` : ''}${bords ? `<w:pBdr>${bords}</w:pBdr>` : ''}${fond ? `<w:shd w:val="clear" w:color="auto" w:fill="${fond.slice(1).toUpperCase()}"/>` : ''}${taquets}<w:spacing w:before="${tw(Math.max(0, mt - ptBas(avant)))}" w:after="${tw(parseFloat(c.marginBottom))}"${ligne}/><w:ind w:left="${gauche}" w:right="${tw(p.style.marginRight ? parseFloat(p.style.marginRight) * CM : 0)}" ${prem < 0 ? `w:hanging="${-prem}"` : `w:firstLine="${prem}"`}/><w:jc w:val="${al}"/><w:rPr>${rpr(T.allure(p.querySelector('span:not(.eq):last-of-type') && T.vide(p) ? p.querySelector('span') : p))}</w:rPr>${sect}</w:pPr>${await contenu(p)}</w:p>`;
     };
-    const paragraphes = async (bloc, suivre) => { liste = {}; let s = ''; for (const p of bloc.children) if (p.nodeName === 'P') s += await para(p, p.previousElementSibling, suivre); return s; };
+    const paragraphes = async (bloc) => { liste = {}; let s = ''; for (const p of bloc.children) { if (p.nodeName === 'P') s += await para(p, p.previousElementSibling); else if (p.nodeName === 'TABLE') { liste = {}; s += await tableau(p); liste = {}; } } return s; };
     const tableau = async (t) => {
-      const g = T.grille(t), l = [...t.querySelectorAll('col')].map((c) => tw(parseFloat(c.style.width))), entier = t.getBoundingClientRect().height < d.haut * 0.98;
-      let s = `<w:tbl><w:tblPr><w:tblW w:w="${l.reduce((a, b) => a + b, 0)}" w:type="dxa"/><w:tblInd w:w="0" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="108" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${l.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`;
+      const g = T.grille(t), l = [...t.querySelector('colgroup').children].map((c) => tw(parseFloat(c.style.width)));
+      const total = l.reduce((a, b) => a + b, 0), ml = t.style.marginLeft, retrait = ml === 'auto' ? 0 : tw(parseFloat(ml) || 0), hab = t.dataset.h;
+      const flotte = hab ? `<w:tblpPr w:leftFromText="181" w:rightFromText="181" w:vertAnchor="text" w:horzAnchor="text" ${hab === 'droite' && !parseFloat(t.style.marginRight) ? 'w:tblpXSpec="right"' : `w:tblpX="${(hab === 'droite' ? tw(T.placeDans(t.parentNode) - parseFloat(t.style.marginRight)) - total : retrait) || 1}"`} w:tblpY="1"/>` : '';
+      let s = `<w:tbl><w:tblPr>${flotte}<w:tblW w:w="${total}" w:type="dxa"/>${ml === 'auto' ? `<w:jc w:val="${t.style.marginRight === 'auto' ? 'center' : 'right'}"/>` : ''}<w:tblInd w:w="${hab ? 0 : retrait}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="108" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${l.map((x) => `<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`;
       for (let r = 0; r < g.length; r++) {
         const ht = parseFloat(t.rows[r].style.height);
-        s += `<w:tr><w:trPr><w:cantSplit/>${ht ? `<w:trHeight w:val="${tw(ht)}" w:hRule="atLeast"/>` : ''}</w:trPr>`;
+        s += `<w:tr><w:trPr>${t.rows[r].dataset.k ? '<w:cantSplit/>' : ''}${ht ? `<w:trHeight w:val="${tw(ht)}" w:hRule="atLeast"/>` : ''}</w:trPr>`;
         for (let c = 0; c < g[r].length;) {
           const x = g[r][c], debut = r === 0 || g[r - 1][c] !== x, st = getComputedStyle(x), b = lireBords(x), fond = T.hexa(st.backgroundColor);
-          s += `<w:tc><w:tcPr><w:tcW w:w="${l.slice(c, c + x.colSpan).reduce((a, v) => a + v, 0)}" w:type="dxa"/>${x.colSpan > 1 ? `<w:gridSpan w:val="${x.colSpan}"/>` : ''}${x.rowSpan > 1 ? (debut ? '<w:vMerge w:val="restart"/>' : '<w:vMerge/>') : ''}<w:tcBorders>${bord('top', b, 'Top', 0)}${bord('left', b, 'Left', 0)}${bord('bottom', b, 'Bottom', 0)}${bord('right', b, 'Right', 0)}</w:tcBorders>${fond ? `<w:shd w:val="clear" w:color="auto" w:fill="${fond.slice(1).toUpperCase()}"/>` : ''}${st.verticalAlign === 'middle' ? '<w:vAlign w:val="center"/>' : st.verticalAlign === 'bottom' ? '<w:vAlign w:val="bottom"/>' : ''}</w:tcPr>${debut ? await paragraphes(x, entier && r < g.length - 1) : '<w:p/>'}</w:tc>`;
+          s += `<w:tc><w:tcPr><w:tcW w:w="${l.slice(c, c + x.colSpan).reduce((a, v) => a + v, 0)}" w:type="dxa"/>${x.colSpan > 1 ? `<w:gridSpan w:val="${x.colSpan}"/>` : ''}${x.rowSpan > 1 ? (debut ? '<w:vMerge w:val="restart"/>' : '<w:vMerge/>') : ''}<w:tcBorders>${bord('top', b, 'Top', 0)}${bord('left', b, 'Left', 0)}${bord('bottom', b, 'Bottom', 0)}${bord('right', b, 'Right', 0)}</w:tcBorders>${fond ? `<w:shd w:val="clear" w:color="auto" w:fill="${fond.slice(1).toUpperCase()}"/>` : ''}${x.style.padding || x.style.paddingLeft ? `<w:tcMar>${[['top', 'Top'], ['left', 'Left'], ['bottom', 'Bottom'], ['right', 'Right']].map(([n, k]) => `<w:${n} w:w="${tw(parseFloat(x.style['padding' + k]) || 0)}" w:type="dxa"/>`).join('')}</w:tcMar>` : ''}${st.verticalAlign === 'middle' ? '<w:vAlign w:val="center"/>' : st.verticalAlign === 'bottom' ? '<w:vAlign w:val="bottom"/>' : ''}</w:tcPr>${debut ? await paragraphes(x) : '<w:p/>'}</w:tc>`;
           c += x.colSpan;
         }
         s += '</w:tr>';
@@ -160,26 +162,33 @@ window.TexteDocx = (() => {
       return s + '</w:tbl>';
     };
 
-    let corps = '';
-    for (const b of [...T.doc.children]) corps += b.nodeName === 'TABLE' ? ((liste = {}), await tableau(b)) : await para(b, b.previousElementSibling);
-
     // En-tête et pied de page
     const base = { police: 'Calibri', taille: 11, couleur: '#595959' }, champ = (c) => `<w:r><w:rPr>${rpr(base)}</w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr>${rpr(base)}</w:rPr><w:instrText xml:space="preserve"> ${c} </w:instrText></w:r><w:r><w:rPr>${rpr(base)}</w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr>${rpr(base)}</w:rPr><w:t>1</w:t></w:r><w:r><w:rPr>${rpr(base)}</w:rPr><w:fldChar w:fldCharType="end"/></w:r>`;
-    const parties = [];
+    const parties = [], proprietes = S.map(({ c: page }, k) => {
+    const d = T.dims(page), numero = k ? JSON.parse(S[k].b.dataset.sec).np : page.np;
     let refs = '';
-    for (const [e, nom, balise] of [[page.tete, 'header', 'hdr'], [page.pied, 'footer', 'ftr']]) {
-      if (!e.t && !e.n) continue;
+    for (const [e, nom, balise, avant] of [[page.tete, 'header', 'hdr', S[k - 1]?.c.tete], [page.pied, 'footer', 'ftr', S[k - 1]?.c.pied]]) {
+      // Sans mention, une section garde l'en-tête de la précédente.
+      if (k ? JSON.stringify(e) === JSON.stringify(avant) : !e.t && !e.n) continue;
+      const no = parties.length + 1;
       const num = e.n === 'n' ? champ('PAGE') : e.n === 'nt' ? texte('Page ', base) + champ('PAGE') + texte(' sur ', base) + champ('NUMPAGES') : '';
-      fichiers.push([`word/${nom}1.xml`, `${ENTETE}<w:${balise} xmlns:w="${W}" xmlns:r="${R}"><w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="${e.a}"/></w:pPr>${texte(e.t + (e.t && num ? T.separateur(e.t) : ''), base)}${num}</w:p></w:${balise}>`]);
-      parties.push([`/word/${nom}1.xml`, TYPE + nom + '+xml']);
-      refs += `<w:${nom}Reference w:type="default" r:id="${rel(nom, nom + '1.xml')}"/>`;
+      fichiers.push([`word/${nom}${no}.xml`, `${ENTETE}<w:${balise} xmlns:w="${W}" xmlns:r="${R}"><w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="${e.a}"/></w:pPr>${texte(e.t + (e.t && num ? T.separateur(e.t) : ''), base)}${num}</w:p></w:${balise}>`]);
+      parties.push([`/word/${nom}${no}.xml`, TYPE + nom + '+xml']);
+      refs += `<w:${nom}Reference w:type="default" r:id="${rel(nom, `${nom}${no}.xml`)}"/>`;
     }
     let cadre = '';
     if (page.cadre) {
       const [e, st, c] = page.cadre.split(' '), sz = Math.round((parseFloat(e) * 8) / (st === 'double' ? 3 : 1));
       cadre = `<w:pgBorders w:offsetFrom="page">${['top', 'left', 'bottom', 'right'].map((k) => `<w:${k} w:val="${st === 'double' ? 'double' : 'single'}" w:sz="${sz}" w:space="24" w:color="${c.slice(1).toUpperCase()}"/>`).join('')}</w:pgBorders>`;
     }
-    const sect = `<w:sectPr>${refs}<w:pgSz w:w="${page.o === 'p' ? 11906 : 16838}" w:h="${page.o === 'p' ? 16838 : 11906}"${page.o === 'l' ? ' w:orient="landscape"' : ''}/><w:pgMar w:top="${tw(d.mh)}" w:right="${tw(d.md)}" w:bottom="${tw(d.mb)}" w:left="${tw(d.mg)}" w:header="708" w:footer="708" w:gutter="0"/>${cadre}</w:sectPr>`;
+    return `<w:sectPr>${refs}<w:pgSz w:w="${page.o === 'p' ? 11906 : 16838}" w:h="${page.o === 'p' ? 16838 : 11906}"${page.o === 'l' ? ' w:orient="landscape"' : ''}/><w:pgMar w:top="${tw(d.mh)}" w:right="${tw(d.md)}" w:bottom="${tw(d.mb)}" w:left="${tw(d.mg)}" w:header="708" w:footer="708" w:gutter="0"/>${cadre}${numero ? `<w:pgNumType w:start="${numero}"/>` : ''}</w:sectPr>`;
+    });
+    const sect = proprietes[S.length - 1];
+    let corps = '', k = 0;
+    for (const b of [...T.doc.children]) {
+      if (S[k + 1]?.b === b) k++;
+      if (b.nodeName === 'TABLE') { liste = {}; corps += await tableau(b); } else corps += await para(b, b.previousElementSibling, S[k + 1] && S[k + 1].b === b.nextElementSibling ? proprietes[k] : '');
+    }
     fichiers.unshift(['word/document.xml', `${ENTETE}<w:document xmlns:w="${W}" xmlns:r="${R}" xmlns:m="${M}" xmlns:wp="${NS}drawingml/2006/wordprocessingDrawing"><w:body>${corps}${sect}</w:body></w:document>`]);
 
     const vrai = (v) => ({ police: v.police, taille: v.taille, couleur: v.couleur, gras: v.gras, italique: v.italique });
@@ -235,12 +244,13 @@ window.TexteDocx = (() => {
       if (!n) return a;
       const jc = val(n, 'jc'); if (jc) a.al = { center: 'center', right: 'right', end: 'right', both: 'justify', distribute: 'justify' }[jc] || '';
       const s = enfant(n, 'spacing');
-      if (s) { for (const [k, x] of [['avant', 'before'], ['apres', 'after']]) if (at(s, x) !== null) a[k] = +at(s, x) / 20; if (at(s, 'line') !== null) a.ligne = [+at(s, 'line'), at(s, 'lineRule') || 'auto']; }
+      if (s) { for (const [k, x] of [['avant', 'before'], ['apres', 'after']]) if (at(s, x) !== null) a[k] = +at(s, x) / 20; for (const [k, x] of [['avant', 'beforeAutospacing'], ['apres', 'afterAutospacing']]) if (at(s, x) !== null) a['auto' + k] = ['1', 'true', 'on'].includes(at(s, x)); if (at(s, 'line') !== null) a.ligne = [+at(s, 'line'), at(s, 'lineRule') || 'auto']; }
       const i = enfant(n, 'ind');
-      if (i) { const g = at(i, 'left') ?? at(i, 'start'); if (g !== null) a.gauche = +g / 20; if (at(i, 'hanging') !== null) a.prem = -at(i, 'hanging') / 20; else if (at(i, 'firstLine') !== null) a.prem = +at(i, 'firstLine') / 20; }
+      if (i) { const g = at(i, 'left') ?? at(i, 'start'); if (g !== null) a.gauche = +g / 20; const d = at(i, 'right') ?? at(i, 'end'); if (d !== null) a.droite = +d / 20; if (at(i, 'hanging') !== null) a.prem = -at(i, 'hanging') / 20; else if (at(i, 'firstLine') !== null) a.prem = +at(i, 'firstLine') / 20; }
       const num = enfant(n, 'numPr'); if (num) { if (val(num, 'numId') !== null) a.num = val(num, 'numId'); if (val(num, 'ilvl') !== null) a.niv = +val(num, 'ilvl'); }
       const f = coul(at(enfant(n, 'shd'), 'fill')); if (f !== undefined) a.fond = f;
       const b = enfant(n, 'pBdr'); if (b) { a.bords = {}; for (const [k, c] of [['top', 'borderTop'], ['bottom', 'borderBottom'], ['left', 'borderLeft'], ['right', 'borderRight']]) { const v = lireBord(enfant(b, k)); if (v) a.bords[c] = v; } }
+      const cx = oui(n, 'contextualSpacing'); if (cx !== undefined) a.serre = cx;
       const sp = oui(n, 'pageBreakBefore'); if (sp !== undefined) a.sp = sp;
       const tabs = enfants(enfant(n, 'tabs'), 'tab');
       if (tabs.length) a.taquets = Object.fromEntries(tabs.map((t) => [Math.round(+at(t, 'pos')), { type: { clear: '', bar: '', center: 'c', right: 'r', end: 'r', decimal: 'd' }[at(t, 'val')] ?? 'l', suite: { dot: '.', middleDot: '.', hyphen: '-', underscore: '_', heavy: '_' }[at(t, 'leader')] || '' }]));
@@ -280,6 +290,19 @@ window.TexteDocx = (() => {
     };
     const cssPlus = (a) => [a.souligne || a.barre ? `text-decoration:${a.souligne ? 'underline ' : ''}${a.barre ? 'line-through' : ''}` : '', a.fond ? `background-color:${a.fond}` : '', a.va ? `vertical-align:${a.va}` : ''].filter(Boolean).join(';');
 
+    // Image rognée : seule la partie visible est gardée.
+    const rogner = async (f, [g, h, d, b]) => {
+      const url = URL.createObjectURL(f), im = new Image();
+      im.src = url;
+      try {
+        await im.decode();
+        const L = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(L * (1 - g - d))); c.height = Math.max(1, Math.round(H * (1 - h - b)));
+        c.getContext('2d').drawImage(im, -g * L, -h * H, L, H);
+        const type = f.type === 'image/jpeg' && Math.min(g, h, d, b) >= 0 ? f.type : 'image/png';
+        return new File([await new Promise((ok) => { c.toBlob(ok, type, 0.92); })], 'image', { type });
+      } finally { URL.revokeObjectURL(url); }
+    };
     const image = async (dessin) => {
       const cadre = [...dessin.children].find((c) => c.localName === 'inline' || c.localName === 'anchor'), blip = dessin.getElementsByTagNameNS('*', 'blip')[0];
       const id = blip && (blip.getAttributeNS(R, 'embed') || blip.getAttribute('r:embed')), r = rels[id];
@@ -291,13 +314,17 @@ window.TexteDocx = (() => {
       if (descr.startsWith('forme:')) try { const x = JSON.parse(descr.slice(6)), c = (v) => (/^#[\da-f]{6}$/i.test(v) ? v : ''); f = { t: String(x.t), f: c(x.f), c: c(x.c), e: Math.min(20, Math.max(0.5, +x.e || 1)) }; } catch (err) {}
       if (f) im.dataset.f = JSON.stringify(f); else {
         if (!type || !o) { notes.add('Une image dans un format que le navigateur ne lit pas.'); return null; }
-        try { im.dataset.i = T.nouvelleImage((await T.preparerImage(new File([o], 'image', { type }))).data); } catch (err) { notes.add('Une image abîmée ou illisible.'); return null; }
-        if (dessin.getElementsByTagNameNS('*', 'srcRect')[0]?.attributes.length) notes.add('Le rognage des images.');
+        const rogne = [...dessin.getElementsByTagNameNS('*', 'srcRect')].find((x) => x.attributes.length), bords = ['l', 't', 'r', 'b'].map((k) => (+rogne?.getAttribute(k) || 0) / 1e5);
+        try { let f = new File([o], 'image', { type }); if (bords.some((x) => Math.abs(x) > 0.0005)) f = await rogner(f, bords); im.dataset.i = T.nouvelleImage((await T.preparerImage(f)).data); } catch (err) { notes.add('Une image abîmée ou illisible.'); return null; }
       }
       im.style.width = l + 'px'; im.style.height = h + 'px';
       if (cadre.localName === 'anchor') {
-        const H = enfant(cadre, 'positionH'), V = enfant(cadre, 'positionV'), x = (+enfant(H, 'posOffset')?.textContent || 0) / EMU, y = (+enfant(V, 'posOffset')?.textContent || 0) / EMU, al = enfant(H, 'align')?.textContent;
-        if (enfant(cadre, 'wrapNone')) { im.dataset.h = 'libre'; im.style.left = x - (H?.getAttribute('relativeFrom') === 'page' ? marges[3] * CM : 0) + 'px'; im.style.top = (V?.getAttribute('relativeFrom') === 'paragraph' ? y : 0) + 'px'; if (V?.getAttribute('relativeFrom') !== 'paragraph' || al) notes.add('La position exacte de certaines images : à vérifier.'); } else { im.dataset.h = al === 'right' || (!al && x > 200) ? 'droite' : 'gauche'; if (!al) notes.add('La position exacte de certaines images : à vérifier.'); }
+        // Position demandée : elle est posée une fois le document dans la page (ancrer, dans texte-editeur.js).
+        const H = enfant(cadre, 'positionH'), V = enfant(cadre, 'positionV'), w = [...cadre.children].find((x) => x.localName.startsWith('wrap')), lu = (n, k) => enfant(n, k)?.textContent.trim() || null;
+        const wrap = !w || w.localName === 'wrapNone' ? 'aucun' : w.localName === 'wrapTopAndBottom' ? 'haut' : w.getAttribute('wrapText') || 'bothSides';
+        im.dataset.h = 'libre';
+        if (wrap === 'aucun' && ['1', 'true'].includes(cadre.getAttribute('behindDoc'))) im.dataset.r = '1';
+        im.dataset.a = JSON.stringify({ w: wrap, h: H?.getAttribute('relativeFrom') || 'column', ha: lu(H, 'align'), x: (+lu(H, 'posOffset') || 0) / EMU, v: V?.getAttribute('relativeFrom') || 'paragraph', va: lu(V, 'align'), y: (+lu(V, 'posOffset') || 0) / EMU });
       }
       return im;
     };
@@ -350,10 +377,14 @@ window.TexteDocx = (() => {
     const para = async (n) => {
       const pp = enfant(n, 'pPr'), id = val(pp, 'pStyle') || defautP, s = connu(id), st = style(id);
       const numStyle = st.p.num, direct = lireP(pp), num = direct.num ?? numStyle, niv = direct.niv ?? st.p.niv ?? 0, lv = num && num !== '0' ? listes[num]?.[niv] : null;
-      const P = cumul(base.p, st.p, lv ? lv.p : {}, direct), S = STYLES[s];
+      const P = cumul(base.p, styleTab.p, st.p, lv ? lv.p : {}, direct), S = STYLES[s];
+      if (P.autoavant) P.avant = 14; if (P.autoapres) P.apres = 14; // espaces « automatiques »
+      // Équation seule sur sa ligne : centrée, sauf indication contraire.
+      const eqs = [...n.children].filter((x) => x.localName === 'oMathPara');
+      if (eqs.length && !enfants(n, 'r').some((x) => enfant(x, 't'))) { const j = [...eqs[0].getElementsByTagNameNS('*', 'jc')].find((x) => x.parentNode.localName === 'oMathParaPr'); P.al = { left: '', right: 'right' }[j?.getAttributeNS(M, 'val')] ?? 'center'; }
       // Couleur « automatique » : blanche sur un fond foncé, noire sinon.
       const f = P.fond || fondCellule, fonce = f && [0.3, 0.59, 0.11].reduce((t, k, i) => t + k * parseInt(f.slice(1 + 2 * i, 3 + 2 * i), 16), 0) < 85;
-      const fixer = (a) => (a.couleur === 'auto' ? { ...a, couleur: fonce ? '#ffffff' : '#000000' } : a), r = { ...fixer({ ...base.r, ...st.r }) };
+      const fixer = (a) => (a.couleur === 'auto' ? { ...a, couleur: fonce ? '#ffffff' : '#000000' } : a), r = { ...fixer({ ...base.r, ...styleTab.r, ...(id === defautP ? Object.fromEntries(Object.entries(st.r).filter(([k, v]) => !(k in styleTab.r) || v !== base.r[k])) : st.r) }) };
       const marqueR = fixer({ ...r, ...lireR(enfant(pp, 'rPr')) });
       const l = (await morceaux(n, { r, champ, lien: null })).map((m) => (m.a ? { ...m, a: fixer(m.a) } : m));
       // Tout le texte a la même police ou la même taille : le paragraphe la prend, sinon ses lignes seraient trop hautes.
@@ -366,6 +397,7 @@ window.TexteDocx = (() => {
         const taq = Object.entries(P.taquets || {}).filter(([x, t]) => t.type && +x > 0).map(([x, t]) => t.type + x + t.suite).join(' ');
         if (taq && (direct.taquets || l.some((m) => m.t === '\t'))) p.dataset.t = taq;
         let c = css(r, rs);
+        if (P.droite) c += `;margin-right:${(P.droite / 72 * 2.54).toFixed(2)}cm`;
         if (P.al) c += `;text-align:${P.al}`;
         if (P.fond) c += `;background-color:${P.fond}`;
         if ((P.avant || 0) !== (S.avant || 0)) c += `;margin-top:${P.avant || 0}pt`;
@@ -380,6 +412,7 @@ window.TexteDocx = (() => {
           if (NUMEROS[p.dataset.l]) { if (compteurs[num + ':' + niv] && dernier !== 'liste') notes.add('Les listes numérotées coupées par un paragraphe : elles repartent à 1.'); compteurs[num + ':' + niv] = true; }
           dernier = 'liste';
         } else { if (P.gauche) p.style.marginLeft = (P.gauche / 72 * 2.54).toFixed(2) + 'cm'; if (P.prem) p.style.textIndent = (P.prem / 72 * 2.54).toFixed(2) + 'cm'; dernier = null; }
+        espaces.set(p, { serre: P.serre, id, num, av: P.autoavant, ap: P.autoapres });
         return p;
       };
       const out = [faire()];
@@ -405,30 +438,56 @@ window.TexteDocx = (() => {
           if (c && av?.nodeName === 'SPAN' && !av.classList.contains('eq') && av.style.cssText === e.style.cssText) av.append(m.t); else p.append(e);
         }
       }
+      // Image au milieu, avec la place d'écrire des deux côtés : dans la page, le texte ne passe que d'un côté.
+      for (const q of out) {
+        const im = [...q.querySelectorAll('img[data-a]')].map((i) => [i, JSON.parse(i.dataset.a)]).filter(([, a]) => a.w === 'bothSides' && !a.ha && ['column', 'margin'].includes(a.h));
+        const g = Math.min(...im.map(([, a]) => a.x)), d = largeurCol - Math.max(...im.map(([i, a]) => a.x + parseFloat(i.style.width)));
+        if (im.length && g > 96 && d > 96 && q.textContent.trim()) notes.add('Une image avec du texte à gauche et à droite : le texte passe d’un seul côté.');
+      }
       for (const q of out) {
         if (!rempli(q)) { const c = css(marqueR, r); if (c) q.style.cssText += ';' + c; q.append(document.createElement('br')); } else if (q.lastChild.nodeName === 'BR') q.append(document.createElement('br'));
         if (q.lastChild.nodeName === 'A') q.append(ZW);
       }
       return out;
     };
-    const champ = 0;
-    let fondCellule = '';
+    const champ = 0, espaces = new Map();
+    let styleTab = { r: {}, p: {} }; // mise en forme donnée par le style du tableau à la cellule en cours
+    let fondCellule = '', largeurCol = 600;
     const tableau = async (n) => {
       const sautTableau = sautAvant;
       sautAvant = false;
       const pr = enfant(n, 'tblPr'), t = document.createElement('table'), tb = document.createElement('tbody'), cg = document.createElement('colgroup');
       const bordsStyle = (id, vus = []) => (!id || vus.includes(id) || !styles[id] ? null : enfant(styles[id], 'tblPr', 'tblBorders') || bordsStyle(val(styles[id], 'basedOn'), [...vus, id]));
       const idSt = val(pr, 'tblStyle');
-      if (idSt && enfants(styles[idSt], 'tblStylePr').length) notes.add('Les couleurs automatiques des styles de tableau.');
+      // Marges intérieures des cellules (0,19 cm à gauche et à droite si rien n'est dit)
+      const margesStyle = (id, vus = []) => (!id || vus.includes(id) || !styles[id] ? null : enfant(styles[id], 'tblPr', 'tblCellMar') || margesStyle(val(styles[id], 'basedOn'), [...vus, id]));
+      const margeDe = (n, k) => { const e = enfant(n, k) || enfant(n, { left: 'start', right: 'end' }[k] || k); return e && at(e, 'type') !== 'pct' ? +at(e, 'w') || 0 : undefined; };
+      const marT = Object.fromEntries([['top', 0], ['right', 108], ['bottom', 0], ['left', 108]].map(([k, v]) => [k, margeDe(enfant(pr, 'tblCellMar'), k) ?? margeDe(margesStyle(idSt), k) ?? v]));
+      // Style du tableau : première ligne, première colonne, lignes alternées… selon ce que le tableau demande.
+      const chaine = []; for (let id = idSt; id && styles[id] && !chaine.includes(styles[id]); id = val(styles[id], 'basedOn')) chaine.unshift(styles[id]);
+      const look = enfant(pr, 'tblLook'), hexaLook = parseInt(at(look, 'val') || '0', 16), veut = (nom, bit) => (at(look, nom) !== null ? ['1', 'true', 'on'].includes(at(look, nom)) : !!(hexaLook & bit));
+      const L = { ligne1: veut('firstRow', 0x20), ligneN: veut('lastRow', 0x40), col1: veut('firstColumn', 0x80), colN: veut('lastColumn', 0x100), bandesH: !veut('noHBand', 0x200), bandesV: !veut('noVBand', 0x400) };
+      const parties = (r, c, fin, nr, nc) => {
+        const h = L.ligne1 && r === 0, b = L.ligneN && r === nr - 1, g = L.col1 && c === 0, d = L.colN && fin >= nc, l = [];
+        const taille = (nom) => +(chaine.map((s) => val(s, 'tblPr', nom)).filter(Boolean).pop() || 1);
+        if (L.bandesV && !g && !d) l.push(Math.floor((c - (L.col1 ? 1 : 0)) / taille('tblStyleColBandSize')) % 2 ? 'band2Vert' : 'band1Vert');
+        if (L.bandesH && !h && !b) l.push(Math.floor((r - (L.ligne1 ? 1 : 0)) / taille('tblStyleRowBandSize')) % 2 ? 'band2Horz' : 'band1Horz');
+        if (g) l.push('firstCol'); if (d) l.push('lastCol'); if (h) l.push('firstRow'); if (b) l.push('lastRow');
+        if (h && g) l.push('nwCell'); if (h && d) l.push('neCell'); if (b && g) l.push('swCell'); if (b && d) l.push('seCell');
+        return l.flatMap((q) => chaine.flatMap((s) => enfants(s, 'tblStylePr').filter((x) => at(x, 'type') === q)));
+      };
+      const baseTab = { r: Object.assign({}, ...chaine.map((s) => lireR(enfant(s, 'rPr')))), p: cumul({}, ...chaine.map((s) => lireP(enfant(s, 'pPr')))) };
       const parDefaut = (nom) => lireBord(enfant(enfant(pr, 'tblBorders'), nom)) ?? lireBord(enfant(bordsStyle(idSt), nom)) ?? '';
       let l = enfants(enfant(n, 'tblGrid'), 'gridCol').map((c) => +at(c, 'w') / 15);
       const rangs = [];
       const collecter = (x) => { for (const c of x.children) if (c.localName === 'tr') rangs.push(c); else if (c.localName === 'sdt') collecter(enfant(c, 'sdtContent') || c); };
       collecter(n);
+      const colAvant = largeurCol, max = colAvant, totalG = l.reduce((a, b) => a + b, 0) || 1, k = totalG > max * 1.15 ? max / totalG : 1;
       const nc = Math.max(l.length, 1), ouvertes = [];
       const lignes = [];
       for (const [r, tr] of rangs.entries()) {
         const ligne = document.createElement('tr'), ht = +val(tr, 'trPr', 'trHeight') || 0;
+        if (oui(enfant(tr, 'trPr'), 'cantSplit')) ligne.dataset.k = '1';
         if (ht) ligne.style.height = (ht / 15).toFixed(1) + 'px';
         let c = +(val(tr, 'trPr', 'gridBefore') || 0);
         for (let i = 0; i < c; i++) { const v = document.createElement('td'), p = document.createElement('p'); p.append(document.createElement('br')); v.append(p); ligne.append(v); ouvertes[i] = null; }
@@ -437,14 +496,22 @@ window.TexteDocx = (() => {
         for (const tc of tcs) {
           const p = enfant(tc, 'tcPr'), larg = Math.min(+(val(p, 'gridSpan') || 1), 60), vm = enfant(p, 'vMerge');
           if (vm && at(vm, 'val') !== 'restart' && ouvertes[c]) { const h = ouvertes[c]; h.td.rowSpan++; if (h.bas) h.td.style.borderBottom = lireBord(enfant(enfant(p, 'tcBorders'), 'bottom')) ?? (r === rangs.length - 1 ? parDefaut('bottom') : parDefaut('insideH')); c += larg; continue; }
-          const td = document.createElement('td'), b = enfant(p, 'tcBorders');
+          const td = document.createElement('td'), b = enfant(p, 'tcBorders'), cond = parties(r, c, c + larg, rangs.length, nc);
+          const bordCond = (k, dedans) => { let v; for (const x of cond) { const t = enfant(x, 'tcPr', 'tcBorders') || enfant(x, 'tblPr', 'tblBorders'), type = at(x, 'type'); const ligne = /Row|Horz/.test(type), col = /Col|Vert/.test(type); const bordDuGroupe = k === 'top' ? !/Col|Vert/.test(type) || r === 0 : k === 'bottom' ? !/Col|Vert/.test(type) || r === rangs.length - 1 : k === 'left' ? col || c === 0 || !ligne : col || c + larg >= nc || !ligne; v = lireBord(enfant(t, bordDuGroupe ? k : dedans)) ?? v; } return v; };
           if (larg > 1) td.colSpan = larg;
-          for (const [k, cote, bordExt, dedans] of [['top', 'borderTop', r === 0, 'insideH'], ['bottom', 'borderBottom', r === rangs.length - 1, 'insideH'], ['left', 'borderLeft', c === 0, 'insideV'], ['right', 'borderRight', c + larg >= nc, 'insideV']]) { const v = lireBord(enfant(b, k)) ?? parDefaut(bordExt ? k : dedans); if (v) td.style[cote] = v; }
-          const f = coul(at(enfant(p, 'shd'), 'fill')); if (f) td.style.backgroundColor = f;
+          for (const [k, cote, bordExt, dedans] of [['top', 'borderTop', r === 0, 'insideH'], ['bottom', 'borderBottom', r === rangs.length - 1, 'insideH'], ['left', 'borderLeft', c === 0, 'insideV'], ['right', 'borderRight', c + larg >= nc, 'insideV']]) { const v = lireBord(enfant(b, k)) ?? (enfant(pr, 'tblBorders') ? undefined : bordCond(k, dedans)) ?? parDefaut(bordExt ? k : dedans); if (v) td.style[cote] = v; }
+          const f = coul(at(enfant(p, 'shd'), 'fill')) ?? [...chaine, ...cond].map((x) => coul(at(enfant(x, 'tcPr', 'shd'), 'fill'))).filter((x) => x !== undefined).pop(); if (f) td.style.backgroundColor = f;
           const va = val(p, 'vAlign'); if (va === 'center') td.style.verticalAlign = 'middle'; else if (va === 'bottom') td.style.verticalAlign = 'bottom';
-          fondCellule = f || '';
+          const mar = ['top', 'right', 'bottom', 'left'].map((q) => margeDe(enfant(p, 'tcMar'), q) ?? marT[q]);
+          if (mar.join() !== '0,108,0,108') td.style.padding = mar.map((x) => (x / 15).toFixed(2) + 'px').join(' ');
+          const fondAvant = fondCellule;
+          fondCellule = f || fondAvant;
+          largeurCol = (l.slice(c, c + larg).reduce((a, b) => a + b, 0) || 80) * k - (mar[1] + mar[3]) / 15;
+          const styleAvant = styleTab;
+          styleTab = { r: Object.assign({}, baseTab.r, ...cond.map((x) => lireR(enfant(x, 'rPr')))), p: cumul(baseTab.p, ...cond.map((x) => lireP(enfant(x, 'pPr')))) };
           td.append(...(await blocs(tc, true)));
-          fondCellule = '';
+          styleTab = styleAvant;
+          fondCellule = fondAvant; largeurCol = colAvant;
           ligne.append(td);
           ouvertes[c] = vm ? { td, bas: true } : null;
           c += larg;
@@ -456,48 +523,69 @@ window.TexteDocx = (() => {
       while (l.length < n2) l.push(l[l.length - 1] || 80);
       // Lignes plus courtes que les autres : complétées par une cellule vide.
       for (const [li, c] of lignes) if (c < n2) { const v = document.createElement('td'), p = document.createElement('p'); p.append(document.createElement('br')); v.append(p); if (n2 - c > 1) v.colSpan = n2 - c; li.append(v); }
-      const total = l.reduce((a, b) => a + b, 0) || 1, max = largeurPage, k = total > max * 1.15 ? max / total : 1;
       l = l.map((x) => Math.max(8, x * k));
       for (const x of l) { const c = document.createElement('col'); c.style.width = x + 'px'; cg.append(c); }
       t.style.width = l.reduce((a, b) => a + b, 0) + 'px';
       t.append(cg, tb);
       if (sautTableau || tb.querySelector('tr:first-child p[data-sp]')) t.dataset.sp = '1';
       tb.querySelectorAll('p[data-sp]').forEach((p) => p.removeAttribute('data-sp'));
-      if (['center', 'right'].includes(val(pr, 'jc')) && total < max * 0.97) notes.add('La position des tableaux centrés ou à droite : ils sont placés à gauche.');
+      // Place du tableau dans la largeur : centré, à droite, décalé, ou à côté du texte.
+      const large = l.reduce((a, b) => a + b, 0), jc = val(pr, 'jc'), ind = enfant(pr, 'tblInd'), fl = enfant(pr, 'tblpPr'), px = (v) => v.toFixed(2) + 'px';
+      if (fl) {
+        if (at(fl, 'vertAnchor') === 'page' && !at(fl, 'tblpYSpec')) t.dataset.y = Math.round((+at(fl, 'tblpY') || 0) / 15);
+        const sp = at(fl, 'tblpXSpec'), x = sp ? { center: (max - large) / 2, right: max - large, outside: max - large }[sp] || 0 : (+at(fl, 'tblpX') || 0) / 15 - (at(fl, 'horzAnchor') === 'page' ? marges[3] * CM : 0), d = max - large - x;
+        const c = T.cote(x, d, '');
+        if (c === 'seule') { if (Math.abs(x) > 1) t.style.marginLeft = px(x); } else { t.dataset.h = c; if (c === 'gauche' ? Math.abs(x) > 1 : Math.abs(d) > 1) t.style[c === 'gauche' ? 'marginLeft' : 'marginRight'] = px(c === 'gauche' ? x : d); }
+      } else if (jc === 'center') t.style.marginLeft = t.style.marginRight = 'auto';
+      else if (jc === 'right' || jc === 'end') t.style.marginLeft = 'auto';
+      else { const x = ((+at(ind, 'w') || 0) - (ancien && !n.parentNode.closest('tc') ? marT.left : 0)) / 15; if (Math.abs(x) > 1 && at(ind, 'type') !== 'pct') t.style.marginLeft = px(x); }
       return t;
     };
     const blocs = async (n, dansCellule) => {
       const out = [];
-      let avant = null; // espace après du paragraphe précédent
+      let avant = null, precedent = null; // espace après du paragraphe précédent
       for (const x of n.children) {
+        const debutX = out.length;
         if (x.localName === 'p') {
           const l = await para(x);
           for (const p of l) {
             // Dans le fichier les espaces s'ajoutent, dans la page le plus grand des deux compte.
-            const a = p.style.marginTop ? parseFloat(p.style.marginTop) : STYLES[p.dataset.s || '']?.avant || 0;
-            if (avant && a) p.style.marginTop = a + avant + 'pt';
+            let a = p.style.marginTop ? parseFloat(p.style.marginTop) : STYLES[p.dataset.s || '']?.avant || 0;
+            const e = espaces.get(p), v = precedent && espaces.get(precedent), liste = e.num && v?.num === e.num, colle = v && v.id === e.id;
+            if ((e.av && (liste || !precedent)) || (e.serre && colle)) { a = 0; p.style.marginTop = '0pt'; }
+            if (v && ((v.ap && liste) || (v.serre && colle))) { precedent.style.marginBottom = '0pt'; avant = 0; }
+            if (avant && a && !(e.av && v?.ap)) p.style.marginTop = a + avant + 'pt';
+            precedent = p;
             avant = p.style.marginBottom ? parseFloat(p.style.marginBottom) : STYLES[p.dataset.s || '']?.apres || 0;
           }
           out.push(...l, ...enAttente.splice(0));
         } else if (x.localName === 'tbl') {
-          avant = null;
-          if (dansCellule) { notes.add('Les tableaux placés dans un tableau : leur texte est repris à la suite.'); for (const tc of x.getElementsByTagNameNS(W, 'tc')) if (!tc.getElementsByTagNameNS(W, 'tbl').length) out.push(...(await blocs(tc, true))); } else out.push(await tableau(x), ...enAttente.splice(0));
+          avant = null; precedent = null;
+          out.push(await tableau(x), ...enAttente.splice(0));
         } else if (['sdt', 'ins', 'customXml'].includes(x.localName)) out.push(...(await blocs(enfant(x, 'sdtContent') || x, dansCellule)));
+        // Premier bloc d'une nouvelle section
+        if (secAvant && out.length > debutX) { if (secAvant.saut) out[debutX].dataset.sp = '1'; else out[debutX].dataset.sec = JSON.stringify(secAvant); secAvant = null; }
+        const fin = x.localName === 'p' && enfant(x, 'pPr', 'sectPr');
+        if (fin && !dansCellule) { const c = configs[sects.indexOf(fin) + 1]; if (c) { secAvant = c.change; marges = c.page.m; largeurCol = largeurDe(c.page); } }
       }
       if (dansCellule && !out.length) { const p = document.createElement('p'); p.append(document.createElement('br')); out.push(p); }
       return out;
     };
 
-    // Page
-    const corps = enfant(racine, 'body'), sects = [...racine.getElementsByTagNameNS(W, 'sectPr')], sect = sects[sects.length - 1], page = T.PAGE0();
-    let marges = page.m, largeurPage = 600;
-    if (sect) {
+    // Page : une mise en page par section, chacune reprenant l'en-tête de la précédente si elle n'en a pas.
+    const xReglages = await partie('settings'), ancien = +(enfants(enfant(xReglages, 'compat'), 'compatSetting').find((x) => at(x, 'name') === 'compatibilityMode')?.getAttributeNS(W, 'val') || 12) < 15;
+    const corps = enfant(racine, 'body'), sects = [...racine.getElementsByTagNameNS(W, 'sectPr')].filter((x) => x.parentNode.localName !== 'sectPrChange'), configs = [];
+    const largeurDe = (page) => ((page.o === 'p' ? 21 : 29.7) - page.m[1] - page.m[3]) * CM;
+    let secAvant = null;
+    for (const [no, sect] of sects.entries()) {
+      const avant = configs[no - 1]?.page, page = { ...T.PAGE0(), ...avant, cadre: '' };
+      configs.push({ page });
       const z = enfant(sect, 'pgSz'), m = enfant(sect, 'pgMar');
       if (z) { const w = +at(z, 'w'), h = +at(z, 'h'); page.o = w > h ? 'l' : 'p'; if (Math.abs(Math.min(w, h) - 11906) > 60 || Math.abs(Math.max(w, h) - 16838) > 60) notes.add('Le format du papier : la page passe en A4.'); }
       if (m) page.m = ['top', 'right', 'bottom', 'left'].map((k) => Math.min(8, Math.max(0, Math.round((Math.abs(+at(m, k)) / 567) * 100) / 100)));
       const b = lireBord(enfant(sect, 'pgBorders', 'top')); if (b) page.cadre = b;
       if (+at(enfant(sect, 'cols'), 'num') > 1) notes.add('Les colonnes : le texte passe sur une seule colonne.');
-      if (sects.length > 1) notes.add('Les sections : toute la page prend la mise en page de la dernière.');
+      const np = +(at(enfant(sect, 'pgNumType'), 'start') || 0); delete page.np; if (np > (no ? 0 : 1)) page.np = np;
       for (const [nom, cle] of [['header', 'tete'], ['footer', 'pied']]) {
         const refs = enfants(sect, nom + 'Reference'), ref = refs.find((x) => at(x, 'type') === 'default');
         if (refs.length > 1) notes.add('Les en-têtes et pieds de page différents selon les pages.');
@@ -520,9 +608,16 @@ window.TexteDocx = (() => {
         page[cle] = { t: t.trim(), a: { center: 'center', right: 'right', end: 'right' }[val(enfant(enfant(h, 'p'), 'pPr'), 'jc')] || 'left', n };
       }
       if (enfant(sect, 'titlePg')) notes.add('La première page différente (en-tête et pied de page).');
+      if (avant) {
+        const change = Object.fromEntries(Object.keys(page).filter((k) => k === 'np' || JSON.stringify(page[k]) !== JSON.stringify(avant[k])).map((k) => [k, page[k]])), suite = val(sect, 'type') === 'continuous';
+        configs[no].change = Object.keys(change).length ? change : suite ? null : { saut: true };
+        if (suite && change.m && !change.o) notes.add('Des marges qui changent au milieu d’une page : le changement se fait à la page suivante.');
+        if (['oddPage', 'evenPage'].includes(val(sect, 'type'))) notes.add('Les sections qui commencent sur une page paire ou impaire : elles commencent à la page suivante.');
+      }
     }
-    marges = page.m;
-    largeurPage = ((page.o === 'p' ? 21 : 29.7) - page.m[1] - page.m[3]) * CM;
+    const page = configs[0]?.page || T.PAGE0();
+    let marges = page.m;
+    largeurCol = largeurDe(page);
     const l = await blocs(corps, false);
     return { blocs: l, page, notes: [...notes] };
   };

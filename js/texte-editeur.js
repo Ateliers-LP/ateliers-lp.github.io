@@ -3,6 +3,8 @@
 //   data-s  style (titre, titre1…)        data-l / data-n  liste et niveau      data-m  puce ou numéro affiché (calculé)
 //   data-t  taquets de tabulation, en vingtièmes de point : l1937 (gauche), c (centré), r (droite), d (décimal) ; « . », « - » ou « _ » ajouté = suite
 //   data-sp saut de page avant            style=""         mise en forme du paragraphe
+//   data-sec début d'une section : { o, m, cadre, tete, pied }, ce qui change par rapport à la section d'avant
+// Un tableau peut être dans une cellule ; data-h (gauche, droite) le place à côté du texte.
 // Le texte mis en forme est dans des <span style="">. Images : <img data-i> (photo) ou <img data-f> (forme dessinée).
 // js/texte-docx.js écrit et lit les fichiers, js/retour.js garde le travail dans le navigateur.
 const Texte = (() => {
@@ -42,10 +44,15 @@ const Texte = (() => {
   const PAGE0 = () => ({ o: 'p', m: [2.5, 2.5, 2.5, 2.5], cadre: '', tete: { t: '', a: 'left' }, pied: { t: '', a: 'center', n: '' } });
   let page = PAGE0(), zoom = 1, nomFichier = '';
   const IMAGES = {}; // identifiant → { data (adresse data:), url (adresse courte pour la page) }
-  const dims = () => {
-    const l = (page.o === 'p' ? 21 : 29.7) * CM, h = (page.o === 'p' ? 29.7 : 21) * CM, [mh, md, mb, mg] = page.m.map((x) => x * CM);
+  // Sections du document : la première suit « page », les autres commencent à un bloc data-sec.
+  const lireSec = (b) => { try { return JSON.parse(b.dataset.sec) || {}; } catch (e) { return {}; } };
+  const sections = () => { let c = page; return [{ b: null, c }, ...[...doc.children].filter((b) => b.dataset.sec).map((b) => ({ b, c: (c = { ...c, ...lireSec(b) }) }))]; };
+  const secIci = () => { const n = dansDoc() ? sel().focusNode : memo?.[2]; let k = 0; if (n && doc.contains(n)) sections().forEach((s, i) => { if (s.b && (s.b.contains(n) || s.b.compareDocumentPosition(n) & 4)) k = i; }); return k; };
+  const dims = (c = sections()[secIci()].c) => {
+    const l = (c.o === 'p' ? 21 : 29.7) * CM, h = (c.o === 'p' ? 29.7 : 21) * CM, [mh, md, mb, mg] = c.m.map((x) => x * CM);
     return { l, h, mh, md, mb, mg, larg: l - mg - md, haut: h - mh - mb };
   };
+  const largeurMax = () => Math.max(...sections().map((s) => dims(s.c).l)); // les feuilles plus étroites sont centrées
 
   // ═════════ Images et formes ═════════
   const nouvelleImage = (data) => {
@@ -196,7 +203,7 @@ const Texte = (() => {
     for (const bloc of [doc, ...doc.querySelectorAll('td')]) {
       let p = null;
       for (const n of [...bloc.childNodes]) {
-        if (n.nodeName === 'P' || (n.nodeName === 'TABLE' && bloc === doc)) { p = null; continue; }
+        if (n.nodeName === 'P' || n.nodeName === 'TABLE') { p = null; continue; }
         if (n.nodeType === 1 && /^(DIV|H\d|UL|OL|LI)$/.test(n.nodeName)) { const q = document.createElement('p'); q.append(...n.childNodes); n.replaceWith(q); p = null; touche = true; continue; }
         if (!p) { p = document.createElement('p'); n.before(p); }
         p.append(n);
@@ -204,6 +211,7 @@ const Texte = (() => {
       }
       if (!bloc.querySelector('p')) { bloc.append(creerP()); touche = true; }
     }
+    doc.querySelectorAll('td [data-sp],td [data-sec]').forEach((b) => { b.removeAttribute('data-sp'); b.removeAttribute('data-sec'); });
     for (const t of doc.querySelectorAll('table')) {
       if (!t.rows.length) { t.remove(); touche = true; } else if (!t.nextElementSibling || t.nextElementSibling.nodeName === 'TABLE') { t.after(creerP()); touche = true; }
     }
@@ -291,9 +299,9 @@ const Texte = (() => {
     }
   };
   const separateur = (t) => (/[\p{L}\p{N})]$/u.test(t) ? '  –  ' : ' '); // entre le texte et le numéro de page
-  const texteEntete = (e, i, n) => { const num = e.n === 'n' ? String(i + 1) : e.n === 'nt' ? `Page ${i + 1} sur ${n}` : ''; return e.t + (e.t && num ? separateur(e.t) : '') + num; };
-  const decorPage = (el, i, n) => {
-    const d = dims();
+  const texteEntete = (e, i, n) => { const num = e.n === 'n' ? String(i) : e.n === 'nt' ? `Page ${i} sur ${n}` : ''; return e.t + (e.t && num ? separateur(e.t) : '') + num; };
+  const decorPage = (el, i, n, page) => {
+    const d = dims(page);
     if (page.cadre) { const c = document.createElement('div'); c.className = 'cadre'; c.style.border = page.cadre; el.append(c); }
     for (const [cl, e] of [['he', page.tete], ['pi', page.pied]]) {
       const t = texteEntete(e, i, n), x = document.createElement('div');
@@ -303,61 +311,137 @@ const Texte = (() => {
       if (t) el.append(x);
     }
   };
+  // Une image sans place à côté d'elle : les lignes vides passent dessous, comme les lignes de texte (data-v, calculé).
+  const degager = () => {
+    doc.querySelectorAll('p[data-v]').forEach((p) => p.removeAttribute('data-v'));
+    for (const im of doc.querySelectorAll('img[data-h=gauche][style*="margin-right"]')) {
+      const r = im.getBoundingClientRect();
+      for (let q = paraDe(im)?.nextElementSibling; q?.nodeName === 'P'; q = q.nextElementSibling) {
+        const b = q.getBoundingClientRect();
+        if (b.top > r.bottom - 1) break;
+        if (b.bottom > r.top + 1 && texteP(q).replace(/[\u200b\ufffc\n]/g, '') === '' && !q.querySelector('.eq,img:not([data-h])')) { q.dataset.v = '1'; break; }
+      }
+    }
+  };
+  let P = []; // pages : { s: section, d: dimensions, y: haut de la feuille, t: haut du texte dans #doc }
+  const basImages = (b) => Math.max(b.getBoundingClientRect().bottom, ...[...(b.nodeName === 'P' ? b.querySelectorAll('img[data-h=gauche],img[data-h=droite]') : [])].map((im) => im.getBoundingClientRect().bottom));
+  let lieux = new Map(); // lignes et blocs des tableaux coupés entre deux pages : { de, a, h (hauteurs) }
+  const blanc = (b) => b.nodeName === 'P' && vide(b) && !b.style.borderTop && !b.style.borderBottom;
+  const flotte = (b) => b.nodeName === 'TABLE' && !!b.dataset.h;
   const miseEnPage = () => {
     numeroter();
-    const d = dims(), pas = d.h + ECART;
-    doc.style.left = d.mg + 'px'; doc.style.top = d.mh + 'px'; doc.style.width = d.larg + 'px'; doc.style.minHeight = '';
+    const S = sections(), D = S.map((s) => dims(s.c)), d0 = D[0], lmax = Math.max(...D.map((d) => d.l)), gauche = (k) => (lmax - D[k].l) / 2 + D[k].mg;
+    doc.style.left = gauche(0) + 'px'; doc.style.top = d0.mh + 'px'; doc.style.width = d0.larg + 'px'; doc.style.minHeight = '';
     pousses.textContent = '';
+    const blocs = [...doc.children], regles = [];
+    let k = 0;
+    const sec = blocs.map((b) => (S[k + 1]?.b === b ? ++k : k));
+    // Autres sections : leurs blocs prennent la place et la largeur de leur propre page.
+    for (k = 1; k < S.length; k++) {
+      const dx = gauche(k) - gauche(0), dl = D[k].larg - d0.larg;
+      if (Math.abs(dx) < 0.01 && Math.abs(dl) < 0.01) continue;
+      blocs.forEach((b, i) => {
+        if (sec[i] !== k) return;
+        let x = dx;
+        if (b.nodeName === 'TABLE') {
+          const l = b.offsetWidth, part = b.dataset.h ? (b.dataset.h === 'droite' ? 1 : 0) : b.style.marginLeft === 'auto' ? (b.style.marginRight === 'auto' ? 0.5 : 1) : 0;
+          x += part * (part === 1 && b.dataset.h ? dl : Math.max(0, D[k].larg - l) - Math.max(0, d0.larg - l));
+        }
+        regles.push(`#doc>:nth-child(${i + 1}){position:relative;left:${x.toFixed(2)}px;${b.nodeName === 'P' ? `margin-right:${((parseFloat(b.style.marginRight) || 0) * (/cm$/.test(b.style.marginRight) ? CM : 1) - dl).toFixed(2)}px!important` : ''}}`);
+      });
+    }
+    pousses.textContent = regles.join('\n');
     tabuler();
-    const blocs = [...doc.children], base = doc.getBoundingClientRect().top;
-    const mes = blocs.map((b) => { const r = b.getBoundingClientRect(); return [(r.top - base) / zoom, (r.bottom - base) / zoom]; });
-    // Un tableau plus haut qu'une page commence là où il est, si sa première ligne tient.
-    const finUtile = (b, bas, t) => (b.nodeName === 'TABLE' && bas - t > d.haut ? t + b.rows[0].getBoundingClientRect().height / zoom : bas);
-    let decal = 0, pg = 0, basAvant = 0;
-    const regles = [];
-    placement = [];
+    degager();
+    const base = doc.getBoundingClientRect().top;
+    const mes = blocs.map((b) => { const r = b.getBoundingClientRect(); return [(r.top - base) / zoom, (r.bottom - base) / zoom, basImages(b) - r.bottom]; });
+    P = [];
+    const nouvelle = (s) => { const a = P[P.length - 1], y = a ? a.y + a.d.h + ECART : 0; P.push({ s, d: D[s], y, t: y + D[s].mh - d0.mh, no: (a?.s !== s && (S[s].b ? lireSec(S[s].b) : page).np) || (a ? a.no + 1 : 1) }); return P[P.length - 1]; };
+    let pg = nouvelle(0), decal = 0, basAvant = 0, suivre = false;
+    placement = []; lieux = new Map();
+    const bas = (p) => p.t + p.d.haut + 0.5, haut = (e) => (e.getBoundingClientRect().top - base) / zoom, pied = (e) => (basImages(e) - base) / zoom, suivante = (n, k) => P[n + 1] || nouvelle(k);
+    // La ligne d'un tableau peut-elle commencer avant « fin » ? Oui si elle tient, ou si le début de chaque cellule tient.
+    const commence = (l, dt, fin) => pied(l) + dt <= fin || (!l.dataset.k && [...l.cells].every((c) => { const p = c.firstElementChild; return p.nodeName === 'TABLE' ? commence(p.rows[0], dt, fin) : pied(p) + dt <= fin; }));
+    // Coupe un tableau entre les pages. dt : décalage déjà donné ; n : page où il commence. Renvoie [hauteur ajoutée, dernière page].
+    const couper = (t, ici, dt, n, k) => {
+      let plus = 0;
+      [...t.rows].forEach((l, j) => {
+        let a = haut(l) + dt + plus, z = pied(l) + dt + plus;
+        const ou = `${ici}>tbody>tr:nth-child(${j + 1})`, cel = (c) => `${ou}>td:nth-child(${c + 1})`;
+        if (z > bas(P[n]) && j && a > P[n].t + 0.5 && !commence(l, dt + plus, bas(P[n]))) { // toute la ligne passe à la page suivante
+          const p = suivante(n++, k), pousse = p.t - a;
+          [...l.cells].forEach((x, c) => regles.push(`${cel(c)}{padding-top:${(pousse + parseFloat(getComputedStyle(x).paddingTop)).toFixed(3)}px!important}`));
+          plus += pousse; a += pousse; z += pousse;
+        }
+        const de = n;
+        if (z > bas(P[n])) { // la ligne continue sur la page suivante
+          let fin = z, m = de;
+          while (fin > bas(P[m])) { const p = suivante(m, k); fin += p.t - P[m].t - P[m].d.haut; m++; }
+          [...l.cells].forEach((x, c) => {
+            if (x.rowSpan > 1) return;
+            let q = de, pc = 0, avant = haut(x) + parseFloat(getComputedStyle(x).paddingTop);
+            [...x.children].forEach((b, i) => {
+              const d = dt + plus + pc, h = haut(b), y = h + d, w = pied(b) + d, tab = b.nodeName === 'TABLE', flot = flotte(b);
+              if (y > bas(P[q])) q++; else if (w > bas(P[q]) && y > P[q].t + 0.5 && !(tab && commence(b.rows[0], d, bas(P[q])))) {
+                const p = suivante(q++, k);
+                regles.push(`${cel(c)}>:nth-child(${i + 1}){margin-top:${(h - avant + p.t - y).toFixed(3)}px!important;clear:none!important}`);
+                pc += p.t - y;
+              }
+              const debut = q;
+              if (tab && pied(b) + dt + plus + pc > bas(P[q])) { const [e, f] = couper(b, `${cel(c)}>:nth-child(${i + 1})`, dt + plus + pc, q, k); pc += e; q = f; }
+              lieux.set(b, { de: debut, a: q });
+              if (!flot) avant = (b.getBoundingClientRect().bottom - base) / zoom;
+            });
+            fin = Math.max(fin, avant + dt + plus + pc + parseFloat(getComputedStyle(x).paddingBottom));
+          });
+          while (fin > bas(P[n])) { suivante(n, k); n++; }
+          regles.push(`${ou}{height:${(fin - a).toFixed(3)}px!important}${ou}>td{vertical-align:top!important}`);
+          plus += fin - z; z = fin;
+        }
+        lieux.set(l, { de, a: n, y: a, z });
+      });
+      return [plus, n];
+    };
     blocs.forEach((b, i) => {
-      let t = mes[i][0] + decal, bas = mes[i][1] + decal;
-      const debut = pg * pas;
-      if (i && (b.hasAttribute('data-sp') || (finUtile(b, bas, t) > debut + d.haut + 0.5 && t > debut + 0.5))) {
-        const pousse = (pg + 1) * pas - t;
-        regles.push(`#doc>:nth-child(${i + 1}){margin-top:${(t - basAvant + pousse).toFixed(3)}px!important}`);
-        decal += pousse; t += pousse; bas += pousse; pg++;
-      }
-      const h0 = t - pg * pas, p0 = pg;
-      // Tableau plus haut qu'une page : ses lignes passent une à une à la page suivante.
-      if (b.nodeName === 'TABLE' && bas > pg * pas + d.haut + 0.5) {
-        let plus = 0;
-        [...b.rows].forEach((l, j) => {
-          const r = l.getBoundingClientRect(), a = (r.top - base) / zoom + decal + plus, z = (r.bottom - base) / zoom + decal + plus;
-          if (z > pg * pas + d.haut + 0.5 && a > pg * pas + 0.5 && j) {
-            const pousse = (pg + 1) * pas - a;
-            regles.push(`#doc>:nth-child(${i + 1}) tr:nth-child(${j + 1})>td{padding-top:${pousse.toFixed(3)}px}`);
-            plus += pousse; pg++;
-          }
-        });
-        decal += plus; bas += plus;
-      }
-      while (bas > pg * pas + d.haut + 0.5) pg++;
-      placement.push({ b, page: p0, haut: h0, fin: pg });
-      basAvant = bas;
+      let t = mes[i][0] + decal, fin = mes[i][1] + decal, mt = null, trop = 0;
+      const flot = flotte(b), tab = b.nodeName === 'TABLE', images = mes[i][2] / zoom, aller = (y) => {
+        const pousse = y - t;
+        mt = t - basAvant + pousse;
+        regles.push(`#doc>:nth-child(${i + 1}){margin-top:${mt.toFixed(3)}px!important;clear:none!important}`);
+        if (!flot) decal += pousse;
+        t += pousse; fin += pousse;
+        suivre = flot; // le texte à côté d'un tableau change de page avec lui
+      };
+      const change = i && sec[i] !== sec[i - 1], reste = images ? pg.d.mb - 4 : 0, plein = (fin > bas(pg) || fin + images > bas(pg) + reste) && !(tab && commence(b.rows[0], t - mes[i][0], bas(pg)));
+      // Des lignes vides en bas de page, juste avant un saut, ne font pas une page blanche.
+      const enTrop = () => { for (let j = i; j < blocs.length; j++) { if (sec[j] !== sec[i] || blocs[j].hasAttribute('data-sp')) return j > i; if (!blanc(blocs[j])) return false; } return false; };
+      if (i && (change || b.hasAttribute('data-sp'))) { pg = nouvelle(sec[i]); aller(pg.t); } else if (i && !suivre && plein && t > pg.t + 0.5) {
+        // Une image qui dépasse remonte s'il n'y a que des lignes vides au-dessus ; sinon tout passe à la page suivante.
+        const seul = images && fin + images - t < pg.d.haut && placement.every((x) => x.page < P.length - 1 || (x.fin === x.page && blanc(x.b)));
+        if (seul) aller(t - (fin + images - pg.t - pg.d.haut - reste)); else if (!enTrop()) { if (images && fin <= bas(pg)) trop = fin + images - bas(pg) - reste + 1; pg = nouvelle(sec[i]); aller(pg.t); }
+      } else if (suivre) { if (t < pg.t) aller(pg.t); if (!flot) suivre = false; }
+      const h0 = t - pg.t, p0 = P.length - 1;
+      if (tab && fin > bas(pg)) { const [plus, n] = couper(b, `#doc>:nth-child(${i + 1})`, t - mes[i][0], p0, sec[i]); pg = P[n]; if (!flot) decal += plus; fin += plus; }
+      if (!blanc(b)) while (fin > bas(pg)) pg = nouvelle(sec[i]);
+      placement.push({ b, page: p0, haut: h0, fin: P.length - 1, mt, trop });
+      if (!flot) basAvant = fin;
     });
     pousses.textContent = regles.join('\n');
-    nbPages = pg + 1;
-    doc.style.minHeight = pg * pas + d.haut + 'px';
-    const cle = JSON.stringify([page, nbPages]);
+    nbPages = P.length;
+    doc.style.minHeight = pg.t + pg.d.haut + 'px';
+    const cle = JSON.stringify([S.map((s) => s.c), P.map((p) => [p.s, p.no])]);
     if (pagesEl.dataset.cle !== cle) {
       pagesEl.dataset.cle = cle;
-      pagesEl.replaceChildren(...Array.from({ length: nbPages }, (_, i) => {
+      pagesEl.replaceChildren(...P.map((p, i) => {
         const f = document.createElement('div');
         f.className = 'feuille';
-        f.style.cssText = `top:${i * pas}px;width:${d.l}px;height:${d.h}px`;
-        decorPage(f, i, nbPages);
+        f.style.cssText = `top:${p.y}px;left:${(lmax - p.d.l) / 2}px;width:${p.d.l}px;height:${p.d.h}px`;
+        decorPage(f, p.no, nbPages, S[p.s].c);
         return f;
       }));
     }
-    zone.style.width = d.l * zoom + 'px';
-    zone.style.height = (nbPages * pas - ECART) * zoom + 'px';
+    zone.style.width = lmax * zoom + 'px';
+    zone.style.height = (pg.y + pg.d.h) * zoom + 'px';
     feuilles.style.transform = `scale(${zoom})`;
     dessinerCalque();
     etat();
@@ -396,10 +480,10 @@ const Texte = (() => {
     dessinerRegle();
     vue.scrollTop = y * zoom - v.height / 2;
   };
-  const zoomLargeur = () => Math.floor(((vue.clientWidth - 16) / dims().l) * 100) / 100;
+  const zoomLargeur = () => Math.floor(((vue.clientWidth - 16) / largeurMax()) * 100) / 100;
   // Taquets du paragraphe où se trouve le curseur ; x : bord gauche de sa colonne dans la page
-  const origine = () => { if (!dansDoc()) return null; const p = position(sel().anchorNode, sel().anchorOffset)[0]; return p && { p, x: placeDe(p).x - parseFloat(getComputedStyle(p).marginLeft), l: lireTaquets(p.dataset.t) }; };
-  const cleRegle = (o) => (o ? Math.round(o.x) + '|' + (o.p.dataset.t || '') : '');
+  const origine = () => { if (!dansDoc()) return null; const p = position(sel().anchorNode, sel().anchorOffset)[0]; return p && { p, x: placeDe(p).x - parseFloat(getComputedStyle(p).marginLeft) - (largeurMax() - dims().l) / 2, l: lireTaquets(p.dataset.t) }; };
+  const cleRegle = (o) => (o ? JSON.stringify(dims()) + Math.round(o.x) + '|' + (o.p.dataset.t || '') : '');
   const dessinerRegle = () => {
     const d = dims(), r = $('regle'), l = d.l * zoom;
     r.setAttribute('width', l); r.setAttribute('height', 18);
@@ -430,9 +514,13 @@ const Texte = (() => {
   // Rectangle de cellules choisi à la souris, ou null si la sélection reste dans une seule cellule.
   const rectangle = () => {
     if (!dansDoc()) return null;
-    const s = sel(), a = celDe(s.anchorNode), b = celDe(s.focusNode);
-    if (!a || !b || a === b || a.closest('table') !== b.closest('table')) return null;
-    return etendre(a.closest('table'), a, b);
+    const s = sel();
+    let a = celDe(s.anchorNode), b = celDe(s.focusNode);
+    while (a && !a.closest('table').contains(b)) a = celDe(a.closest('table').parentNode);
+    if (!a || !b) return null;
+    const t = a.closest('table');
+    while (b.closest('table') !== t) b = celDe(b.closest('table').parentNode);
+    return a === b ? null : etendre(t, a, b);
   };
   const etendre = (t, a, b) => {
     const g = grille(t), A = coord(g, a), B = coord(g, b);
@@ -473,7 +561,10 @@ const Texte = (() => {
     td.append(p);
     return td;
   };
-  const cols = (t) => [...t.querySelectorAll('col')];
+  const cols = (t) => [...(t.querySelector('colgroup')?.children || [])];
+  // Place disponible pour un tableau ou une image : la page, ou la cellule où il se trouve.
+  const placeDans = (n) => { const c = celDe(n); if (!c) return dims().larg; const s = getComputedStyle(c); return c.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
+  const ajuster = (t, f) => [t, ...t.querySelectorAll('table')].forEach((x) => poserLargeurs(x, largeurs(x).map((v) => v * f)));
   const largeurs = (t) => cols(t).map((c) => parseFloat(c.style.width));
   const poserLargeurs = (t, l) => { cols(t).forEach((c, i) => { c.style.width = l[i] + 'px'; }); t.style.width = l.reduce((a, b) => a + b, 0) + 'px'; };
   const insererLigne = (apres) => {
@@ -509,7 +600,7 @@ const Texte = (() => {
       if (suivant) suivant.before(td); else z.t.rows[r].append(td);
       premier ||= td;
     });
-    const nl = [...l.slice(0, i), l[ref], ...l.slice(i)], total = l.reduce((a, b) => a + b, 0), f = Math.min(1, Math.max(total, dims().larg) / nl.reduce((a, b) => a + b, 0));
+    const nl = [...l.slice(0, i), l[ref], ...l.slice(i)], total = l.reduce((a, b) => a + b, 0), f = Math.min(1, Math.max(total, placeDans(z.t.parentNode)) / nl.reduce((a, b) => a + b, 0));
     const c = document.createElement('col'), cs = cols(z.t);
     if (cs[i]) cs[i].before(c); else z.t.querySelector('colgroup').append(c);
     poserLargeurs(z.t, nl.map((x) => x * f));
@@ -554,8 +645,8 @@ const Texte = (() => {
     const z = rectangle(); if (!z) { avertir('Sélectionner d’abord plusieurs cellules, en glissant la souris de l’une à l’autre.'); return; }
     memoriser();
     const [a, ...reste] = z.cellules;
-    for (const x of reste) { for (const p of [...x.children]) if (!vide(p)) a.append(p); x.remove(); }
-    if (a.children.length > 1 && vide(a.firstElementChild)) a.firstElementChild.remove();
+    for (const x of reste) { for (const p of [...x.children]) if (p.nodeName === 'TABLE' || !vide(p)) a.append(p); x.remove(); }
+    if (a.children.length > 1 && a.firstElementChild.nodeName === 'P' && vide(a.firstElementChild)) a.firstElementChild.remove();
     a.colSpan = z.c2 - z.c + 1; a.rowSpan = z.r2 - z.r + 1;
     // Lignes devenues vides : elles sont retirées.
     [...z.t.rows].forEach((r, i) => { if (!r.cells.length) { for (const x of new Set(grille(z.t)[i])) if (x.rowSpan > 1) x.rowSpan--; r.remove(); } });
@@ -763,7 +854,7 @@ const Texte = (() => {
 
   // ═════════ Insérer ═════════
   const natif = (c, v) => { interne = true; try { return document.execCommand(c, false, v); } finally { interne = false; } };
-  const viderCellules = (z) => { for (const c of z.cellules) { const p = c.querySelector('p'); [...c.children].forEach((x) => x !== p && x.remove()); p.replaceChildren(document.createElement('br')); } };
+  const viderCellules = (z) => { for (const c of z.cellules) { const p = [...c.children].find((x) => x.nodeName === 'P'); [...c.children].forEach((x) => x !== p && x.remove()); p.replaceChildren(document.createElement('br')); } };
   const effacerSel = () => {
     const z = rectangle();
     if (z) { viderCellules(z); curseur(z.cellules[0].querySelector('p'), 0); } else if (!sel().isCollapsed) { natif('delete'); if (soigner()) curseur(paras()[0], 0); }
@@ -795,9 +886,12 @@ const Texte = (() => {
   const insererBlocs = (blocs) => { // paragraphes et tableaux, à l'endroit du curseur
     effacerSel();
     const cel = celDe(sel().anchorNode);
-    if (cel) blocs = blocs.flatMap((b) => (b.nodeName === 'TABLE' ? [...b.querySelectorAll('p')] : [b]));
+    if (cel) { // un tableau trop large est réduit à la largeur de la cellule
+      const max = placeDans(cel);
+      for (const t of blocs) if (t.nodeName === 'TABLE') { delete t.dataset.h; t.style.margin = ''; const l = largeurs(t).reduce((a, b) => a + b, 0); if (l > max) ajuster(t, max / l); }
+    }
     let p = position(sel().anchorNode, sel().anchorOffset)[0];
-    if (!vide(p)) { const [, o] = couper(), q = p.cloneNode(false); q.removeAttribute('data-sp'); while (p.childNodes.length > o) q.append(p.childNodes[o]); p.after(q); if (vide(p)) { p.before(...blocs); p.remove(); p = q; } else p = q; p.before(...blocs.filter((b) => !b.contains(p))); if (vide(p) && blocs[blocs.length - 1].nodeName === 'P') p.remove(); } else {
+    if (!vide(p)) { const [, o] = couper(), q = p.cloneNode(false); q.removeAttribute('data-sp'); q.removeAttribute('data-sec'); while (p.childNodes.length > o) q.append(p.childNodes[o]); p.after(q); if (vide(p)) { p.before(...blocs); p.remove(); p = q; } else p = q; p.before(...blocs.filter((b) => !b.contains(p))); if (vide(p) && blocs[blocs.length - 1].nodeName === 'P') p.remove(); } else {
       p.before(...blocs);
       if (blocs[blocs.length - 1].nodeName === 'P') p.remove();
     }
@@ -813,7 +907,7 @@ const Texte = (() => {
     if (lignes.length === 1) return;
     natif('insertParagraph');
     const p = position(sel().anchorNode, sel().anchorOffset)[0], a = sel().anchorNode, sp = element(a).closest('span:not(.eq)');
-    p.removeAttribute('data-sp');
+    p.removeAttribute('data-sp'); p.removeAttribute('data-sec');
     for (const l of lignes.slice(1, -1)) {
       const q = p.cloneNode(false);
       if (l) { const s = sp && p.contains(sp) ? sp.cloneNode(false) : null; if (s) { s.append(l); q.append(s); } else q.append(l); } else q.append(document.createElement('br'));
@@ -828,7 +922,7 @@ const Texte = (() => {
       try { x = await preparerImage(f); } catch (e) { ratees++; continue; }
       reprendreSel();
       memoriser();
-      const d = dims(), max = celDe(sel().anchorNode) ? celDe(sel().anchorNode).clientWidth - 0.4 * CM : d.larg, r = Math.min(1, max / x.l, (d.haut * 0.6) / x.h);
+      const d = dims(), max = placeDans(sel().anchorNode), r = Math.min(1, max / x.l, (d.haut * 0.6) / x.h);
       const im = document.createElement('img');
       im.dataset.i = nouvelleImage(x.data); im.alt = ''; im.draggable = false;
       im.style.width = Math.round(x.l * r) + 'px'; im.style.height = Math.round(x.h * r) + 'px';
@@ -906,12 +1000,96 @@ const Texte = (() => {
     if (!image) return;
     memoriser();
     const p = paraDe(image), a = placeDe(image), b = placeDe(p);
-    image.style.left = ''; image.style.top = '';
-    if (h === 'ligne') delete image.dataset.h; else image.dataset.h = h;
-    if (h === 'libre') { image.style.left = a.x - b.x + 'px'; image.style.top = a.y - b.y + 'px'; }
+    for (const x of ['left', 'top', 'margin', 'shapeOutside']) image.style[x] = '';
+    const libre = h === 'libre' || h === 'derriere';
+    delete image.dataset.r;
+    if (h === 'derriere') image.dataset.r = '1';
+    if (h === 'ligne') delete image.dataset.h; else image.dataset.h = libre ? 'libre' : h;
+    if (libre) { image.style.left = a.x - b.x + 'px'; image.style.top = a.y - b.y + 'px'; }
     if (h === 'gauche' || h === 'droite') p.prepend(image);
     fini();
     champsImage();
+  };
+
+  // ═════════ Images d'un fichier ouvert ═════════
+  // data-a (à l'ouverture seulement) : position demandée par le fichier. Elle est convertie en marges autour de l'image, puis vérifiée.
+  const MIN = 2.54 * CM; // en dessous de cette largeur, le texte ne passe pas à côté de l'image
+  const cote = (g, d, w) => (w === 'haut' ? 'seule' : w === 'right' ? 'gauche' : w === 'left' ? 'droite' : g > MIN && g >= d ? 'droite' : d > MIN ? 'gauche' : 'seule');
+  const ancrer = () => {
+    const liste = [...doc.querySelectorAll('img[data-a]')], L = largeurMax();
+    const lieux = (im) => { const p = paraDe(im), c = getComputedStyle(p), b = placeDe(p), g = parseFloat(c.marginLeft); return { p, y: b.y, x: b.x - g, l: b.l + g + parseFloat(c.marginRight), interieur: g + parseFloat(c.paddingLeft) + parseFloat(c.borderLeftWidth), bord: g + parseFloat(c.borderLeftWidth) }; };
+    const lireInfo = (im) => {
+      const a = JSON.parse(im.dataset.a), z = lieux(im), [w, h] = taille(im), f = [...P].reverse().find((q) => q.y <= z.y) || P[0], gx = (L - f.d.l) / 2, page0 = celDe(im) ? null : z;
+      const [bx, lx] = { page: [gx, f.d.l], leftMargin: [gx, f.d.mg], rightMargin: [gx + f.d.l - f.d.md, f.d.md], margin: page0 ? [z.x, z.l] : [gx + f.d.mg, f.d.larg] }[a.h] || [z.x, z.l];
+      const [by, ly] = { page: [f.y, f.d.h], margin: [f.y + f.d.mh, f.d.haut], topMargin: [f.y, f.d.mh], bottomMargin: [f.y + f.d.h - f.d.mb, f.d.mb] }[a.v] || [z.y, 0];
+      const place = (al, b, l, t, o) => b + ({ left: 0, top: 0, inside: 0, center: (l - t) / 2, right: l - t, bottom: l - t, outside: l - t }[al] ?? o);
+      return { im, p: z.p, w, h, wrap: a.w, x: place(a.ha, bx, lx, w, a.x) - z.x, y: place(a.va, by, ly, h, a.y) - z.y, l: z.l };
+    }, infos = liste.map(lireInfo);
+    const flottes = infos.filter((i) => i.wrap !== 'aucun');
+    // Une image placée plus haut que son paragraphe est rattachée à un paragraphe d'avant, pour que le texte la contourne.
+    for (const i of flottes) while (i.y < -2 && i.p.previousElementSibling?.nodeName === 'P' && !i.p.hasAttribute('data-sp') && !i.p.dataset.sec) { const q = i.p.previousElementSibling; i.y += placeDe(i.p).y - placeDe(q).y; i.p = q; }
+    const faits = new Set();
+    for (const i of flottes) {
+      if (faits.has(i)) continue;
+      // Les images côte à côte vont du même côté du texte.
+      const g = [i];
+      for (let n = 0; n < g.length; n++) for (const j of flottes) if (!g.includes(j) && !faits.has(j) && j.p === i.p && j.y < g[n].y + g[n].h && g[n].y < j.y + j.h) g.push(j);
+      const c = cote(Math.min(...g.map((j) => j.x)), i.l - Math.max(...g.map((j) => j.x + j.w)), i.wrap);
+      g.sort((a, b) => (c === 'droite' ? b.x - a.x : a.x - b.x)).forEach((j, n) => { faits.add(j); j.c = c; j.seule = c === 'seule' && n === g.length - 1; });
+      const premier = [...i.p.childNodes].find((n) => !(n.nodeName === 'IMG' && n.dataset.h)) || null;
+      for (const j of g) { i.p.insertBefore(j.im, premier); j.im.dataset.h = c === 'droite' ? 'droite' : 'gauche'; }
+    }
+    const regler1 = (i) => {
+      const s = i.im.style, dr = i.c === 'droite';
+      s[dr ? 'marginRight' : 'marginLeft'] = i.mx.toFixed(2) + 'px';
+      s.marginTop = i.my.toFixed(2) + 'px';
+      if (i.seule) s.marginRight = Math.max(0, i.l - i.x - i.w).toFixed(2) + 'px';
+      s.shapeOutside = i.my > 0.5 ? `inset(${i.my.toFixed(2)}px 0 0 0)` : '';
+    };
+    for (const i of flottes) { const z = lieux(i.im); i.mx = i.c === 'droite' ? i.l - i.x - i.w : i.x - z.interieur; i.my = i.y; regler1(i); }
+    for (let n = 0; n < 4; n++) { degager(); for (const i of flottes) {
+      const z = lieux(i.im), b = placeDe(i.im), ex = i.x - (b.x - z.x), ey = i.y - (b.y - z.y);
+      i.err = [ex, ey];
+      if (Math.abs(ex) < 0.5 && Math.abs(ey) < 0.5) continue;
+      i.mx += i.c === 'droite' ? -ex : ex; i.my += ey;
+      regler1(i);
+    } }
+    miseEnPage(); titresEnHaut(); remonter();
+    // Images sans habillage : en dernier, quand les paragraphes ne bougent plus.
+    for (const { im, wrap } of infos) {
+      if (wrap === 'aucun') { const i = lireInfo(im), z = lieux(im); im.style.left = (i.x - z.bord).toFixed(2) + 'px'; im.style.top = i.y.toFixed(2) + 'px'; }
+      im.removeAttribute('data-a');
+    }
+  };
+
+  // Tableau que le fichier fixe en haut d'une page (data-y) : il commence une page s'il est arrivé plus bas.
+  const titresEnHaut = () => {
+    // Deux tableaux fixés sur la même page peuvent être écrits dans le désordre : le plus haut passe devant.
+    for (const t of doc.querySelectorAll('#doc>table[data-y]')) {
+      const x = placement.find((q) => q.b === t);
+      let n = t.nextElementSibling;
+      while (n && blanc(n) && !n.hasAttribute('data-sp') && !n.dataset.sec) n = n.nextElementSibling;
+      if (x && n?.dataset.y && !n.hasAttribute('data-sp') && !n.dataset.sec && x.haut < 2 * CM && +t.dataset.y > 5 * CM && +n.dataset.y + n.offsetHeight < +t.dataset.y + CM) { t.before(n); const p = n.nextElementSibling; if (p === t) n.after(creerP()); soigner(); miseEnPage(); }
+    }
+    for (const t of doc.querySelectorAll('#doc>table[data-y]')) {
+      const y = +t.dataset.y, x = placement.find((q) => q.b === t), p = P[x?.page];
+      t.removeAttribute('data-y');
+      if (p && y < p.d.mh + 1.5 * CM && x.haut + p.d.mh > y + 2 * CM) { t.dataset.sp = '1'; miseEnPage(); }
+    }
+  };
+
+  // Image qui dépasserait du bas de la page : elle remonte dans sa page, comme dans le logiciel d'origine, si elle était décalée vers le bas.
+  const remonter = () => {
+    for (let n = 0; n < 40; n++) {
+      const x = placement.find((q) => q.trop > 0 && !q.b.dataset.vu); if (!x) break;
+      x.b.dataset.vu = '1';
+      const ims = [...x.b.querySelectorAll('img[data-h=gauche],img[data-h=droite]')], y = (im) => parseFloat(im.style.marginTop) || 0;
+      if (ims.length !== 1 || y(ims[0]) < x.trop) continue;
+      const v = y(ims[0]) - x.trop;
+      ims[0].style.marginTop = v.toFixed(2) + 'px'; ims[0].style.shapeOutside = v > 0.5 ? `inset(${v.toFixed(2)}px 0 0 0)` : '';
+      miseEnPage();
+    }
+    doc.querySelectorAll('[data-vu]').forEach((b) => b.removeAttribute('data-vu'));
   };
 
   // ═════════ Fenêtres et menus ═════════
@@ -1019,7 +1197,7 @@ const Texte = (() => {
       menu(b, [d]);
     },
     marges: (b) => menu(b, [...[['Normales : 2,5 cm partout', [2.5, 2.5, 2.5, 2.5]], ['Moyennes : 2,5 cm et 2 cm', [2.5, 2, 2.5, 2]], ['Étroites : 1,27 cm partout', [1.27, 1.27, 1.27, 1.27]], ['Larges : 2,5 cm et 5 cm', [2.5, 5, 2.5, 5]]].map(([t, m]) => [t, () => changerPage({ m })]), '-', ['Personnaliser…', async () => {
-      const ch = (n, t, v) => `<label>${t} (cm)<input type="number" name="${n}" min="0" max="8" step="0.1" value="${v}"></label>`, [h, d, ba, g] = page.m;
+      const ch = (n, t, v) => `<label>${t} (cm)<input type="number" name="${n}" min="0" max="8" step="0.1" value="${v}"></label>`, [h, d, ba, g] = sections()[secIci()].c.m;
       const r = await fenetre('Marges', `<div class="deux">${ch('h', 'Haut', h)}${ch('b', 'Bas', ba)}${ch('g', 'Gauche', g)}${ch('d', 'Droite', d)}</div>`, { valider: (v) => ([v.h, v.b, v.g, v.d].every((x) => x !== '' && +x >= 0 && +x <= 8) ? '' : 'Entrer des marges entre 0 et 8 cm.') });
       if (r) changerPage({ m: [+r.h, +r.d, +r.b, +r.g] });
     }]]),
@@ -1029,8 +1207,18 @@ const Texte = (() => {
     ftrait: (b) => { palette(b, (c) => forme({ c }), 'Aucun contour'); if (menuOuvert) { menuOuvert.m.append(document.createElement('hr')); for (const e of [1, 2, 4, 6]) { const x = document.createElement('button'); x.type = 'button'; x.textContent = `Épaisseur ${e}`; x.onclick = () => { fermerMenu(); forme({ e }); }; menuOuvert.m.append(x); } } },
   };
   const forme = (x) => { if (!image?.dataset.f) return; memoriser(); image.dataset.f = JSON.stringify({ ...JSON.parse(image.dataset.f), ...x }); dessiner(image); fini(); };
-  const changerPage = (x) => { reprendreSel(); memoriser(); const avant = dims().larg; page = { ...page, ...x }; const f = dims().larg / avant; if (f !== 1) doc.querySelectorAll('table').forEach((t) => { const l = largeurs(t), tot = l.reduce((a, b) => a + b, 0); if (Math.abs(tot - avant) < 2 || tot > dims().larg) poserLargeurs(t, l.map((v) => (v * dims().larg) / tot)); }); fini(); dessinerRegle(); };
-  const tableau = (l, c) => { reprendreSel(); if (celDe(sel().anchorNode)) { avertir('Un tableau ne peut pas être placé dans une cellule. Cliquer en dehors du tableau.'); return; } memoriser(); const t = creerTableau(l, c); insererBlocs([t]); curseur(t.querySelector('p'), 0); fini(); };
+  // Les marges et l'orientation changent pour la section du curseur ; l'en-tête, là où il a été défini.
+  const changerPage = (x, k = null) => {
+    reprendreSel(); memoriser();
+    k ??= secIci();
+    const S = sections(), avant = dims(S[k].c).larg;
+    if (x.tete || x.pied) while (k && !lireSec(S[k].b)[x.tete ? 'tete' : 'pied']) k--;
+    if (k) S[k].b.dataset.sec = JSON.stringify({ ...lireSec(S[k].b), ...x }); else page = { ...page, ...x };
+    const larg = dims(sections()[k].c).larg;
+    if (larg !== avant) for (let b = S[k].b || doc.firstElementChild; b && b !== S[k + 1]?.b; b = b.nextElementSibling) if (b.nodeName === 'TABLE') { const tot = largeurs(b).reduce((a, c) => a + c, 0); if (Math.abs(tot - avant) < 2 || tot > larg) ajuster(b, larg / tot); }
+    fini(); dessinerRegle();
+  };
+  const tableau = (l, c) => { reprendreSel(); memoriser(); const t = creerTableau(l, c, placeDans(sel().anchorNode)); insererBlocs([t]); curseur(t.querySelector('p'), 0); fini(); };
   const taper = (t) => { reprendreSel(); memoriser(); effacerSel(); natif('insertText', t); fini(); };
 
   const lien = async () => {
@@ -1074,10 +1262,10 @@ const Texte = (() => {
     soigner();
     fini();
   };
-  const entete = async (quoi) => {
-    const e = page[quoi], pied = quoi === 'pied', opt = (v, t, c) => `<option value="${v}"${v === c ? ' selected' : ''}>${t}</option>`;
+  const entete = async (quoi, k = secIci()) => {
+    const e = sections()[k].c[quoi], pied = quoi === 'pied', opt = (v, t, c) => `<option value="${v}"${v === c ? ' selected' : ''}>${t}</option>`;
     const r = await fenetre(pied ? 'Pied de page' : 'En-tête', `<label>Texte, répété sur chaque page<input name="t" value="${xml(e.t)}"></label><div class="deux"><label>Position<select name="a">${opt('left', 'À gauche', e.a)}${opt('center', 'Au centre', e.a)}${opt('right', 'À droite', e.a)}</select></label><label>Numéro de page<select name="n">${opt('', 'Aucun', e.n || '')}${opt('n', '1', e.n)}${opt('nt', 'Page 1 sur 2', e.n)}</select></label></div>`);
-    if (r) changerPage({ [quoi]: { t: r.t.trim(), a: r.a, n: r.n } });
+    if (r) changerPage({ [quoi]: { t: r.t.trim(), a: r.a, n: r.n } }, k);
   };
 
   // ═════════ Rechercher, remplacer ═════════
@@ -1147,6 +1335,7 @@ const Texte = (() => {
       });
     }
     boite.querySelectorAll('.eq').forEach((e) => { if (e.style.length === 0) e.removeAttribute('style'); });
+    boite.querySelectorAll('[data-sec]').forEach((e) => e.removeAttribute('data-sec'));
     return boite;
   };
   const surCopie = (e, coupe) => {
@@ -1252,7 +1441,7 @@ const Texte = (() => {
     nommer(nettoyer(f.name.replace(/\.(docx|txt)$/i, '')));
     vue.scrollTop = 0;
     curseur(paras()[0], 0);
-    fini(); dessinerRegle();
+    fini(); ancrer(); fini(); dessinerRegle();
   };
   const nouveau = async () => {
     if (!vide(doc) || doc.querySelector('table') || page.tete.t || page.pied.t) { if (!(await fenetre('Nouveau document', '<p>Effacer la page et commencer un document vierge ? Ce qui n’a pas été enregistré dans un fichier sera perdu.</p>', { ok: 'Effacer et commencer' }))) return; }
@@ -1269,37 +1458,56 @@ const Texte = (() => {
   const styleImp = document.head.appendChild(document.createElement('style'));
   const preparerImpression = () => {
     miseEnPage();
-    const d = dims(), pas = d.h + ECART, boite = $('impression');
-    styleImp.textContent = `@page{size:${page.o === 'p' ? '210mm 297mm' : '297mm 210mm'};margin:0}`;
-    boite.replaceChildren(...Array.from({ length: nbPages }, (_, i) => {
-      const f = document.createElement('div'), t = document.createElement('div');
+    const S = sections(), boite = $('impression'), papier = (o) => `size:${o === 'p' ? '210mm 297mm' : '297mm 210mm'};margin:0`;
+    styleImp.textContent = `@page{${papier(page.o)}}@page autre{${papier(page.o === 'p' ? 'l' : 'p')}}`;
+    // Garde d'un tableau ce qui est sur la page i ; une ligne coupée est refermée en bas et rouverte en haut.
+    const garder = (t, c, i) => {
+      const g = grille(t), l = [...t.rows], m = [...c.rows], ici = l.map((x) => { const q = lieux.get(x); return !q || (q.de <= i && q.a >= i); });
+      l.forEach((x, j) => {
+        const q = lieux.get(x);
+        if (!ici[j] || !q || q.de === q.a) return;
+        const a = Math.max(q.y, P[i].t), z = Math.min(q.z, P[i].t + P[i].d.haut);
+        m[j].style.height = z - a - 1 + 'px';
+        [...x.cells].forEach((y, k) => { const d = m[j].cells[k]; d.style.verticalAlign = 'top'; const enfants = [...d.children]; [...y.children].forEach((b, n) => { const o = lieux.get(b); if (o && (o.de > i || o.a < i)) enfants[n].remove(); else if (o && b.nodeName === 'TABLE' && o.a > o.de) garder(b, enfants[n], i); }); if (!d.children.length || (y.rowSpan > 1 && q.de < i)) d.replaceChildren(creerP()); });
+      });
+      const j0 = ici.indexOf(true);
+      if (j0 > 0) { // cellules fusionnées commencées plus haut
+        let avant = null;
+        for (const x of new Set(g[j0])) {
+          const k = coord(g, x);
+          if (k.r < j0) { const v = x.cloneNode(false); v.rowSpan = k.r2 - j0 + 1; v.append(creerP()); if (avant) avant.after(v); else m[j0].prepend(v); avant = v; } else avant = m[j0].cells[avant ? [...m[j0].cells].indexOf(avant) + 1 : 0];
+        }
+      }
+      m.forEach((x, j) => { if (!ici[j]) x.remove(); });
+    };
+    boite.replaceChildren(...P.map((p, i) => {
+      const f = document.createElement('div'), t = document.createElement('div'), d = p.d, c0 = S[p.s].c;
       f.className = 'imp';
-      f.style.cssText = `width:${d.l}px;height:${d.h - 1}px`;
-      decorPage(f, i, nbPages);
+      f.style.cssText = `width:${d.l}px;height:${d.h - 1}px${c0.o === page.o ? '' : ';page:autre'}`;
+      decorPage(f, p.no, nbPages, c0);
       t.className = 'texte';
       t.style.cssText = `left:${d.mg}px;top:${d.mh}px;width:${d.larg}px`;
       let premier = true;
       for (const x of placement) {
         if (x.page > i || x.fin < i) continue;
         const c = x.b.cloneNode(true);
-        if (x.b.nodeName === 'TABLE' && x.fin > x.page) { // garder les lignes de cette page
-          const base = doc.getBoundingClientRect().top;
-          [...x.b.rows].forEach((l, j) => { const r = l.getBoundingClientRect(), bas = (r.bottom - base) / zoom; const pg = Math.floor((bas - 1) / pas); if (pg !== i) c.rows[j].dataset.non = '1'; });
-          c.querySelectorAll('[data-non]').forEach((l) => l.remove());
-          c.style.marginTop = premier ? '0' : '';
-        } else if (premier) c.style.marginTop = x.page < i ? `${x.page * pas + x.haut - i * pas}px` : `${x.haut}px`;
+        if (x.b.nodeName === 'TABLE' && x.fin > x.page) garder(x.b, c, i);
+        if (x.mt !== null && !premier) { c.style.marginTop = `${x.mt}px`; c.style.clear = 'none'; }
+        if (premier) c.style.marginTop = x.page < i ? (x.b.nodeName === 'TABLE' ? '0' : `${P[x.page].t + x.haut - p.t}px`) : `${x.haut}px`;
         c.querySelectorAll?.('[contenteditable]').forEach((e) => e.removeAttribute('contenteditable'));
         t.append(c);
-        premier = false;
+        if (!flotte(x.b)) premier = false;
       }
       f.append(t);
       return f;
     }));
   };
   const titrePage = document.title;
-  addEventListener('beforeprint', () => { preparerImpression(); document.title = nomFichier || 'Document'; });
-  addEventListener('afterprint', () => { document.title = titrePage; $('impression').replaceChildren(); });
-  const imprimer = async () => { preparerImpression(); await Promise.all([...$('impression').querySelectorAll('img')].map((i) => i.decode().catch(() => {}))); print(); };
+  let pretImp = false; // pages déjà prêtes, images comprises
+  addEventListener('beforeprint', () => { if (!pretImp) preparerImpression(); document.title = nomFichier || 'Document'; });
+  addEventListener('afterprint', () => { pretImp = false; document.title = titrePage; $('impression').replaceChildren(); });
+  const preparer = async () => { preparerImpression(); await Promise.all([...$('impression').querySelectorAll('img')].map((i) => i.decode().catch(() => {}))); pretImp = true; };
+  const imprimer = async () => { await preparer(); print(); pretImp = false; };
 
   // ═════════ Commandes du ruban ═════════
   const TOUCHES = {}; // rempli plus bas
@@ -1307,7 +1515,7 @@ const Texte = (() => {
   const verticale = (v) => { reprendreSel(); const z = zoneCellules(); if (!z) return; memoriser(); z.cellules.forEach((c) => { c.style.verticalAlign = v === 'top' ? '' : v; }); fini(); };
   const pas = (sens) => { reprendreSel(); const t = allure(ici()).taille, l = sens > 0 ? TAILLES.find((x) => x > t) || t + 10 : [...TAILLES].reverse().find((x) => x < t) || Math.max(1, t - 1); mettre('fontSize', Math.min(400, l) + 'pt'); };
   const ACTIONS = {
-    nouveau, enregistrer, ouvrir: () => { $('f-doc').value = ''; $('f-doc').click(); }, annuler, retablir,
+    nouveau, enregistrer, imprimer, ouvrir: () => { $('f-doc').value = ''; $('f-doc').click(); }, annuler, retablir,
     coller: collerBouton, copier: () => { reprendreSel(); document.execCommand('copy'); }, couper: () => { reprendreSel(); document.execCommand('cut'); },
     pinceau: () => { if (pinceau) { pinceau = null; boutons(); return; } reprendreSel(); const p = position(sel().anchorNode, sel().anchorOffset)[0]; pinceau = { a: allure(ici()), css: p.style.cssText, s: p.dataset.s, l: p.dataset.l, n: p.dataset.n, t: p.dataset.t }; boutons(); },
     gras: () => basculer('fontWeight', 'gras', '700', '400'), italique: () => basculer('fontStyle', 'italique', 'italic', 'normal'), souligne: () => basculer('underline', 'souligne', true, false), barre: () => basculer('line-through', 'barre', true, false),
@@ -1328,7 +1536,7 @@ const Texte = (() => {
     ligneavant: () => insererLigne(false), ligneapres: () => insererLigne(true), colavant: () => insererColonne(false), colapres: () => insererColonne(true), suppligne: supprimerLignes, suppcol: supprimerColonnes,
     supptableau: () => { const z = zoneCellules(); if (z) { memoriser(); oterTableau(z.t); fini(); } }, fusionner, scinder, egaliser: () => { const z = zoneCellules(); if (z) { memoriser(); const l = largeurs(z.t), m = l.reduce((a, b) => a + b, 0) / l.length; poserLargeurs(z.t, l.map(() => m)); fini(); } },
     vhaut: () => verticale('top'), vmilieu: () => verticale('middle'), vbas: () => verticale('bottom'),
-    'h-ligne': () => habiller('ligne'), 'h-gauche': () => habiller('gauche'), 'h-droite': () => habiller('droite'), 'h-libre': () => habiller('libre'), suppimage: () => { if (!image) return; memoriser(); const im = image, p = paraDe(im); choisirImage(null); im.remove(); soigner(); doc.focus({ preventScroll: true }); curseur(p, 0); fini(); },
+    'h-ligne': () => habiller('ligne'), 'h-gauche': () => habiller('gauche'), 'h-droite': () => habiller('droite'), 'h-libre': () => habiller('libre'), 'h-derriere': () => habiller('derriere'), suppimage: () => { if (!image) return; memoriser(); const im = image, p = paraDe(im); choisirImage(null); im.remove(); soigner(); doc.focus({ preventScroll: true }); curseur(p, 0); fini(); },
     'ch-suivant': suivant, 'ch-un': remplacerUn, 'ch-tout': remplacerTout, 'ch-fermer': () => { $('chercher').hidden = true; reprendreSel(); },
   };
   const DE_TABLEAU = ['ligneavant', 'ligneapres', 'colavant', 'colapres', 'suppligne', 'suppcol', 'supptableau', 'fusionner', 'scinder', 'egaliser'];
@@ -1345,7 +1553,7 @@ const Texte = (() => {
   const bouton = (c, oui) => document.querySelectorAll(`[data-c="${c}"]`).forEach((b) => { if (!b.closest('.ribbon')) return; b.classList.toggle('on', !!oui); b.setAttribute('aria-pressed', !!oui); });
   const boutons = () => {
     bouton('marques', doc.classList.contains('marques')); bouton('orthographe', doc.spellcheck); bouton('regle', !$('regle').hasAttribute('hidden')); bouton('pinceau', pinceau);
-    if (image) for (const h of ['ligne', 'gauche', 'droite', 'libre']) bouton('h-' + h, (image.dataset.h || 'ligne') === h);
+    if (image) for (const h of ['ligne', 'gauche', 'droite', 'libre', 'derriere']) bouton('h-' + h, (image.dataset.r ? 'derriere' : image.dataset.h || 'ligne') === h);
     if (!dansDoc()) return;
     const a = allure(ici()), p = position(sel().anchorNode, sel().anchorOffset)[0], c = getComputedStyle(p);
     for (const k of ['gras', 'italique', 'souligne', 'barre']) bouton(k, a[k]);
@@ -1383,7 +1591,7 @@ const Texte = (() => {
   const choixListe = (s, v) => { if (![...s.options].some((o) => o.value === v)) { s.querySelector('[data-plus]')?.remove(); const o = new Option(v.replace('.', ','), v); o.dataset.plus = '1'; s.add(o, 0); } s.value = v; };
 
   // ═════════ Clavier et souris ═════════
-  Object.assign(TOUCHES, { s: 'enregistrer', o: 'ouvrir', b: 'gras', g: 'gras', i: 'italique', u: 'souligne', e: 'centrer', j: 'justifier', k: 'lien', f: 'rechercher', h: 'remplacer', y: 'retablir', z: 'annuler' });
+  Object.assign(TOUCHES, { p: 'imprimer', s: 'enregistrer', o: 'ouvrir', b: 'gras', g: 'gras', i: 'italique', u: 'souligne', e: 'centrer', j: 'justifier', k: 'lien', f: 'rechercher', h: 'remplacer', y: 'retablir', z: 'annuler' });
   const MAJ = { z: 'retablir', l: 'gauche', r: 'droite' };
   const bordP = (fin) => { const s = sel(); if (!s.isCollapsed || !dansDoc()) return null; const [p, o] = position(s.anchorNode, s.anchorOffset); if (vide(p)) return p; const t = texteP(p); return (fin ? t.slice(o) : t.slice(0, o)).replace(/\u200b/g, '') === '' ? p : null; };
   addEventListener('keydown', (e) => {
@@ -1407,7 +1615,7 @@ const Texte = (() => {
     if (e.key === 'Tab') {
       e.preventDefault();
       if (cel && !e.altKey) {
-        const t = cel.closest('table'), l = [...t.querySelectorAll('td')], i = l.indexOf(cel) + (e.shiftKey ? -1 : 1);
+        const t = cel.closest('table'), l = [...t.rows].flatMap((x) => [...x.cells]), i = l.indexOf(cel) + (e.shiftKey ? -1 : 1);
         if (i >= l.length) { curseur(cel.querySelector('p'), 0); insererLigne(true); } else if (i >= 0) { const q = l[i].querySelectorAll('p'); choisir(q[0], 0, q[q.length - 1], longueur(q[q.length - 1])); if (vide(l[i])) curseur(q[0], 0); boutons(); }
         return;
       }
@@ -1426,7 +1634,7 @@ const Texte = (() => {
       if (!p) return;
       const stop = () => { e.preventDefault(); };
       if (p.dataset.l || parseFloat(p.style.marginLeft) > 0) { stop(); if (p.dataset.l) { memoriser(); delete p.dataset.l; delete p.dataset.n; fini(); } else retrait(-1); return; }
-      if (p.hasAttribute('data-sp')) { stop(); memoriser(); p.removeAttribute('data-sp'); fini(); return; }
+      if (p.hasAttribute('data-sp') || p.dataset.sec) { stop(); memoriser(); p.removeAttribute('data-sp'); p.removeAttribute('data-sec'); fini(); return; }
       const a = p.previousElementSibling;
       if (!a && cel) { stop(); const t = cel.closest('table'); if (t.hasAttribute('data-sp') && cel === t.rows[0].cells[0]) { memoriser(); t.removeAttribute('data-sp'); fini(); } return; }
       if (a?.nodeName === 'TABLE') { stop(); const q = [...a.querySelectorAll('p')].pop(); if (vide(p) && p.nextElementSibling && p.nextElementSibling.nodeName !== 'TABLE') { memoriser(); p.remove(); } curseur(q, longueur(q)); fini(); }
@@ -1455,7 +1663,7 @@ const Texte = (() => {
     if (soigner() && !dansDoc()) curseur(paras()[0], 0);
     if (type === 'insertParagraph' && dansDoc()) {
       const p = position(s.anchorNode, s.anchorOffset)[0], a = p.previousElementSibling;
-      p.removeAttribute('data-sp');
+      p.removeAttribute('data-sp'); p.removeAttribute('data-sec');
       if (a?.nodeName === 'P' && vide(p)) {
         if (a.dataset.s) { delete p.dataset.s; p.replaceChildren(document.createElement('br')); p.style.cssText = ''; curseur(p, 0); }
         if (a.style.borderBottom && !a.style.borderTop && !a.style.borderLeft) { p.style.borderBottom = ''; p.style.paddingBottom = ''; }
@@ -1494,10 +1702,17 @@ const Texte = (() => {
   };
   doc.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) document.body.classList.toggle('colonne', !!bord(e)); });
   doc.addEventListener('pointerleave', () => document.body.classList.remove('colonne'));
-  doc.addEventListener('mousedown', (e) => { if (document.body.classList.contains('colonne') || e.target.nodeName === 'IMG') e.preventDefault(); });
+  doc.addEventListener('mousedown', (e) => { if (document.body.classList.contains('colonne') || e.target.nodeName === 'IMG' || (image && imageDerriere(e) === image)) e.preventDefault(); });
+  // Image placée derrière le texte : on la prend en cliquant là où il n'y a pas de lettre.
+  const imageDerriere = (e) => {
+    const im = document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.nodeName === 'IMG' && x.dataset.r); if (!im) return null;
+    const c = document.caretRangeFromPoint?.(e.clientX, e.clientY), n = c?.startContainer;
+    if (n && estTexte(n)) { const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some((b) => e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom)) return null; }
+    return im;
+  };
   doc.addEventListener('pointerdown', (e) => {
     if (e.button) return;
-    const im = e.target.nodeName === 'IMG' ? e.target : null;
+    const im = e.target.nodeName === 'IMG' ? e.target : imageDerriere(e);
     if (im) {
       doc.focus({ preventScroll: true });
       const p = paraDe(im);
@@ -1511,7 +1726,7 @@ const Texte = (() => {
     const l = largeurs(b.t), i = b.c, fin = i === l.length - 1;
     glisser(e, (dx) => {
       const n = [...l], min = 0.7 * CM;
-      if (fin) n[i] = Math.max(min, Math.min(l[i] + dx, l[i] + dims().larg + dims().md - l.reduce((a, c) => a + c, 0))); else { const m = Math.max(min - l[i], Math.min(dx, l[i + 1] - min)); n[i] += m; n[i + 1] -= m; }
+      if (fin) n[i] = Math.max(min, Math.min(l[i] + dx, l[i] + placeDans(b.t.parentNode) + (celDe(b.t.parentNode) ? 0 : dims().md) - l.reduce((a, c) => a + c, 0))); else { const m = Math.max(min - l[i], Math.min(dx, l[i + 1] - min)); n[i] += m; n[i + 1] -= m; }
       poserLargeurs(b.t, n);
     }, () => document.body.classList.remove('colonne'));
   });
@@ -1520,7 +1735,7 @@ const Texte = (() => {
     if (eq) equation(eq);
     else if (a && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (/^(https?|mailto):/i.test(a.href)) open(a.href, '_blank', 'noopener'); }
   });
-  pagesEl.addEventListener('dblclick', (e) => { const f = e.target.closest('.feuille'); if (!f) return; const r = f.getBoundingClientRect(), y = (e.clientY - r.top) / zoom; if (y < dims().mh) entete('tete'); else if (y > dims().h - dims().mb) entete('pied'); });
+  pagesEl.addEventListener('dblclick', (e) => { const f = e.target.closest('.feuille'); if (!f) return; const r = f.getBoundingClientRect(), y = (e.clientY - r.top) / zoom, p = P[[...pagesEl.children].indexOf(f)]; if (y < p.d.mh) entete('tete', p.s); else if (y > p.d.h - p.d.mb) entete('pied', p.s); });
   addEventListener('pointerup', () => {
     if (!pinceau) return;
     setTimeout(() => {
@@ -1582,6 +1797,7 @@ const Texte = (() => {
     cadre: FEUILLE + '<path d="M7.5 4.5h9v15h-9z" stroke-width="2"/>', statistiques: PAGEI + '<path d="M9 18v-4M12 18v-7M15 18v-2" stroke-width="2"/>', regle: '<path d="M1 8h22v8H1z" fill="#ffe4a0"/><path d="M5 8v4M9 8v3M13 8v4M17 8v3M21 8v4" stroke-width="1"/>', zoomlargeur: FEUILLE + '<path d="M7 12h10M9.5 9L7 12l2.5 3M14.5 9l2.5 3-2.5 3"/>', zoompage: FEUILLE + LIGNES,
     bordures: '<path d="M3 3h18v18H3z" fill="#fff" stroke-width="2.2"/><path d="M12 3v18M3 12h18" stroke-dasharray="2 2"/>', fond: '<path d="M4 11l8-8 8 8-8 8z" fill="#fff"/><path d="M5 11h14l-7 7z" fill="#4f81bd"/><path d="M21 14c1.5 2 1.5 4 0 4s-1.5-2 0-4z" fill="#4f81bd"/>', ffond: '<path d="M3 5h18v14H3z" fill="#9dbbe0"/>', ftrait: '<path d="M3 5h18v14H3z" fill="#fff" stroke-width="3"/>',
     'h-ligne': TEXTE + '<path d="M2 16h5M17 16h5" stroke="#8ea9cf"/><path d="M9 7h6v9H9z" fill="#9dbbe0"/>', 'h-gauche': TEXTE + '<path d="M13 8h9M13 12h9M13 16h9" stroke="#8ea9cf"/><path d="M2 8h8v8H2z" fill="#9dbbe0"/>', 'h-droite': TEXTE + '<path d="M2 8h9M2 12h9M2 16h9" stroke="#8ea9cf"/><path d="M14 8h8v8h-8z" fill="#9dbbe0"/>', 'h-libre': TEXTE + '<path d="M2 8h20M2 12h20M2 16h20" stroke="#8ea9cf"/><path d="M7 6h10v11H7z" fill="#9dbbe0"/><path d="M12 8v7M8.5 11.5h7"/>',
+    'h-derriere': '<path d="M7 6h10v11H7z" fill="#9dbbe0"/>' + TEXTE + '<path d="M2 8h20M2 12h20M2 16h20"/>',
     suppimage: '<path d="M5 5l14 14M19 5L5 19" stroke="#c0504d" stroke-width="3"/>',
   };
   document.querySelectorAll('.rb.big').forEach((b) => { const d = GRANDES[b.dataset.c || b.dataset.m]; if (d) b.querySelector('em').innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f497d" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; });
@@ -1624,7 +1840,7 @@ const Texte = (() => {
   curseur(paras()[0], 0);
   document.fonts?.ready.then(miseEnPage);
   document.fonts?.addEventListener('loadingdone', () => { faits = new WeakMap(); bientot(); });
-  addEventListener('resize', () => { if (dims().l * zoom > vue.clientWidth && innerWidth < 900) regler(Math.max(0.3, zoomLargeur())); });
+  addEventListener('resize', () => { if (largeurMax() * zoom > vue.clientWidth && innerWidth < 900) regler(Math.max(0.3, zoomLargeur())); });
 
-  return { doc, STYLES, PUCES, NUMEROS, IMAGES, CM, PT, ZW, PAGE0, dims, pile, allure, hexa, vide, grille, creerEq, formeSvg, taille, nouvelleImage, preparerImage, nomPolice, marque, separateur, get page() { return page; }, get nom() { return nomFichier; } };
+  return { preparer, sections, placeDe, placeDans, cote, doc, STYLES, PUCES, NUMEROS, IMAGES, CM, PT, ZW, PAGE0, dims, pile, allure, hexa, vide, grille, creerEq, formeSvg, taille, nouvelleImage, preparerImage, nomPolice, marque, separateur, get page() { return page; }, get nom() { return nomFichier; } };
 })();

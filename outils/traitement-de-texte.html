@@ -75,7 +75,7 @@
 </div>
 
 <div class="ribbon" data-r="image" hidden>
-<div class="grp"><div class="body"><button type="button" class="rb big" data-c="h-ligne" title="L’image se place comme une lettre"><em>▬</em>Dans le texte</button><button type="button" class="rb big" data-c="h-gauche"><em>◧</em>À gauche du texte</button><button type="button" class="rb big" data-c="h-droite"><em>◨</em>À droite du texte</button><button type="button" class="rb big" data-c="h-libre" title="L’image se déplace à la souris, par-dessus le texte"><em>✥</em>Libre</button></div><div class="lab">Position</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="h-ligne" title="L’image se place comme une lettre"><em>▬</em>Dans le texte</button><button type="button" class="rb big" data-c="h-gauche"><em>◧</em>À gauche du texte</button><button type="button" class="rb big" data-c="h-droite"><em>◨</em>À droite du texte</button><button type="button" class="rb big" data-c="h-libre" title="L’image se déplace à la souris, par-dessus le texte"><em>✥</em>Devant le texte</button><button type="button" class="rb big" data-c="h-derriere" title="L’image se déplace à la souris, sous le texte"><em>▤</em>Derrière le texte</button></div><div class="lab">Position</div></div>
 <div class="grp"><div class="body champs"><div><label>Largeur <input type="number" id="im-l" step="0.5" min="0.3" max="40"> cm</label><label>Hauteur <input type="number" id="im-h" step="0.5" min="0.1" max="40"> cm</label></div></div><div class="lab">Taille</div></div>
 <div class="grp" id="grp-forme"><div class="body"><button type="button" class="rb big" data-m="ffond"><em>◪</em>Remplir ▾</button><button type="button" class="rb big" data-m="ftrait"><em>▢</em>Contour ▾</button></div><div class="lab">Forme</div></div>
 <div class="grp"><div class="body"><button type="button" class="rb big" data-c="suppimage"><em>✕</em>Supprimer</button></div><div class="lab">Image</div></div>
@@ -99,7 +99,8 @@
 <li><b>Enregistrer sous :</b> en .docx pour pouvoir modifier le fichier plus tard, en PDF pour l’envoyer ou l’imprimer.</li>
 <li><b>Ouvrir un fichier :</b> .docx ou .txt, pas .doc. La liste de ce qui n’est pas repris s’affiche avant l’ouverture.</li>
 <li><b>Coller :</b> un texte venant d’ailleurs arrive sans sa mise en forme. Une image collée est gardée.</li>
-<li><b>Pages :</b> un paragraphe n’est pas coupé entre deux pages, il passe en entier à la suivante.</li>
+<li><b>Pages :</b> un paragraphe n’est pas coupé entre deux pages, il passe en entier à la suivante. Un tableau, lui, se coupe.</li>
+<li><b>Marges et orientation :</b> dans un fichier en plusieurs sections, elles changent pour la section où se trouve le curseur.</li>
 <li><b>Confidentialité :</b> aucun fichier n’est envoyé sur Internet.</li>
 </ul></details>
 <input type="file" id="f-image" accept="image/*" hidden><input type="file" id="f-doc" accept=".docx,.txt,.doc" hidden>

@@ -133,14 +133,15 @@ const Equations = (() => {
 
   // ───────── Vers le fichier .docx ; rpr : police et couleur du texte autour
   const omml = (texte, rpr = '') => {
-    const run = (v, droit) => `<m:r>${droit ? '<m:rPr><m:sty m:val="p"/></m:rPr>' : ''}<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>${rpr}</w:rPr><m:t xml:space="preserve">${x(v)}</m:t></m:r>`;
+    const run = (v, droit) => `<m:r>${droit ? `<m:rPr>${droit === 'nor' ? '<m:nor/>' : '<m:sty m:val="p"/>'}</m:rPr>` : ''}<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>${rpr}</w:rPr><m:t xml:space="preserve">${x(v)}</m:t></m:r>`;
     const e = (nom, n) => `<m:${nom}>${n ? om(n) : ''}</m:${nom}>`;
     const om = (n) => {
       switch (n.t) {
         case 'suite': return n.c.map(om).join('');
         case 'vide': return run('□', true);
         case 'droit': return run(n.v + ' ', true);
-        case 'n': case 'texte': return run(n.v, true);
+        case 'n': return run(n.v, true);
+        case 'texte': return run(n.v, 'nor');
         case 'i': case 'o': return run(n.v, /[°%€]/.test(n.v));
         case 'frac': return `<m:f>${e('num', n.a)}${e('den', n.b)}</m:f>`;
         case 'scripts': return n.h && n.d ? `<m:sSubSup>${e('e', n.b)}${e('sub', n.d)}${e('sup', n.h)}</m:sSubSup>` : n.h ? `<m:sSup>${e('e', n.b)}${e('sup', n.h)}</m:sSup>` : `<m:sSub>${e('e', n.b)}${e('sub', n.d)}</m:sSub>`;
@@ -171,7 +172,7 @@ const Equations = (() => {
           // Un mot écrit droit (« cm », « environ ») reste un mot ; les nombres, signes et fonctions passent tels quels.
           return droit && /\p{L}{2}|^\s*\p{L}\s*$/u.test(t) && !DROITS.includes(t.trim()) ? `"${t}"` : t.replace(/"/g, '').replace(/\p{L}{3,}(?:[ \u00a0]\p{L}+)*/gu, (m) => (DROITS.includes(m) ? m : `"${m}"`));
         }
-        case 'f': return `${groupe(enfant(n, 'num'))}/${groupe(enfant(n, 'den'))}`;
+        case 'f': return ` ${groupe(enfant(n, 'num'))}/${groupe(enfant(n, 'den'))} `; // les espaces séparent la fraction de ce qui l'entoure
         case 'sSup': return `${base(enfant(n, 'e'))}^${groupe(enfant(n, 'sup'))}`;
         case 'sSub': return `${base(enfant(n, 'e'))}_${groupe(enfant(n, 'sub'))}`;
         case 'sSubSup': return `${base(enfant(n, 'e'))}_${groupe(enfant(n, 'sub'))}^${groupe(enfant(n, 'sup'))}`;
