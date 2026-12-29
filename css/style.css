@@ -67,6 +67,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .classes .titre{display:block;font-size:52px;margin-bottom:8px}
 .classes svg{width:100%;max-height:140px}
 .bas{display:flex;flex-wrap:wrap;gap:36px 64px;padding:34px 40px 44px}
+[data-vue][hidden]{display:none}
+.entete{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 40px;padding:0 40px}
+.accueil .entete h1{padding-left:0;padding-right:0}
+.entete p{margin:0 0 12px;font-size:20px}
+.entete a{margin:0 0 12px auto;font-size:20px;font-weight:700}
+/* Page de présentation : compétences et CCF */
+.competences{margin:0;padding:0;list-style:none;counter-reset:c}
+.competences li{position:relative;padding:10px 0 10px 62px;border-top:2px solid var(--encre);counter-increment:c}
+.competences li:last-child{border-bottom:2px solid var(--encre)}
+.competences li::before{content:"C" counter(c);position:absolute;left:4px;top:8px;font:700 30px/1.2 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+.competences b{display:block;font-size:20px;line-height:1.3}
+.notes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.notes p{flex:1 1 130px;align-self:stretch;margin:0;padding:10px 14px;border:3px solid var(--encre);border-radius:4px}
+.notes p[class]{background:var(--classe)}
+.notes b{display:block;font:700 26px/1.2 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+.notes span{font-size:28px;font-weight:700}
+.regles{margin:0}
+.regles div{display:flex;flex-wrap:wrap;gap:0 16px;padding:7px 0}
+.regles dt{flex:0 0 160px;font-weight:700}
+.regles dd{flex:1 1 220px;margin:0}
 .bas section{flex:1 1 400px}
 .bas h2{font-size:32px;margin-bottom:14px}
 .derniere{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:12px;padding:14px 18px;border:3px solid var(--encre);border-left:16px solid var(--classe);border-radius:4px}
@@ -299,6 +319,11 @@ sub{font-size:.7em;line-height:0}
   .menu-outils{position:static} /* la liste s'ouvre sous le bandeau, sur toute la largeur */
   .menu-outils ul{top:100%;left:16px;right:16px;width:auto;min-width:0}
   .accueil h1{padding:6px 16px 14px;font-size:34px}
+  .entete{padding:0 16px}
+  .entete p,.entete a{margin-left:0;font-size:18px}
+  .notes{flex-direction:column;align-items:stretch;gap:4px}
+  .notes p{flex:none}
+  .notes span{text-align:center;line-height:1.1}
   .classes button:first-child{padding-left:16px}
   .classes .titre{font-size:44px}
   main.seance{padding-bottom:90px;font-size:18px} /* le bouton Calculatrice ne cache pas la dernière ligne */

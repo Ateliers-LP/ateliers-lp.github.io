@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathématiques</title>
+<title>Mathématiques Physique-Chimie</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M9 4V39H44' fill='none' stroke='%2316202e' stroke-width='5'/%3E%3Ccircle cx='30' cy='18' r='9' fill='%23ffc533' stroke='%2316202e' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
-<body class="accueil c-1mcva">
+<body class="accueil">
 <header class="haut">
-<a class="marque" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--classe)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie" hidden>Physique-Chimie</span></span></a>
+<a class="marque" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4V39H44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M9 18H22M30 39V27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="18" r="7.5" fill="var(--classe)" stroke="currentColor" stroke-width="3"/></svg><span class="titre">Mathématiques <span class="lie">Physique-Chimie</span></span></a>
 </header>
 <main>
+<div class="entete">
 <h1>Choisir sa classe</h1>
+<p data-vue="presentation">Les cours, les exercices et les outils numériques de l’année, classe par classe.</p>
+<a href="index.html" data-vue="classe" hidden>Présentation et CCF</a>
+</div>
 <div class="classes">
 <button type="button" class="c-2mtne quadrille" data-classe="2mtne" aria-pressed="false"><span><span class="titre">2MTNE</span>Seconde, métiers des transitions numérique et énergétique</span>
 <svg viewBox="0 0 400 210" aria-hidden="true"><path d="M20 10V190M10 105H392" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 105C50 5 80 5 110 105S170 205 200 105S260 5 290 105S350 205 380 105" stroke="#fff" stroke-width="8" fill="none"/><path d="M65 30V105" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><circle cx="65" cy="30" r="10" fill="#5b2a91" stroke="#fff" stroke-width="5"/><text style="fill:#fff" x="84" y="28" fill="#fff" font-size="21" font-weight="700">U max</text></svg></button>
-<button type="button" class="c-1mcva quadrille" data-classe="1mcva" aria-pressed="true"><span><span class="titre">1MCVA</span>Première commerce</span>
+<button type="button" class="c-1mcva quadrille" data-classe="1mcva" aria-pressed="false"><span><span class="titre">1MCVA</span>Première commerce</span>
 <svg viewBox="0 0 400 210" aria-hidden="true"><g transform="rotate(-7 200 105)"><path d="M58 113L106 55H352V171H106Z" fill="#16202e" opacity=".22"/><path d="M50 105L98 47H344V163H98Z" fill="#fff" stroke="#16202e" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="105" r="10" fill="#ffc533" stroke="#16202e" stroke-width="5"/><text x="130" y="91" fill="#16202e" font-size="25">240 €</text><path d="M126 83H200" stroke="#16202e" stroke-width="3"/><text x="130" y="143" fill="#16202e" font-size="50" font-weight="700">204 €</text><text x="262" y="91" fill="#16202e" font-size="25" font-weight="700">−15 %</text></g></svg></button>
 <button type="button" class="c-1mcvb quadrille" data-classe="1mcvb" aria-pressed="false"><span><span class="titre">1MCVB</span>Première vente</span>
 <svg viewBox="0 0 400 210" aria-hidden="true"><path d="M40 190V138H92V190ZM116 190V112H168V190ZM192 190V124H244V190ZM268 190V97.6H320V190Z" fill="#fff" stroke="#16202e" stroke-width="5" stroke-linejoin="round"/><path d="M20 10V190H380" fill="none" stroke="#16202e" stroke-width="3"/><text x="294" y="82" text-anchor="middle" font-size="24" font-weight="700">+40 %</text></svg></button>
@@ -25,9 +29,39 @@
 <button type="button" class="c-tmcvb quadrille" data-classe="tmcvb" aria-pressed="false"><span><span class="titre">TMCVB</span>Terminale vente</span>
 <svg viewBox="0 0 400 210" aria-hidden="true"><path d="M20 10V190H380" fill="none" stroke="#16202e" stroke-width="3"/><path d="M36 172L372 32" stroke="#16202e" stroke-width="5" stroke-dasharray="14 9"/><circle cx="60" cy="160" r="9" fill="#fff" stroke="#16202e" stroke-width="5"/><circle cx="105" cy="150" r="9" fill="#fff" stroke="#16202e" stroke-width="5"/><circle cx="150" cy="118" r="9" fill="#fff" stroke="#16202e" stroke-width="5"/><circle cx="200" cy="122" r="9" fill="#fff" stroke="#16202e" stroke-width="5"/><circle cx="245" cy="86" r="9" fill="#fff" stroke="#16202e" stroke-width="5"/><circle cx="295" cy="80" r="9" fill="#fff" stroke="#16202e" stroke-width="5"/><circle cx="340" cy="42" r="9" fill="#fff" stroke="#16202e" stroke-width="5"/><text x="250" y="160" font-size="21" font-weight="700">tendance</text></svg></button>
 </div>
-<div class="bas">
+<!-- Page de présentation : affichée à l'arrivée sur le site, tant qu'aucune classe n'est choisie (js/accueil.js) -->
+<div class="bas" data-vue="presentation">
+<section>
+<h2 class="titre">Les 5 compétences en maths</h2>
+<ol class="competences">
+<li><b>S’approprier</b> Chercher, trier et organiser les informations de l’énoncé.</li>
+<li><b>Analyser – Raisonner</b> Émettre une hypothèse, choisir une méthode.</li>
+<li><b>Réaliser</b> Appliquer la méthode : calculer, tracer, utiliser un outil numérique.</li>
+<li><b>Valider</b> Contrôler le résultat, le critiquer, conclure.</li>
+<li><b>Communiquer</b> Expliquer sa démarche et ses résultats, à l’écrit et à l’oral.</li>
+</ol>
+</section>
+<section>
+<h2 class="titre">Le CCF de maths</h2>
+<p>CCF veut dire contrôle en cours de formation. C’est une épreuve du bac, passée pendant l’année. Classes concernées : 1MCVA, 1MCVB, TMCVA et TMCVB.</p>
+<div class="notes">
+<p class="c-1mcva">En première <b>1 CCF sur 10</b></p>
+<span aria-hidden="true">+</span>
+<p class="c-tmcva">En terminale <b>1 CCF sur 10</b></p>
+<span aria-hidden="true">=</span>
+<p>Pour le bac <b>Note sur 20</b> coefficient 2</p>
+</div>
+<dl class="regles">
+<div><dt>Durée</dt><dd>Environ 1 h pour chaque CCF.</dd></div>
+<div><dt>Convocation</dt><dd>Elle est donnée avant l’épreuve.</dd></div>
+<div><dt>Outils numériques</dt><dd>La partie TICE est obligatoire : une partie du sujet se fait avec un outil numérique.</dd></div>
+<div><dt>Absence</dt><dd>Elle doit obligatoirement être justifiée.</dd></div>
+</dl>
+</section>
+</div>
+<div class="bas" data-vue="classe" hidden>
 <section id="activite">
-<h2 class="titre">Dernières activités de <span id="nom-classe">1MCVA</span></h2>
+<h2 class="titre">Dernières activités de <span id="nom-classe"></span></h2>
 <!-- Rempli tout seul à partir des chapitres : voir js/accueil.js -->
 <div id="dernieres"></div>
 </section>
@@ -96,7 +130,7 @@
 <a href="seances/aide-statistiques.html">Aide personnalisée : effectif, fréquence et moyenne</a>
 </div>
 </div>
-<div data-liste="1mcva">
+<div data-liste="1mcva" hidden>
 <details>
 <summary>Chapitre 1 : Probabilités</summary>
 <a href="seances/probabilites-a.html#1mcva" data-date="2026-09" data-matiere="Maths">Séance A – Rappels de seconde : cours et activités</a>
@@ -157,10 +191,10 @@
 </section>
 </div>
 </main>
-<script src="js/accueil.js?v=2"></script>
+<script src="js/accueil.js?v=3"></script>
 <script src="js/calculatrice.js?v=2"></script>
 <script src="js/adresse.js?v=2"></script>
 <script src="js/minuteur.js"></script>
-<script src="js/outils.js?v=2"></script>
+<script src="js/outils.js?v=3"></script>
 </body>
 </html>

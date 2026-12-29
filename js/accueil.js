@@ -1,4 +1,5 @@
-// Affiche les trois dernières activités et les chapitres de la classe choisie. L'adresse index.html#2mtne ouvre directement une classe.
+// À l'arrivée : la page de présentation, sans classe choisie. Une fois la classe choisie : ses trois dernières activités et ses chapitres.
+// L'adresse index.html#2mtne ouvre directement une classe.
 const boutons = [...document.querySelectorAll('[data-classe]')];
 function afficherDernieres(liste) {
   const recentes = [...liste.querySelectorAll('details a')].reverse(); // les annexes n'en font pas partie
@@ -29,9 +30,20 @@ function afficherDernieres(liste) {
     return carte;
   }));
 }
+function montrer(vue) { // 'presentation' ou 'classe'
+  document.querySelectorAll('[data-vue]').forEach((e) => { e.hidden = e.dataset.vue !== vue; });
+}
+function presenter() {
+  boutons.forEach((b) => b.setAttribute('aria-pressed', false));
+  document.body.className = 'accueil';
+  document.querySelector('.marque .lie').hidden = false;
+  document.title = 'Mathématiques Physique-Chimie';
+  try { sessionStorage.removeItem('classe'); } catch (e) {}
+  montrer('presentation');
+}
 function choisir(classe) {
   const actif = boutons.find((b) => b.dataset.classe === classe);
-  if (!actif) return;
+  if (!actif) return presenter();
   boutons.forEach((b) => b.setAttribute('aria-pressed', b === actif));
   document.querySelectorAll('[data-liste]').forEach((l) => { l.hidden = l.dataset.liste !== classe; });
   afficherDernieres(document.querySelector(`[data-liste="${classe}"]`));
@@ -40,12 +52,14 @@ function choisir(classe) {
   // Physique-chimie seulement chez les 2MTNE ; les autres classes ont « Mathématiques » tout court.
   document.querySelector('.marque .lie').hidden = classe !== '2mtne';
   document.title = classe === '2mtne' ? 'Mathématiques Physique-Chimie' : 'Mathématiques';
+  montrer('classe');
   try { sessionStorage.setItem('classe', classe); } catch (e) {} // pour le lien de retour des outils
 }
 boutons.forEach((b) => b.addEventListener('click', () => {
+  // Depuis la présentation, le bouton Précédent du navigateur y ramène.
+  const depuisPresentation = !document.body.className.includes('c-');
   choisir(b.dataset.classe);
-  history.replaceState(null, '', '#' + b.dataset.classe);
+  history[depuisPresentation ? 'pushState' : 'replaceState'](null, '', '#' + b.dataset.classe);
 }));
 addEventListener('hashchange', () => choisir(location.hash.slice(1)));
-choisir('1mcva');
 choisir(location.hash.slice(1));

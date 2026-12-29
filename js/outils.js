@@ -42,7 +42,8 @@
       choix.innerHTML = '<span></span><small>nouvel onglet</small>';
       choix.firstChild.textContent = outil.nom;
       choix.addEventListener('click', () => {
-        try { sessionStorage.setItem('classe', classeAffichee()); } catch (e) {}
+        const classe = classeAffichee(); // aucune sur la page de présentation
+        try { if (classe) sessionStorage.setItem('classe', classe); else sessionStorage.removeItem('classe'); } catch (e) {}
       });
     } else {
       choix = document.createElement('button');

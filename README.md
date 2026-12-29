@@ -2,7 +2,7 @@
 
 Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA, TMCVB ; A = commerce, B = vente). Pages HTML simples, sans installation : ouvrir `index.html`.
 
-- `index.html` : accueil : trois dernières activités et chapitres de chaque classe
+- `index.html` : accueil. À l’arrivée, page de présentation (5 compétences en maths, CCF des premières et terminales), sans classe choisie ; une fois la classe choisie (`index.html#1mcva`), ses trois dernières activités et ses chapitres
 - `seances/` : une page par séance (rappel, activité, cours, exemple)
 - `images/` : illustrations, un dossier par chapitre
 - `outils/` : calculatrice, tableur vide (`tableur.html`), le même avec l’exercice (`tableau-amortissement.html`), test des ions
