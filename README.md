@@ -7,6 +7,7 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - `images/` : illustrations, un dossier par chapitre
 - `outils/` : calculatrice, tableur vide (`tableur.html`), le même avec l’exercice (`tableau-amortissement.html`), test des ions
 - `outils/geogebra.html` : GeoGebra en pleine page (graphique, géométrie, 3D), travail gardé dans le navigateur
+- `outils/traitement-de-texte.html` : traitement de texte, page vierge pour toutes les classes ; `js/texte-editeur.js` (page, ruban, tableaux, images, impression et PDF), `js/texte-docx.js` (écrire et lire les .docx), `js/texte-equations.js` (équations écrites sur une ligne), police `polices/stix-two-math-400.woff2` (extrait de STIX Two Math, même licence OFL). Ne citer aucune marque de logiciel dans la page
 - `js/geogebra.js` : pour mettre une figure GeoGebra dans une séance ; mode d’emploi en haut du fichier. GeoGebra est chargé depuis www.geogebra.org
 - `js/atelier-amortissement.js` : atelier « Les tableaux d’amortissement » ; un mauvais arrondi donne un avertissement, sans être compté faux
 - `seances/lumiere-couleurs.html` : atelier « Lumière et couleurs » (2MTNE), avec une page par partie dans `seances/lumiere-couleurs/` ; onglets dans `js/lumiere-couleurs.js`

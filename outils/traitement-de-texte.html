@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traitement de texte – Mathématiques Physique-Chimie</title>
+<link rel="stylesheet" href="../css/polices.css">
+<link rel="stylesheet" href="../css/traitement-de-texte.css">
+</head>
+<body>
+<nav class="retour"><a href="../index.html">← Retour à l’accueil du site</a>
+<div class="actions"><button type="button" data-c="nouveau">Nouveau</button><button type="button" data-c="ouvrir">Ouvrir un fichier</button><button type="button" class="fort" data-c="enregistrer">Enregistrer sous</button></div></nav>
+
+<main class="win">
+<div class="title">
+<div class="qat"><button type="button" data-c="enregistrer" title="Enregistrer sous (Ctrl+S)"></button><button type="button" data-c="annuler" title="Annuler (Ctrl+Z)"></button><button type="button" data-c="retablir" title="Rétablir (Ctrl+Y)"></button></div>
+<div class="ttext" id="titre">Document1 – Traitement de texte</div>
+</div>
+<div class="tabs" id="onglets" role="tablist">
+<button type="button" role="tab" data-t="accueil">Accueil</button><button type="button" role="tab" data-t="insertion">Insertion</button><button type="button" role="tab" data-t="page">Mise en page</button><button type="button" role="tab" data-t="revision">Révision</button><button type="button" role="tab" data-t="affichage">Affichage</button><button type="button" role="tab" class="ctx" data-t="tableau" hidden>Outils de tableau</button><button type="button" role="tab" class="ctx" data-t="image" hidden>Outils d’image</button>
+</div>
+
+<div class="ribbon" data-r="accueil">
+<div class="grp"><div class="body">
+<button type="button" class="rb big" data-c="coller" title="Coller sans mise en forme (Ctrl+V)"><em></em>Coller</button>
+<div class="col"><button type="button" class="rb lbl" data-c="couper" title="Couper (Ctrl+X)">Couper</button><button type="button" class="rb lbl" data-c="copier" title="Copier (Ctrl+C)">Copier</button><button type="button" class="rb lbl" data-c="pinceau" title="Reproduire la mise en forme : cliquer ici, puis sélectionner le texte à changer">Reproduire</button></div>
+</div><div class="lab">Presse-papiers</div></div>
+<div class="grp"><div class="body"><div class="col">
+<div class="r"><select id="police" aria-label="Police" title="Police"></select><select id="taille" aria-label="Taille de la police" title="Taille"></select><button type="button" class="rb" data-c="plusgrand" title="Agrandir la police">A<sup>▲</sup></button><button type="button" class="rb" data-c="pluspetit" title="Réduire la police"><small>A</small><sup>▼</sup></button><button type="button" class="rb" data-c="effacerforme" title="Effacer la mise en forme">⌫A</button></div>
+<div class="r"><button type="button" class="rb" data-c="gras" title="Gras (Ctrl+B)"><b>G</b></button><button type="button" class="rb" data-c="italique" title="Italique (Ctrl+I)"><i>I</i></button><button type="button" class="rb" data-c="souligne" title="Souligné (Ctrl+U)"><u>S</u></button><button type="button" class="rb" data-c="barre" title="Barré"><s>abc</s></button><button type="button" class="rb" data-c="indice" title="Indice">x<sub>2</sub></button><button type="button" class="rb" data-c="exposant" title="Exposant">x<sup>2</sup></button><span class="gsep"></span>
+<span class="sp"><button type="button" class="rb coul" data-c="surligner" title="Surligner">ab<span class="bar" id="b-surligner"></span></button><button type="button" class="rb dd" data-m="surligner" title="Couleur de surlignage">▾</button></span>
+<span class="sp"><button type="button" class="rb coul" data-c="couleur" title="Couleur du texte"><b>A</b><span class="bar" id="b-couleur"></span></button><button type="button" class="rb dd" data-m="couleur" title="Choisir la couleur du texte">▾</button></span></div>
+</div></div><div class="lab">Police</div></div>
+<div class="grp"><div class="body"><div class="col">
+<div class="r"><span class="sp"><button type="button" class="rb" data-c="puces" title="Puces" data-i="puces"></button><button type="button" class="rb dd" data-m="puces" title="Choisir la puce">▾</button></span><span class="sp"><button type="button" class="rb" data-c="numeros" title="Numérotation" data-i="numeros"></button><button type="button" class="rb dd" data-m="numeros" title="Choisir la numérotation">▾</button></span><span class="gsep"></span><button type="button" class="rb" data-c="moinsretrait" title="Diminuer le retrait" data-i="moins"></button><button type="button" class="rb" data-c="plusretrait" title="Augmenter le retrait" data-i="plus"></button><span class="gsep"></span><button type="button" class="rb" data-c="marques" title="Afficher les marques (paragraphes, espaces, tabulations)">¶</button></div>
+<div class="r"><button type="button" class="rb" data-c="gauche" title="Aligner à gauche (Ctrl+Maj+L)" data-i="gauche"></button><button type="button" class="rb" data-c="centrer" title="Centrer (Ctrl+E)" data-i="centre"></button><button type="button" class="rb" data-c="droite" title="Aligner à droite (Ctrl+Maj+R)" data-i="droite"></button><button type="button" class="rb" data-c="justifier" title="Justifier (Ctrl+J)" data-i="justifie"></button><span class="gsep"></span><button type="button" class="rb" data-m="interligne" title="Interligne et espacement">▾</button><span class="sp"><button type="button" class="rb coul" data-c="fondpara" title="Fond du paragraphe ou de la cellule"><span class="bar" id="b-fond"></span></button><button type="button" class="rb dd" data-m="fond" title="Choisir la couleur de fond">▾</button></span><button type="button" class="rb" data-m="bordures" title="Bordures et traits">▾</button></div>
+</div></div><div class="lab">Paragraphe</div></div>
+<div class="grp"><div class="body styles" id="styles"></div><div class="lab">Style</div></div>
+<div class="grp"><div class="body"><div class="col"><button type="button" class="rb lbl" data-c="rechercher" title="Rechercher (Ctrl+F)">Rechercher</button><button type="button" class="rb lbl" data-c="remplacer" title="Remplacer (Ctrl+H)">Remplacer</button><button type="button" class="rb lbl" data-c="toutselect" title="Sélectionner tout (Ctrl+A)">Sélectionner tout</button></div></div><div class="lab">Modification</div></div>
+</div>
+
+<div class="ribbon" data-r="insertion" hidden>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="sautpage" title="Continuer sur une nouvelle page (Ctrl+Entrée)"><em>⤓</em>Saut de page</button></div><div class="lab">Pages</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-m="tableau"><em>▦</em>Tableau ▾</button></div><div class="lab">Tableaux</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="image"><em></em>Image</button><button type="button" class="rb big" data-m="formes"><em>◯</em>Formes ▾</button><button type="button" class="rb big" data-c="trait" title="Trait sur toute la largeur, sous le paragraphe"><em>―</em>Trait horizontal</button></div><div class="lab">Illustrations</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="lien" title="Lien (Ctrl+K)"><em></em>Lien</button></div><div class="lab">Liens</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="entete"><em>⬒</em>En-tête</button><button type="button" class="rb big" data-c="pied"><em>⬓</em>Pied de page</button></div><div class="lab">En-tête et pied de page</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="date"><em></em>Date du jour</button></div><div class="lab">Texte</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="equation"><em>π</em>Équation</button><button type="button" class="rb big" data-m="symboles"><em>Ω</em>Symbole ▾</button></div><div class="lab">Symboles</div></div>
+</div>
+
+<div class="ribbon" data-r="page" hidden>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-m="marges"><em>▣</em>Marges ▾</button><button type="button" class="rb big" data-m="orientation"><em>⤢</em>Orientation ▾</button><button type="button" class="rb big" data-c="sautpage"><em>⤓</em>Saut de page</button></div><div class="lab">Mise en page</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-m="cadre"><em>▢</em>Bordure de page ▾</button></div><div class="lab">Arrière-plan de la page</div></div>
+<div class="grp"><div class="body champs"><div><b>Retrait</b><label>À gauche <input type="number" id="ret-g" step="0.5" min="0" max="15"> cm</label><label>1<sup>re</sup> ligne <input type="number" id="ret-l" step="0.25" min="-5" max="10"> cm</label></div><div><b>Espacement</b><label>Avant <input type="number" id="esp-a" step="6" min="0" max="200"> pt</label><label>Après <input type="number" id="esp-b" step="6" min="0" max="200"> pt</label></div></div><div class="lab">Paragraphe</div></div>
+</div>
+
+<div class="ribbon" data-r="revision" hidden>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="orthographe" title="Souligner ou non les fautes en rouge"><em>ABC✓</em>Orthographe</button><p class="aide">Les fautes sont soulignées en rouge par le navigateur. Clic droit sur le mot pour voir les corrections proposées : rien n’est remplacé sans le demander.</p></div><div class="lab">Vérification</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="statistiques"><em>123</em>Compter les mots</button></div><div class="lab">Statistiques</div></div>
+</div>
+
+<div class="ribbon" data-r="affichage" hidden>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="regle"><em></em>Règle</button><button type="button" class="rb big" data-c="marques"><em>¶</em>Marques</button></div><div class="lab">Afficher</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="zoom100"><em>100</em>Taille réelle</button><button type="button" class="rb big" data-c="zoomlargeur"><em>↔</em>Largeur de la page</button><button type="button" class="rb big" data-c="zoompage"><em>▯</em>Page entière</button></div><div class="lab">Zoom</div></div>
+</div>
+
+<div class="ribbon" data-r="tableau" hidden>
+<div class="grp"><div class="body"><div class="col"><button type="button" class="rb lbl" data-c="ligneavant">Ligne au-dessus</button><button type="button" class="rb lbl" data-c="ligneapres">Ligne en dessous</button></div><div class="col"><button type="button" class="rb lbl" data-c="colavant">Colonne à gauche</button><button type="button" class="rb lbl" data-c="colapres">Colonne à droite</button></div></div><div class="lab">Insérer</div></div>
+<div class="grp"><div class="body"><div class="col"><button type="button" class="rb lbl" data-c="suppligne">Supprimer la ligne</button><button type="button" class="rb lbl" data-c="suppcol">Supprimer la colonne</button><button type="button" class="rb lbl" data-c="supptableau">Supprimer le tableau</button></div></div><div class="lab">Supprimer</div></div>
+<div class="grp"><div class="body"><div class="col"><button type="button" class="rb lbl" data-c="fusionner">Fusionner les cellules</button><button type="button" class="rb lbl" data-c="scinder">Séparer les cellules</button><button type="button" class="rb lbl" data-c="egaliser">Colonnes égales</button></div></div><div class="lab">Cellules</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-m="bordures"><em>⊞</em>Bordures ▾</button><button type="button" class="rb big" data-m="fond"><em>◪</em>Fond ▾</button></div><div class="lab">Apparence</div></div>
+<div class="grp"><div class="body"><div class="col"><button type="button" class="rb lbl" data-c="vhaut">En haut</button><button type="button" class="rb lbl" data-c="vmilieu">Au milieu</button><button type="button" class="rb lbl" data-c="vbas">En bas</button></div></div><div class="lab">Alignement vertical</div></div>
+</div>
+
+<div class="ribbon" data-r="image" hidden>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="h-ligne" title="L’image se place comme une lettre"><em>▬</em>Dans le texte</button><button type="button" class="rb big" data-c="h-gauche"><em>◧</em>À gauche du texte</button><button type="button" class="rb big" data-c="h-droite"><em>◨</em>À droite du texte</button><button type="button" class="rb big" data-c="h-libre" title="L’image se déplace à la souris, par-dessus le texte"><em>✥</em>Libre</button></div><div class="lab">Position</div></div>
+<div class="grp"><div class="body champs"><div><label>Largeur <input type="number" id="im-l" step="0.5" min="0.3" max="40"> cm</label><label>Hauteur <input type="number" id="im-h" step="0.5" min="0.1" max="40"> cm</label></div></div><div class="lab">Taille</div></div>
+<div class="grp" id="grp-forme"><div class="body"><button type="button" class="rb big" data-m="ffond"><em>◪</em>Remplir ▾</button><button type="button" class="rb big" data-m="ftrait"><em>▢</em>Contour ▾</button></div><div class="lab">Forme</div></div>
+<div class="grp"><div class="body"><button type="button" class="rb big" data-c="suppimage"><em>✕</em>Supprimer</button></div><div class="lab">Image</div></div>
+</div>
+
+<div id="chercher" class="chercher" hidden><label>Rechercher <input id="ch-t" type="text"></label><button type="button" data-c="ch-suivant">Suivant</button><span class="rempl"><label>Remplacer par <input id="ch-r" type="text"></label><button type="button" data-c="ch-un">Remplacer</button><button type="button" data-c="ch-tout">Remplacer tout</button></span><span id="ch-e" role="status"></span><button type="button" data-c="ch-fermer" aria-label="Fermer la recherche">✕</button></div>
+
+<div id="vue" class="vue">
+<svg id="regle" class="regle" aria-hidden="true"></svg>
+<div id="zone" class="zone"><div id="feuilles" class="feuilles">
+<div id="pages"></div>
+<div id="doc" class="texte" contenteditable="true" spellcheck="true" lang="fr" role="textbox" aria-multiline="true" aria-label="Page à écrire"><p><br></p></div>
+<div id="calque"></div>
+</div></div>
+</div>
+<div class="status"><span id="etat">Page 1 sur 1</span><span class="zm"><button type="button" data-c="zmoins" aria-label="Zoom arrière">−</button><button type="button" data-c="zoom100" id="zoomtxt" title="Revenir à 100 %">100 %</button><button type="button" data-c="zplus" aria-label="Zoom avant">+</button></span></div>
+</main>
+
+<details class="keys"><summary>À savoir (version bêta)</summary><ul>
+<li><b>Travail gardé :</b> enregistré tout seul dans ce navigateur, sur cet ordinateur. Sur un ordinateur partagé, l’élève suivant peut le voir : enregistrer le fichier, puis cliquer sur « Nouveau » pour effacer la page.</li>
+<li><b>Enregistrer sous :</b> en .docx pour pouvoir modifier le fichier plus tard, en PDF pour l’envoyer ou l’imprimer.</li>
+<li><b>Ouvrir un fichier :</b> .docx ou .txt, pas .doc. La liste de ce qui n’est pas repris s’affiche avant l’ouverture.</li>
+<li><b>Coller :</b> un texte venant d’ailleurs arrive sans sa mise en forme. Une image collée est gardée.</li>
+<li><b>Pages :</b> un paragraphe n’est pas coupé entre deux pages, il passe en entier à la suivante.</li>
+<li><b>Confidentialité :</b> aucun fichier n’est envoyé sur Internet.</li>
+</ul></details>
+<input type="file" id="f-image" accept="image/*" hidden><input type="file" id="f-doc" accept=".docx,.txt,.doc" hidden>
+<div id="impression" aria-hidden="true"></div>
+<script src="../js/texte-equations.js"></script>
+<script src="../js/texte-editeur.js"></script>
+<script src="../js/texte-docx.js"></script>
+<script src="../js/retour.js"></script>
+</body>
+</html>
