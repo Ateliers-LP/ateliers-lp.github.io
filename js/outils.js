@@ -2,7 +2,7 @@
 // Pour ajouter un outil : une ligne dans OUTILS. page : fichier du dossier outils/, ouvert dans un nouvel onglet ;
 // onglet : bouton déjà présent au bord de l'écran, que la ligne du menu ouvre sans quitter la page ;
 // classe : outil réservé à une classe.
-// Pour l'avoir sur une page, après adresse.js et minuteur.js : <script src="../js/outils.js"></script>
+// Pour l'avoir sur une page, après adresse.js et minuteur.js : <script src="../js/outils.js?v=2"></script>
 {
   const OUTILS = [
     { nom: 'Calculatrice', onglet: '.calc-onglet' },
@@ -58,7 +58,14 @@
     liste.append(ligne);
   });
   menu.append(bouton, liste);
-  document.querySelector('.haut .adresse-bouton').before(menu);
+  // Ordre des boutons, de gauche à droite : Minuteur, Outils numériques, Adresse du site dans le coin.
+  const haut = document.querySelector('.haut');
+  const adresse = haut.querySelector('.adresse-bouton:not(.minuteur-bouton)');
+  const minuteur = haut.querySelector('.minuteur-bouton');
+  const boutons = document.createElement('div');
+  boutons.className = 'boutons-haut';
+  boutons.append(...[minuteur, menu, adresse].filter(Boolean));
+  haut.append(boutons);
 
   bouton.addEventListener('click', () => basculer(liste.hidden));
   addEventListener('click', (e) => { if (!menu.contains(e.target)) basculer(false); });

@@ -8,9 +8,7 @@
   bouton.type = 'button';
   bouton.className = 'adresse-bouton';
   bouton.textContent = 'Adresse du site';
-  const nav = haut.querySelector('nav');
-  if (nav) nav.append(bouton);
-  else haut.insertBefore(bouton, haut.querySelector(':scope > .titre'));
+  haut.append(bouton); // rangé ensuite avec les autres boutons par js/outils.js
 
   // Dessin de la fenêtre du navigateur, écrit ici pour garder la police du site.
   const navigateur = `<svg class="navigateur" role="img" aria-label="Fenêtre du navigateur : une flèche montre la barre d’adresse, tout en haut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" fill="none" stroke="#16202e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">

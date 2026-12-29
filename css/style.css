@@ -33,20 +33,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .marque svg{width:42px;height:42px}
 .haut .titre{font-size:28px}
 .haut .lie{white-space:nowrap}
-.haut nav a{display:inline-block;padding:10px 0;margin-left:28px;font-weight:700;text-decoration:none}
-.adresse-bouton{min-height:44px;margin-left:auto;padding:6px 16px;border:2px solid currentColor;border-radius:4px;background:transparent;font-weight:700}
-.haut nav .adresse-bouton{margin-left:28px}
+/* Minuteur, Outils numériques, Adresse du site : rangés par js/outils.js */
+.boutons-haut{display:flex;flex-wrap:wrap;gap:8px 10px;margin-left:auto}
+.adresse-bouton{min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:4px;background:transparent;font-weight:700}
 /* Menu « Outils numériques » (js/outils.js) */
-.menu-outils{position:relative;margin-left:auto}
-.haut nav{display:flex;flex-wrap:wrap;align-items:center}
-.haut nav .menu-outils{margin-left:28px}
-.menu-outils+.adresse-bouton{margin-left:0}
-.haut nav .menu-outils+.adresse-bouton{margin-left:10px}
-.haut nav .menu-outils .adresse-bouton{margin-left:0}
+.menu-outils{position:relative}
 .menu-outils .adresse-bouton::after{content:"▾";content:"▾" / "";margin-left:8px}
 .menu-outils ul{position:absolute;z-index:12;top:calc(100% + 6px);right:0;width:max-content;min-width:100%;margin:0;padding:6px;border:3px solid var(--encre);border-radius:4px;background:#fff;color:var(--encre);list-style:none;box-shadow:0 6px 18px rgba(22,32,46,.3)}
 .menu-outils ul[hidden],body:not(.c-2mtne) .pour-2mtne{display:none}
-.menu-outils li>*,.haut nav .menu-outils li a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;min-height:44px;margin:0;padding:8px 12px;border:0;border-radius:2px;background:transparent;font-size:18px;font-weight:700;text-align:left;text-decoration:none}
+.menu-outils li>*{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;min-height:44px;margin:0;padding:8px 12px;border:0;border-radius:2px;background:transparent;font-size:18px;font-weight:700;text-align:left;text-decoration:none}
 .menu-outils li>:hover{background:#eef0f3}
 .menu-outils small{font-size:14px;font-weight:400}
 .c-2mtne .menu-outils li>:focus-visible{outline-offset:-2px}
@@ -230,8 +225,6 @@ sub{font-size:.7em;line-height:0}
 @media print{.ggb-attente{display:none}}
 
 /* Minuteur ou heure, fenêtre à déplacer (js/minuteur.js) */
-.haut .minuteur-bouton,.haut nav .minuteur-bouton{margin-left:0}
-.haut nav .minuteur-bouton{margin-left:10px}
 .minuteur{position:fixed;z-index:11;width:max-content;max-width:100vw;padding:8px 12px 12px;border:3px solid var(--encre);border-radius:8px;background:#fff;color:var(--encre);box-shadow:0 6px 18px rgba(22,32,46,.3);text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .minuteur.prise{cursor:grabbing}
 .minuteur[hidden],.minuteur [hidden]{display:none}
@@ -285,23 +278,11 @@ sub{font-size:.7em;line-height:0}
   .graphe-large{max-width:980px}
   .axe{max-width:900px}
 }
-/* Petit écran d'ordinateur : le bandeau de l'accueil, avec le menu des outils, tient sur une ligne */
-@media(min-width:901px) and (max-width:1450px){
-  .accueil .haut{gap:8px 12px}
-  .accueil .haut nav a,.accueil .haut nav .menu-outils{margin-left:16px}
-  .accueil .haut nav a{font-size:17px}
-  .accueil .haut nav .adresse-bouton{padding-left:10px;padding-right:10px;font-size:17px}
-}
 /* Tablette : le bandeau tient sur une ligne */
 @media(min-width:601px) and (max-width:900px){
   .haut{gap:6px 14px;padding-left:20px;padding-right:20px}
   .haut .titre{font-size:23px}
   .adresse-bouton{padding-left:10px;padding-right:10px;font-size:16px}
-  .accueil .haut nav>*{margin-left:10px}
-  .accueil .haut nav>:first-child{margin-left:0}
-  .menu-outils{margin-left:0}
-  .haut.classe .marque{margin-right:auto}
-  .haut nav a{font-size:16px}
 }
 /* Téléphone : bandeau sur deux lignes, titres et tableaux plus petits */
 @media(max-width:600px){
@@ -311,9 +292,9 @@ sub{font-size:.7em;line-height:0}
   .haut .titre{font-size:21px}
   .haut>.titre{order:-1;margin-left:auto}
   .haut .marque{order:-2}
-  .adresse-bouton{min-height:44px;margin-left:0;padding:4px 14px;font-size:16px}
-  .haut nav{display:flex;flex-wrap:wrap;gap:0 18px}
-  .haut nav a,.haut nav .adresse-bouton,.haut nav .minuteur-bouton,.menu-outils,.haut nav .menu-outils{margin-left:0}
+  .boutons-haut{gap:6px;margin:0 auto 0 0}
+  .adresse-bouton{min-height:44px;padding:4px 8px;font-size:15px}
+  .menu-outils .adresse-bouton::after{margin-left:4px}
   .haut{position:relative}
   .menu-outils{position:static} /* la liste s'ouvre sous le bandeau, sur toute la largeur */
   .menu-outils ul{top:100%;left:16px;right:16px;width:auto;min-width:0}
