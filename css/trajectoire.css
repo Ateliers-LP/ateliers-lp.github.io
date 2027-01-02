@@ -140,3 +140,7 @@ table.calcul td:first-child{white-space:nowrap}
 .projection .cote{display:flex;gap:30px;align-items:center;width:100%}
 .projection .cote table.calcul{margin:0}.projection .cote table.calcul td{padding-right:28px}
 .projection .lcd-calc{width:340px}.projection .lcd-calc b{font-size:34px}
+/* Formules et calculs : jamais coupés en fin de ligne */
+.formule-l{white-space:nowrap}
+@media(max-width:600px){.formule-l{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:bottom}}
+@media(max-width:600px){.donnee{font-size:22px;padding:8px 12px}}

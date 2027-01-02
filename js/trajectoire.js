@@ -266,7 +266,7 @@
         attendre(); horloge = setInterval(attendre, 500); return;
       }
       if (hote.montrer && !hote.fini) {
-        avis.innerHTML = `<b>Aide : ${i('a')} = ${hote.montrer(true)}.</b> La trajectoire à suivre est en pointillés rouges. À toi de trouver ${i('b')} et ${i('c')}, puis de lancer l’oiseau.`;
+        avis.innerHTML = `<b>Aide : <span class="formule-l">${i('a')} = ${hote.montrer(true)}</span>.</b> La trajectoire à suivre est en pointillés rouges. À toi de trouver ${i('b')} et ${i('c')}, puis de lancer l’oiseau.`;
         hote.scrollIntoView({ block: 'nearest' }); return;
       }
       avis.innerHTML = ''; solution.hidden = false; bouton.hidden = true;
