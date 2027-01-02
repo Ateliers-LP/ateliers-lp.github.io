@@ -107,3 +107,10 @@ td .case{width:78px}td .avis{display:block;max-width:150px;margin:auto}
 .projection table.abc{table-layout:fixed;font-size:34px}.projection table.abc th{width:auto}.projection table.abc th:first-child{width:45%}.projection table.abc td{height:76px}
 .projection [data-anim=hauteur]{width:100%}
 .projection .d:has([data-anim=hauteur]){height:auto}
+/* Exemple et exercices du rappel : énoncé sur une ligne, question, réponse */
+.expr{white-space:nowrap}
+.corps p:has(>.expr){max-width:none}
+.rappel .exercice{margin-bottom:22px}
+.rappel .verif{margin-bottom:0}
+.reponse{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.reponse .cases-rep{flex:1 1 300px}
