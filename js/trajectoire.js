@@ -237,6 +237,12 @@
   document.querySelectorAll('[data-anim=explorer]').forEach(explorer);
   document.querySelectorAll('[data-anim=lancer]').forEach(lancer);
 
+  /* ---------- Bouton « Ouvrir la calculatrice » : même calculatrice que l'onglet au bord de l'écran ---------- */
+  document.querySelectorAll('[data-calculatrice]').forEach((b) => b.addEventListener('click', () => {
+    const onglet = document.querySelector('.calc-onglet');
+    if (onglet && onglet.getAttribute('aria-expanded') === 'false') onglet.click();
+  }));
+
   /* ---------- Correction avec chronomètre ----------
      Une minute de recherche à partir du premier réglage. Ensuite : la correction,
      ou, pour un lancer, la trajectoire en pointillés et la valeur de a seulement.
