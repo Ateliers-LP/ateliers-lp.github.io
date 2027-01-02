@@ -120,13 +120,11 @@ td .case{width:78px}td .avis{display:block;max-width:150px;margin:auto}
 .chrono>p{flex:1 1 300px;margin:0}
 .chrono>.solution{flex:1 1 100%}
 .chrono [hidden]{display:none}
-/* Calcul détaillé, une étape par ligne */
-table.calcul{margin:0 0 12px;border-collapse:collapse}
-table.calcul td{padding:2px 28px 2px 0;border:0;text-align:left;background:none;color:inherit}
-table.calcul td:first-child{white-space:nowrap}
+/* Calcul détaillé à gauche, écran de la calculatrice à droite */
+.cote{display:flex;flex-wrap:wrap;gap:12px 70px;align-items:center;margin:0 0 14px}
+.cote .calcul{padding-left:28px}.cote .calcul p{margin:0 0 10px}.cote>div>p{margin:0 0 8px}
+.projection .cote .calcul p{margin:0 0 16px}
 .petit>i{font-size:17px}
-.projection table.calcul{width:auto;align-self:flex-start;font-size:30px}.projection table.calcul td{height:auto;padding:3px 50px 3px 0}
-@media(max-width:600px){table.calcul td{display:block;padding-right:0}table.calcul td+td{padding-bottom:8px;font-size:17px}}
 /* Questions et réponses numérotées */
 .q{margin:0 0 10px}.q table.valeurs{margin:6px 0 4px}
 /* Ce qu'il faut taper à la calculatrice */
@@ -135,10 +133,9 @@ table.calcul td:first-child{white-space:nowrap}
 .touches{display:flex;flex-wrap:wrap;gap:6px}
 .touches kbd{min-width:34px;padding:2px 8px;border:2px solid var(--encre);border-radius:6px;background:#fff;font:700 19px Andika,sans-serif;text-align:center}
 .lcd-calc{display:flex;flex-direction:column;width:250px;max-width:100%;padding:4px 10px 8px;border:5px solid #3c4240;border-radius:6px;background:#c6cebd;color:#14201a;font-family:"Courier New",Courier,monospace;line-height:1.3}
-.lcd-calc span{margin:0 -10px 4px;padding:0 10px;border-bottom:2px solid #14201a;font-size:16px;font-weight:700}
+.lcd-calc>span{margin:0 -10px 4px;padding:0 10px;border-bottom:2px solid #14201a;font-size:16px;font-weight:700}
 .lcd-calc b{font-size:25px;white-space:nowrap}.lcd-calc .res{text-align:right}
-.projection .cote{display:flex;gap:30px;align-items:center;width:100%}
-.projection .cote table.calcul{margin:0}.projection .cote table.calcul td{padding-right:28px}
+.projection .cote{display:flex;gap:90px;align-items:center;width:100%;margin:0}
 .projection .lcd-calc{width:340px}.projection .lcd-calc b{font-size:34px}
 /* Formules et calculs : jamais coupés en fin de ligne */
 .formule-l{white-space:nowrap}
