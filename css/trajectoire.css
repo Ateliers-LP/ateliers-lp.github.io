@@ -114,3 +114,16 @@ td .case{width:78px}td .avis{display:block;max-width:150px;margin:auto}
 .rappel .verif{margin-bottom:0}
 .reponse{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
 .reponse .cases-rep{flex:1 1 300px}
+/* Correction avec chronomètre */
+.chrono{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px}
+.chrono>button{min-height:48px;padding:8px 20px;border:3px solid var(--cours);border-radius:4px;background:#fff;color:var(--cours);font-size:18px;font-weight:700}
+.chrono>p{flex:1 1 300px;margin:0}
+.chrono>.solution{flex:1 1 100%}
+.chrono [hidden]{display:none}
+/* Calcul détaillé, une étape par ligne */
+table.calcul{margin:0 0 12px;border-collapse:collapse}
+table.calcul td{padding:2px 28px 2px 0;border:0;text-align:left;background:none;color:inherit}
+table.calcul td:first-child{white-space:nowrap}
+.petit>i{font-size:17px}
+.projection table.calcul{width:auto;align-self:flex-start;font-size:30px}.projection table.calcul td{height:auto;padding:3px 50px 3px 0}
+@media(max-width:600px){table.calcul td{display:block;padding-right:0}table.calcul td+td{padding-bottom:8px;font-size:17px}}

@@ -6,8 +6,8 @@
   const COURBE = '#1f5fa8', ENCRE = '#16202e';
   const NIVEAUX = {
     1: { cibles: [[2, 6], [4, 9], [8, 9], [10, 6]], butte: true },
-    2: { cibles: [[1, 6.5], [2, 8], [4, 8], [6, 4]] },
-    3: { cibles: [[2, 5], [4, 2], [8, 2], [10, 5]], pique: true },
+    2: { cibles: [[1, 5.5], [4, 10], [6, 8], [8, 2]], decor: 'desert', solution: [-0.5, 4, 2], depart: { a: -0.1, b: 1, c: 5 } },
+    3: { cibles: [[2, 5], [4, 2], [8, 2], [10, 5]], decor: 'neige', solution: [0.25, -3, 10], depart: { a: -0.1, b: 0, c: 6 } },
   };
   const ECART = 0.35; // écart toléré, en mètres, entre la trajectoire et le centre d'une cible
 
@@ -51,6 +51,24 @@
     }
     return d;
   }
+
+  // Décors des stages 2 et 3
+  const DECORS = {
+    desert({ X, Y, L, H }) {
+      const cactus = (x, k) => `<g transform="translate(${X(x)} ${Y(0)}) scale(${k})" fill="none" stroke="#5f9a4a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V-72M0-26H-22V-48M0-36H22V-60"/></g>`;
+      return `<rect width="${L}" height="${H}" fill="#fdeccb"/><circle cx="${X(11.3)}" cy="${Y(9.6)}" r="42" fill="#ffd064"/>`
+        + `<path d="M0 ${Y(0)}V${Y(3.4)}H${X(0.6)}L${X(1.2)} ${Y(1.4)}H${X(3)}L${X(3.4)} ${Y(4.2)}H${X(5.4)}L${X(5.9)} ${Y(1.2)}H${X(9)}L${X(9.5)} ${Y(3.6)}H${X(12)}L${X(12.5)} ${Y(1.6)}H${L}V${Y(0)}z" fill="#efbf92"/>`
+        + `<rect y="${Y(0)}" width="${L}" height="${H - Y(0)}" fill="#dfae62"/>${cactus(2.6, 1)}${cactus(10.3, 1.25)}${cactus(11.9, 0.8)}`;
+    },
+    neige({ X, Y, L, H }) {
+      const mont = (x, h, l) => `<path d="M${X(x - l)} ${Y(0)}L${X(x)} ${Y(h)}L${X(x + l)} ${Y(0)}z" fill="#b3c6e0"/><path d="M${X(x - l * 0.3)} ${Y(h * 0.7)}L${X(x)} ${Y(h)}L${X(x + l * 0.3)} ${Y(h * 0.7)}L${X(x + l * 0.1)} ${Y(h * 0.78)}L${X(x - l * 0.08)} ${Y(h * 0.68)}z" fill="#fff"/>`;
+      const sapin = (x, k) => `<g transform="translate(${X(x)} ${Y(0)}) scale(${k})"><path d="M-5 0V-14H5V0z" fill="#7a5230"/><path d="M-28-12 0-50 28-12zM-22-34 0-68 22-34zM-15-54 0-84 15-54z" fill="#4d8570"/></g>`;
+      let flocons = '';
+      for (let k = 0; k < 34; k++) flocons += `<circle cx="${(k * 97) % L}" cy="${(k * 61) % (Y(0) - 20)}" r="${2 + k % 3}" fill="#fff"/>`;
+      return `<rect width="${L}" height="${H}" fill="#d5e2f3"/>${mont(2.6, 6.4, 3.4)}${mont(10.6, 7.4, 3.6)}${mont(6.4, 4.6, 3)}${flocons}<rect y="${Y(0)}" width="${L}" height="${H - Y(0)}" fill="#f7fafd"/>${sapin(6, 0.9)}${sapin(11.7, 1.2)}${sapin(0.9, 0.8)}`;
+    },
+  };
+  const toucher = (hote) => { hote.premier = hote.premier || Date.now(); }; // départ du chronomètre de la correction
 
   let numero = 0;
   // Curseur : − glissière + valeur
@@ -103,7 +121,7 @@
       point.style.display = p ? '' : 'none';
       if (p) { point.setAttribute('cx', r.X(p[0])); point.setAttribute('cy', r.Y(p[1])); }
     };
-    for (const l of 'abc') { reglages[l] = curseur(l, bornes[l], depart[l], maj, l !== libre); cote.append(reglages[l].div); }
+    for (const l of 'abc') { reglages[l] = curseur(l, bornes[l], depart[l], () => { toucher(hote); maj(); }, l !== libre); cote.append(reglages[l].div); }
     const legende = { a: '', b: 'Point jaune : le sommet de la courbe.', c: 'Point jaune : là où la courbe coupe l’axe vertical.' }[libre];
     if (legende) { const p = document.createElement('p'); p.className = 'anim-legende'; p.textContent = legende; cote.append(p); }
     maj();
@@ -118,13 +136,14 @@
     const { X, Y, L, H } = r;
     const poly = (pts) => pts.map(([x, y]) => X(x) + ',' + Y(y)).join(' ');
     let decor = `<rect width="${L}" height="${H}" fill="#e3f1f8"/><path d="M0 ${Y(0)}V${Y(2.2)}Q${X(1.5)} ${Y(4.4)} ${X(4)} ${Y(2.4)}T${X(9)} ${Y(2.6)}T${L} ${Y(3)}V${Y(0)}z" fill="#c9e0d2"/><rect y="${Y(0)}" width="${L}" height="${H - Y(0)}" fill="#9cc27a"/>`;
+    if (n.decor) decor = DECORS[n.decor](r);
     const pied = 16 / 38; // du centre du cochon à ses pieds
     if (n.butte) decor += `<polygon points="${poly([[1.2, 0], [1.84, 6 - pied], [2.5, 6 - pied], [3.72, 9 - pied], [8.28, 9 - pied], [9.5, 6 - pied], [10.16, 6 - pied], [10.8, 0]])}" fill="#b98a5c" stroke="${ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>`;
     else n.cibles.forEach(([x, y]) => { decor += `<rect x="${X(x) - 5}" y="${Y(y - pied)}" width="10" height="${Y(0) - Y(y - pied)}" fill="#b98a5c" stroke="${ENCRE}" stroke-width="2"/>`; });
     const cibles = n.cibles.map(([x, y]) => `<g class="cible" transform="translate(${X(x)} ${Y(y)})" stroke="${ENCRE}" stroke-width="2"><circle class="halo" r="24" fill="#ffd83d"/>${cochon}</g>`).join('');
     const engin = `<path class="poteau" stroke="#7a5230" stroke-width="9"/><path d="M-13-16Q-13 0 0 2Q13 0 13-16" fill="none" stroke="#7a5230" stroke-width="8" stroke-linecap="round"/>`;
     const { svg, cote, formule } = poser(hote, r, decor + r.g
-      + `<path class="trace" fill="none" stroke="${COURBE}" stroke-width="4" stroke-dasharray="10 7"/>${cibles}<g class="engin" fill="none">${engin}</g><g class="projectile">${oiseau}</g>`,
+      + `<path class="trace" fill="none" stroke="${COURBE}" stroke-width="4" stroke-dasharray="10 7"/>${cibles}<path class="a-suivre" fill="none" stroke="#c00000" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 13"/><g class="engin" fill="none">${engin}</g>${n.solution ? `<circle cx="${X(0)}" cy="${Y(n.solution[2])}" r="11" fill="#ffc533" stroke="${ENCRE}" stroke-width="3"/>` : ''}<g class="projectile">${oiseau}</g>`,
     'Un oiseau rouge dans un lance-pierre, quatre cochons verts à toucher.');
     const trace = svg.querySelector('.trace'), projectile = svg.querySelector('.projectile'), lanceur = svg.querySelector('.engin'), poteau = svg.querySelector('.poteau');
     const groupes = [...svg.querySelectorAll('.cible')];
@@ -163,7 +182,9 @@
     bouton.addEventListener('click', () => {
       maj();
       const e = calcul(), total = e.touches.filter(Boolean).length;
+      toucher(hote);
       essais++; record = Math.max(record, total);
+      if (total === 4 || (maxi && essais >= maxi)) hote.fini = true;
       const finir = () => {
         bouton.disabled = false;
         if (maxi) {
@@ -189,11 +210,19 @@
       image = requestAnimationFrame(avancer);
     });
     const bornes = { a: [-1, 1, 0.05], b: [-5, 5, 0.5], c: [0, 11, 0.5] };
-    const depart = n.pique ? { a: -0.1, b: 0, c: 6 } : { a: -0.1, b: 1, c: 3 };
-    for (const l of 'abc') { reglages[l] = curseur(l, bornes[l], depart[l], maj); cote.append(reglages[l].div); }
+    const depart = n.depart || { a: -0.1, b: 1, c: 3 };
+    for (const l of 'abc') { reglages[l] = curseur(l, bornes[l], depart[l], () => { toucher(hote); maj(); }); cote.append(reglages[l].div); }
     cote.append(bouton, message);
     maj();
     hote.etat = () => ({ a: reglages.a.valeur, b: reglages.b.valeur, c: reglages.c.valeur });
+    // Trajectoire à atteindre, en pointillés rouges. Renvoie la valeur de a.
+    if (n.solution) hote.montrer = (oui) => {
+      const [a, b, c] = n.solution, f = (x) => a * x * x + b * x + c;
+      let fin = 13;
+      for (let x = 0; x <= 13; x += 0.02) if (f(x) < 0) { fin = x; break; }
+      svg.querySelector('.a-suivre').setAttribute('d', oui ? courbe(r, f, 0, fin) : '');
+      return nombre(a);
+    };
     hote.regler = (v) => { for (const l in v) reglages[l].fixer(v[l]); maj(); };
     hote.lancer = () => bouton.click();
   }
@@ -207,6 +236,36 @@
   document.querySelectorAll('[data-anim=hauteur]').forEach(hauteur);
   document.querySelectorAll('[data-anim=explorer]').forEach(explorer);
   document.querySelectorAll('[data-anim=lancer]').forEach(lancer);
+
+  /* ---------- Correction avec chronomètre ----------
+     Une minute de recherche à partir du premier réglage. Ensuite : la correction,
+     ou, pour un lancer, la trajectoire en pointillés et la valeur de a seulement.
+     La correction complète du lancer s'ouvre quand les quatre cochons sont touchés. */
+  const ATTENTE = 60000;
+  document.querySelectorAll('.chrono').forEach((bloc) => {
+    const hote = bloc.closest('.etape').querySelector('.anim');
+    const bouton = bloc.querySelector('button'), avis = bloc.querySelector('p'), solution = bloc.querySelector('.solution');
+    let horloge = 0;
+    const attendre = () => {
+      const reste = Math.ceil((hote.premier + ATTENTE - Date.now()) / 1000);
+      if (reste > 0 && !hote.fini) { avis.querySelector('span').textContent = reste + ' s'; return; }
+      clearInterval(horloge);
+      avis.innerHTML = 'La correction est prête : cliquer sur « Correction ».';
+    };
+    bouton.addEventListener('click', () => {
+      clearInterval(horloge);
+      if (!hote.premier) { avis.innerHTML = `<b>Commencer par chercher :</b> bouger ${hote.montrer || hote.dataset.anim === 'lancer' ? `${i('a')}, ${i('b')} ou ${i('c')}` : `le curseur ${i(hote.dataset.libre)}`}.`; return; }
+      if (!hote.fini && Date.now() - hote.premier < ATTENTE) {
+        avis.innerHTML = '<b>À toi de chercher !</b> Correction dans <span aria-live="off"></span>';
+        attendre(); horloge = setInterval(attendre, 500); return;
+      }
+      if (hote.montrer && !hote.fini) {
+        avis.innerHTML = `<b>Aide : ${i('a')} = ${hote.montrer(true)}.</b> La trajectoire à suivre est en pointillés rouges. À toi de trouver ${i('b')} et ${i('c')}, puis de lancer l’oiseau.`;
+        hote.scrollIntoView({ block: 'nearest' }); return;
+      }
+      avis.innerHTML = ''; solution.hidden = false; bouton.hidden = true;
+    });
+  });
 
   /* ---------- Mode projection : chaque étape règle l'animation de son écran ----------
      <i hidden data-e="2" data-regler='{"c":1}'></i> ; "lancer":1 fait aussi partir le ballon. */
@@ -222,8 +281,9 @@
       const n = ordres.filter((o) => o.classList.contains('ok')).length;
       if (n === fait) return;
       if (n || fait > 0) {
-        const { lancer: tir, ...v } = n ? JSON.parse(ordres[n - 1].dataset.regler) : debut;
+        const { lancer: tir, cible, ...v } = n ? JSON.parse(ordres[n - 1].dataset.regler) : debut;
         hote.regler(v);
+        if (hote.montrer) hote.montrer(!!cible);
         if (tir && n > fait) hote.lancer();
       }
       fait = n;
