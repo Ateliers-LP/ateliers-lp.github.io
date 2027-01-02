@@ -25,6 +25,7 @@
     ecrans[i].querySelectorAll('[data-e]').forEach((el) => el.classList.toggle('ok', +el.dataset.e <= etape));
     document.getElementById('ou').textContent = (i + 1) + ' / ' + ecrans.length;
     try { sessionStorage.setItem(cle, ici); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('etape', { detail: { ecran: ecrans[i], etape } })); // pour les animations (js/ballon.js)
   };
   const ajuster = () => {
     const z = Math.min(innerWidth / 1280, innerHeight / 720);

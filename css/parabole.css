@@ -1,0 +1,30 @@
+/* Séance « Découvrir la parabole » : lancer de basket, correction étape par étape, une couleur par point */
+.pas [data-e]:not(.ok){display:none}
+.r{color:var(--cours)}
+.r.bleu,.bleu,.projection .r.bleu{color:#0b7fc4}
+.r.vert,.vert,.projection .r.vert{color:#3d8b1f}
+.pas-bouton{min-height:48px;padding:8px 20px;border:3px solid var(--cours);border-radius:4px;background:#fff;color:var(--cours);font-size:18px;font-weight:700}
+.corps li>.r{margin:4px 0 8px}
+.cadre-fig{flex:0 1 420px}
+.terrain{display:block;width:100%;height:auto}
+.lancer-ballon{flex:0 1 500px}
+.lancer-ballon .pas-bouton{margin-top:10px;border-color:var(--encre);background:var(--encre);color:#fff}
+.ecran.pres .d{flex-basis:640px;height:470px}
+.ecran.exemple .d{height:500px;flex-basis:600px}
+.violet,.r.violet,.projection .r.violet{color:#8e3fb0}
+.def{font-style:italic}
+.coques{display:block;flex:0 1 260px;height:auto}
+.avec-image>.fig.grand,.cadre-fig.grand{flex:1 1 620px;max-width:700px}.avec-image:has(>.grand)>div:first-child{flex:1 1 320px}
+.coin{position:absolute;right:44px;top:96px;width:300px}.coin .coques{width:100%}
+.ecran.grand .d{flex-basis:716px}.ecran .tab-v{width:100%;font-size:23px;margin:0}.tab-v th,.tab-v td{height:36px;width:50%}
+.ecran.grand .zone li{margin-bottom:4px;font-size:26px}
+.dense .zone{font-size:25px}.dense .zone p{margin-bottom:8px}.dense .d{height:490px;flex-basis:560px}.dense .zone li{margin-bottom:5px}.ecran.exemple.dense .d{height:490px}
+.serre .paires p{margin:2px 0}.serre .zone>p{margin-bottom:8px}
+.serre .paires .fig{height:330px}
+.corps .q{margin:16px 0 4px}.zone .q{margin:8px 0 2px}
+.sur{display:inline-grid}.sur>*{grid-area:1/1}.sur>b{background:#fff;font-weight:700}
+.zone .trou{font-size:1.1em}
+.uni{white-space:nowrap}
+.ecran.grand .zone{font-size:25px}.ecran.grand .tab-v{margin-top:10px;font-size:21px}.ecran.grand .tab-v th,.ecran.grand .tab-v td{height:33px;padding:2px 6px}
+.ecran.serre .zone{font-size:26px}
+.large .zone h3{flex:1 1 100%;font-size:36px}
