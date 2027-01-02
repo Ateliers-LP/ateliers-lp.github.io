@@ -1,0 +1,109 @@
+/* Chapitre 4, séance B : animations (js/trajectoire.js) et consignes « À l'écran / Sur la feuille ». */
+.anim{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;margin:0 0 18px}
+.anim-vue{flex:1 1 420px;max-width:756px;border:3px solid var(--encre);border-radius:4px;overflow:hidden;background:#fff}
+.anim[data-anim=explorer] .anim-vue{flex:0 1 456px}
+.anim-vue svg{display:block;width:100%;height:auto;max-height:calc(100vh - 90px)}
+.anim-vue text{font:700 14px Andika,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.anim-vue text.nom{font:italic 700 21px "Maths","Cambria Math",serif}
+.grille{stroke:rgba(22,32,46,.16);stroke-width:1}
+.cible .halo{opacity:0}
+.cible.touche .halo{opacity:1}
+.anim-reglages{flex:1 1 290px;max-width:420px}
+.corps .anim-formule{margin:0 0 10px;padding:8px 12px;border-left:6px solid var(--classe);background:#f4f5f7;font-size:24px;font-weight:700;white-space:nowrap}
+.reglage{margin-bottom:10px}
+.reglage label{display:inline-block;min-width:120px;font-size:22px;font-weight:700}
+.reglage>div{display:flex;align-items:center;gap:8px}
+.reglage button{flex:none;width:46px;height:44px;border:3px solid var(--encre);border-radius:4px;background:#fff;font-size:24px;font-weight:700;line-height:1}
+.reglage input{flex:1 1 auto;height:44px;margin:0;accent-color:var(--encre);cursor:pointer}
+.reglage.bloque{color:#5a6472}
+.reglage small{font-size:16px}
+.anim-reglages .bouton:disabled{opacity:.5;cursor:default}
+.corps .anim-message{min-height:62px;margin:10px 0 0}
+.anim-message.gagne{padding:8px 12px;background:#ffe600}
+.corps .anim-legende{margin:8px 0 0;font-size:17px}
+.etape{margin:0 0 30px;padding-top:4px}
+.etape>h3{margin:0 0 10px;font-size:23px}
+.consigne-ecran,.feuille{margin:0 0 14px;padding:10px 16px 2px;border-radius:4px;max-width:60em}
+.consigne-ecran{background:#eef0f3}
+.feuille{border:3px dashed var(--encre)}
+.consigne-ecran>b:first-child,.feuille>b:first-child{display:block;margin-bottom:4px;font:700 22px/1.2 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+.pointilles{display:inline-block;min-width:3.2em;border-bottom:2px dotted currentColor}
+table.valeurs{margin:0 0 12px}
+@media(max-height:800px) and (min-width:601px){.anim[data-anim=lancer] .anim-vue{flex-basis:560px;max-width:660px}.reglage{margin-bottom:4px}.corps .anim-formule{margin-bottom:4px}}
+@media(max-width:600px){.corps .anim-formule{font-size:20px}}
+@media print{.anim-reglages button,.anim-reglages input{display:none}}
+.corps .formule{width:fit-content;padding:10px 24px;border:3px solid var(--cours);font-size:26px}
+.graphes.quatre{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.graphes.quatre .fig{width:300px}
+/* Dans la projection (scène de 1280 × 720) */
+.projection .anim{width:100%;margin:0 0 8px;gap:0 24px;cursor:default}
+.projection .anim .anim-vue{flex:0 0 716px;max-width:716px}
+.projection .anim-vue svg{max-height:none}
+.projection .anim[data-anim=explorer]{flex-direction:column;flex-wrap:nowrap}
+.projection .anim[data-anim=explorer] .anim-vue{order:1;flex:none;width:452px;max-width:452px}
+.projection .anim[data-anim=explorer] .anim-reglages{display:flex;align-items:center;gap:20px;flex:none;width:100%;max-width:none;margin-bottom:8px}
+.projection .anim[data-anim=explorer] :is(.bloque,.anim-legende){display:none}
+.projection .anim[data-anim=explorer] .reglage{display:flex;align-items:center;margin:0}
+.projection .anim[data-anim=explorer] .reglage label{min-width:92px}
+.projection .anim[data-anim=explorer] .reglage input{width:90px}
+.projection .anim-formule{margin:0 0 8px}
+.projection .anim[data-anim=explorer] .anim-formule{margin:0}
+.projection .reglage{margin-bottom:4px}
+.projection table.court th{width:150px}
+.projection .rep.petit{font-size:30px;gap:0 36px}.projection .rep.petit p{margin:0}
+.projection .formule{flex:0 0 auto;font-size:44px}
+.projection .paires.quatre{gap:14px}.projection .paires.quatre .fig{height:270px}
+.projection .plein{height:100%}
+.projection .anim[data-anim=explorer] :is(.reglage.bloque,.anim-legende){display:none}
+.projection .anim .anim-formule{padding:8px 12px;border-left:6px solid var(--classe);background:#f4f5f7;font-size:25px;font-weight:700;white-space:nowrap}
+.projection .anim .anim-message{min-height:0;margin:8px 0 0;font-size:24px}
+.projection .anim .anim-message.gagne{padding:4px 12px}
+.projection .rep.petit:has(+[hidden]){font-size:25px;gap:0 22px}
+.projection .anim .reglage label{font-size:24px}
+.projection table.court{table-layout:fixed}
+.projection .anim[data-anim=explorer] .anim-formule{flex:none}
+/* Cochon touché : il bascule et tombe */
+.corps-cochon{transition:transform .8s cubic-bezier(.45,0,.9,.55)}
+.cible.tombe .corps-cochon{transform:translateY(var(--chute)) rotate(175deg)}
+.cible.tombe .halo{opacity:0}
+.cible:not(.tombe) .corps-cochon{transition:none}
+@media(prefers-reduced-motion:reduce){.corps-cochon{transition:none}}
+[data-anim=hauteur]{flex:0 1 460px;border:3px solid var(--encre);border-radius:4px;overflow:hidden}
+[data-anim=hauteur] svg{display:block;width:100%;height:auto}
+[data-anim=hauteur] text{font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.capture{display:block;flex:0 1 460px;width:460px;max-width:100%;height:auto;border:3px solid var(--encre);border-radius:4px}
+.corps .avec-image .capture{max-width:min(100%,460px)}
+/* Cases à vérifier (js/verif.js) */
+.verif{margin:0 0 26px}
+.cases-rep{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 28px;margin:0 0 12px}
+.cases-rep>span,.cases-rep>label{white-space:nowrap;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:22px}
+.case{height:48px;border:3px solid var(--encre);border-radius:4px;background:#fff;color:inherit;font:700 21px Andika,sans-serif;text-align:center}
+input.case{width:92px;padding:0 6px}
+select.case{padding:0 8px}
+td .case{width:78px}td .avis{display:block;max-width:150px;margin:auto}
+.avis{max-width:300px;white-space:normal;font-size:17px;font-weight:700;line-height:1.25}
+.avis.juste{color:#2f6b12}.avis.faux,.avis.signe{color:var(--cours)}.avis.vide{color:#5a6472}
+.avis.signe{padding:2px 8px;background:#ffe600;color:var(--encre)}
+.verif-bas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 12px}
+.verif-bas button{min-height:48px;padding:8px 20px;border:3px solid var(--cours);border-radius:4px;background:#fff;color:var(--cours);font-size:18px;font-weight:700}
+.verif-bas [hidden],.verif [hidden]{display:none}
+.bilan-verif{font-weight:700}
+.solution{color:var(--cours)}
+.copier{margin:0 0 20px;padding:12px 16px 2px;border:3px dashed var(--cours);border-radius:4px;color:var(--cours);max-width:60em}
+.copier>b:first-child{display:block;margin-bottom:6px;color:var(--encre);font:700 22px/1.2 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+.donnee{width:fit-content;padding:8px 20px;border:3px solid var(--encre);border-radius:4px;font-size:26px;font-weight:700}
+.qr{margin:0 0 16px}.qr p{margin:0 0 4px}.qr .r{color:var(--cours)}
+.projection .donnee{flex:0 0 auto;font-size:34px;margin:0 0 12px}
+.projection .qr{margin-bottom:9px;width:100%}.projection .qr p{margin:0}
+.projection .zone .capture{height:100%;width:100%;max-width:100%;object-fit:contain;border:0;flex:1 1 auto}
+.projection .d:has(.capture){height:330px}
+.graphes.deux-par-deux{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+@media(max-width:600px){.graphes.deux-par-deux{grid-template-columns:1fr}}
+.projection .grand .zone{font-size:32px}.projection .grand .qr{margin-bottom:16px}
+.projection .compact .zone{font-size:25px;line-height:1.25;padding-top:14px}
+.projection .compact .donnee{font-size:30px;padding:4px 16px;margin-bottom:10px}
+.projection .compact .fraction{font-size:.85em}
+.projection .deux-paraboles .fig{height:300px}
+.projection table.abc{table-layout:fixed;font-size:34px}.projection table.abc th{width:auto}.projection table.abc th:first-child{width:45%}.projection table.abc td{height:76px}
+.projection [data-anim=hauteur]{width:100%}
+.projection .d:has([data-anim=hauteur]){height:auto}

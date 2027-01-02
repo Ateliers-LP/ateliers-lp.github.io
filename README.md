@@ -23,6 +23,7 @@ Site de maths-sciences pour les élèves de bac pro (2MTNE, 1MCVA, 1MCVB, TMCVA,
 - Nom affiché dans le bandeau : « Mathématiques Physique-Chimie » chez les 2MTNE, « Mathématiques » pour les autres classes
 - `js/minuteur.js` : bouton « Minuteur » : minuteur ou heure dans une fenêtre à déplacer à la souris
 - `js/piece.js` : pièce à lancer (pile ou face), avec `<div class="lancer" data-lancers="12"></div>`
+- `seances/fonctions-degre-2-*.html` : chapitre 4 (1MCV), pages fabriquées par un script gardé hors du dépôt ; `js/trajectoire.js` et `css/trajectoire.css` (curseurs a, b, c et lancer), `js/verif.js` (cases à remplir, corrigées par ✓ ou ✗, erreur de signe signalée), `js/projection.js` et `css/projection.css` (bouton « Projeter la séance », étape par étape) ; modes d’emploi en haut des fichiers
 - `css/style.css` : couleurs et mise en page
 - `polices/` : Andika et Barlow Semi Condensed, avec leur licence libre (OFL)
 
